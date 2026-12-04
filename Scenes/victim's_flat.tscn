@@ -3,22 +3,45 @@
 [ext_resource type="PackedScene" uid="uid://b2allhimq627p" path="res://player/player.tscn" id="1_1nm40"]
 [ext_resource type="PackedScene" uid="uid://bpu4y1to56cu2" path="res://combat/duel_arena.tscn" id="2_ful3y"]
 [ext_resource type="PackedScene" uid="uid://d0dac4hqspy26" path="res://Scenes/Prefabs/UI/Menus/MenuPause.tscn" id="3_eylvp"]
+[ext_resource type="PackedScene" uid="uid://b7efpiswodin4" path="res://Scenes/Prefabs/UI/Overlay/Journal.tscn" id="4_journal"]
+[ext_resource type="Script" uid="uid://u24bdhjbtwyi" path="res://Scripts/Interaction/Interactor.cs" id="5_interactor"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/ClueCube.tscn" id="6_cube"]
+[ext_resource type="Resource" path="res://Resources/Journal/VictimFlatClue1.tres" id="7_clue1"]
+[ext_resource type="Resource" uid="uid://5s0hkp4in1s1" path="res://Resources/Journal/VictimFlatClue2.tres" id="8_clue2"]
+[ext_resource type="Resource" uid="uid://dmjl6grh4jtmt" path="res://Resources/Journal/VictimFlatClue3.tres" id="9_clue3"]
+[ext_resource type="Script" uid="uid://bmqpp2xctucxs" path="res://Scripts/UI/Journal/ClueHud.cs" id="10_clue_hud"]
+[ext_resource type="PackedScene" uid="uid://1451x2060bnt" path="res://Resources/Models/bed/Frost_Bed.glb" id="11_b8l22"]
+[ext_resource type="PackedScene" uid="uid://c1gh0hs4gh5gi" path="res://Resources/Models/phone/Phone_999.glb" id="12_jxgpk"]
+[ext_resource type="PackedScene" uid="uid://dbvykb1jhegdc" path="res://Resources/Models/vanity/Frost_Vanity.glb" id="13_d8ct2"]
+[ext_resource type="PackedScene" uid="uid://b7by63avjks2f" path="res://Resources/Models/wardrobe/Wardrobe.glb" id="14_fpjdd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_clue_hud"]
+outline_size = 6
+outline_color = Color(0.07, 0.1, 0.08, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_clue_fact"]
+font_size = 24
+outline_size = 8
+outline_color = Color(0.07, 0.1, 0.08, 1)
 
 [node name="victim\'s flat" type="Node3D" unique_id=1438654312]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1304756523]
-transform = Transform3D(-0.66341394, -0.010313286, 0.7481815, 0.55667037, 0.6613574, 0.50271714, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+transform = Transform3D(-0.66341394, -0.010313274, 0.7481816, 0.10504043, 0.9887199, 0.10676848, -0.7408432, 0.14942105, -0.6548473, -21.9, 1.7, 0)
+light_color = Color(1, 0.776745, 0.69946146, 1)
 shadow_enabled = true
+directional_shadow_mode = 0
+sky_mode = 1
 
 [node name="floor" type="CSGBox3D" parent="." unique_id=1740395207]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.875, -1.077706, 1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -1.077706, 3.2749991)
 use_collision = true
-size = Vector3(13.75, 0.272217, 5.75)
+size = Vector3(13, 0.272217, 14.5)
 
 [node name="floor3" type="CSGBox3D" parent="." unique_id=1898777408]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.675, -3.5777059, -4.375)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.675, -3.5777059, -3.125)
 use_collision = true
-size = Vector3(13.75, 0.272217, 17.5)
+size = Vector3(13.75, 0.272217, 15)
 
 [node name="floor2" type="CSGBox3D" parent="." unique_id=2083035812]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, -1.077706, 4.925)
@@ -83,26 +106,17 @@ size = Vector3(3, 2.5, 0.75)
 use_collision = true
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="room 1 floor" unique_id=1345576012]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.225008, 0.293441, -7.1204596)
-size = Vector3(5.5, 2.5, 0.319824)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.675008, 0.543441, 2.2795408)
+size = Vector3(3, 3, 0.319824)
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="room 1 floor/CSGBox3D2" unique_id=1822060956]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.375, -0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.87499976, -0.49999994, 0)
 operation = 2
-size = Vector3(1.25, 2, 0.75)
-
-[node name="CSGBox3D5" type="CSGBox3D" parent="room 1 floor" unique_id=2123233343]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.774991, 0.293441, -9.520459)
-size = Vector3(5.5, 2.5, 0.319824)
-
-[node name="CSGBox3D6" type="CSGBox3D" parent="room 1 floor/CSGBox3D5" unique_id=2090741924]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.375, -0.25, 0)
-operation = 2
-size = Vector3(1.25, 2, 0.75)
+size = Vector3(1.25, 2.1000001, 0.75)
 
 [node name="CSGBox3D8" type="CSGBox3D" parent="room 1 floor" unique_id=861842963]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.074992, 0.293441, 3.279541)
-size = Vector3(2.5, 2.5, 0.319824)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.074992, 0.49344102, 3.2295408)
+size = Vector3(3, 3, 0.319824)
 
 [node name="CSGBox3D9" type="CSGBox3D" parent="room 1 floor/CSGBox3D8" unique_id=1802718811]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, -0.25, -0.09999895)
@@ -110,46 +124,189 @@ operation = 2
 size = Vector3(1.25, 2, 0.75)
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="room 1 floor" unique_id=186547694]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.274992, 0.293441, -5.614893)
-size = Vector3(2.75, 2.5, 0.319824)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.025008, 0.49344105, 4.385107)
+size = Vector3(2.75, 2.9, 0.319824)
 
 [node name="CSGBox3D12" type="CSGBox3D" parent="room 1 floor" unique_id=1101527322]
-transform = Transform3D(-2.9802322e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -2.9802322e-08, -0.5750079, 0.293441, 3.529541)
-size = Vector3(10.2, 2.5, 0.319824)
+transform = Transform3D(-2.9802322e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -2.9802322e-08, -0.5750079, 0.49344102, 3.329541)
+size = Vector3(2.6000001, 3, 0.319824)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="room 1 floor" unique_id=1414014850]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.697221, 0.232868, -10.690088)
-size = Vector3(10.75, 2.5, 0.319824)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9027791, 0.48286802, -3.9900882)
+size = Vector3(10.75, 3, 0.319824)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="room 1 floor" unique_id=668533652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9027791, -2.4171321, -3.9900882)
+size = Vector3(10.75, 3, 0.319824)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="room 1 floor" unique_id=386650771]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.1027794, -2.4171321, 1.4099119)
+size = Vector3(10.75, 3, 0.319824)
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="room 1 floor" unique_id=425071465]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7277789, 0.232868, 2.159912)
-size = Vector3(10.400001, 2.5, 0.319824)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.027779, 0.532868, 2.159912)
+size = Vector3(7.8, 3, 0.319824)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="room 1 floor/CSGBox3D6" unique_id=317209894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1000001, -0.5500001, 0)
+operation = 2
+size = Vector3(1, 2.1000001, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="room 1 floor/CSGBox3D6" unique_id=874003820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9000001, -0.5500001, 0)
+operation = 2
+size = Vector3(1, 2.1000001, 1)
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="room 1 floor" unique_id=1017344144]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6777792, 0.232868, 4.409912)
-size = Vector3(10.5, 2.5, 0.319824)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9777792, 0.482868, 4.409912)
+size = Vector3(7.7000003, 3, 0.319824)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="room 1 floor/CSGBox3D7" unique_id=485452349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.45, 0)
+operation = 2
+size = Vector3(1, 1.9, 1)
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="room 1 floor" unique_id=461176839]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.697221, 0.232868, 11.109913)
-size = Vector3(10.75, 2.5, 0.319824)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8027791, 0.48286802, 10.209913)
+size = Vector3(10.75, 3, 0.319824)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="room 1 floor" unique_id=176823702]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.1027794, 0.48286802, 7.359913)
+size = Vector3(5.7000003, 3, 0.319824)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="room 1 floor" unique_id=1565277734]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.1027794, 0.28286803, -0.9400873)
+size = Vector3(6.1, 3, 0.319824)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="room 1 floor" unique_id=142022264]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.6027794, 0.48286802, -0.9400873)
+size = Vector3(6.1, 3, 0.319824)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="room 1 floor" unique_id=811621370]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.3972204, 0.48286802, 3.1099133)
+size = Vector3(14.2, 3, 0.319824)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=357382046]
-transform = Transform3D(1, 0, 0, 0, 5.9604645e-08, 0.99999994, 0, -0.99999994, 5.9604645e-08, 3.375, 1.22097, 0.782195)
+transform = Transform3D(1, 0, 0, 0, 0.5000001, 0.8660254, 0, -0.8660254, 0.5000001, 4.875, 1.22097, 3.5821943)
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=117305111]
-transform = Transform3D(1, 0, 0, 0, 5.9604645e-08, 0.99999994, 0, -0.99999994, 5.9604645e-08, 0.625, 1.438031, 2.013205)
+[node name="SpotLight3D4" type="SpotLight3D" parent="." unique_id=2070767767]
+transform = Transform3D(1, 0, 0, 0, 5.960465e-08, 1, 0, -1, 5.960465e-08, 5.875, 1.22097, -3.0178056)
+
+[node name="SpotLight3D5" type="SpotLight3D" parent="." unique_id=589739390]
+transform = Transform3D(1, 0, 0, 0, 5.960465e-08, 1, 0, -1, 5.960465e-08, -2.4250002, 1.22097, -3.0178056)
+
+[node name="SpotLight3D6" type="SpotLight3D" parent="." unique_id=982129215]
+transform = Transform3D(1, 0, 0, 0, 5.960465e-08, 1, 0, -1, 5.960465e-08, 2.375, 1.22097, -0.91780543)
+
+[node name="SpotLight3D7" type="SpotLight3D" parent="." unique_id=1335896251]
+transform = Transform3D(1, 0, 0, 0, 5.960465e-08, 1, 0, -1, 5.960465e-08, -2.4250002, 1.22097, 0.98219454)
+
+[node name="SpotLight3D8" type="SpotLight3D" parent="." unique_id=1120342527]
+transform = Transform3D(1, 0, 0, 0, 5.960465e-08, 1, 0, -1, 5.960465e-08, -2.4250002, 1.82097, 3.4821944)
 
 [node name="SpotLight3D3" type="SpotLight3D" parent="." unique_id=943738247]
 transform = Transform3D(1, 0, 0, 0, 5.960465e-08, 1, 0, -1, 5.960465e-08, 1.375, 1.857881, 3.6546001)
 
 [node name="Player" parent="." unique_id=2073426112 instance=ExtResource("1_1nm40")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.35, -3.44, -5.55)
+transform = Transform3D(1.0000001, 0, 4.4703484e-08, 0, 1, 0, -4.4703484e-08, 0, 1.0000001, 9.35, -3.44, -5.55)
+
+[node name="ClueInteractor" type="RayCast3D" parent="Player/CameraPivot/PitchPivot/ShoulderArm/BackArm/Camera3D" parent_id_path=PackedInt32Array(2073426112, 1061523453) index="0" unique_id=1729078783 node_paths=PackedStringArray("Actor")]
+collision_mask = 3
+script = ExtResource("5_interactor")
+Actor = NodePath("../../../../../..")
+Reach = 5.5
 
 [node name="DuelArena" parent="." unique_id=770879805 instance=ExtResource("2_ful3y")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.275, -0.94, 15.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.175, -0.94, 7.5999994)
 
 [node name="PauseLayer" type="CanvasLayer" parent="." unique_id=364084045]
 layer = 10
 
 [node name="MenuPause" parent="PauseLayer" unique_id=1398047756 instance=ExtResource("3_eylvp")]
 metadata/_edit_use_anchors_ = true
+
+[node name="Clues" type="Node3D" parent="." unique_id=330564598]
+
+[node name="Clue1" parent="Clues" unique_id=302625297 instance=ExtResource("6_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.35, -0.9416001, -2.1999998)
+Entry = ExtResource("7_clue1")
+
+[node name="Clue2" parent="Clues" unique_id=1260926820 instance=ExtResource("6_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.65, -0.9416001, 5.2000003)
+Entry = ExtResource("8_clue2")
+
+[node name="Clue3" parent="Clues" unique_id=1425751059 instance=ExtResource("6_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -0.9416, 0.25)
+Entry = ExtResource("9_clue3")
+
+[node name="Clue4" parent="Clues" unique_id=304084351 instance=ExtResource("6_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, -0.9416, 2.95)
+Entry = ExtResource("9_clue3")
+
+[node name="ClueHud" type="CanvasLayer" parent="." unique_id=124750263 node_paths=PackedStringArray("ClueInteractor")]
+script = ExtResource("10_clue_hud")
+ClueInteractor = NodePath("../Player/CameraPivot/PitchPivot/ShoulderArm/BackArm/Camera3D/ClueInteractor")
+
+[node name="AimDot" type="ColorRect" parent="ClueHud" unique_id=2020673012]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+mouse_filter = 2
+
+[node name="InspectPrompt" type="Label" parent="ClueHud" unique_id=508875465]
+visible = false
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 18.0
+label_settings = SubResource("LabelSettings_clue_hud")
+horizontal_alignment = 1
+
+[node name="JournalHint" type="Label" parent="ClueHud" unique_id=2001465849]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = -42.0
+text = "[J] Журнал"
+label_settings = SubResource("LabelSettings_clue_hud")
+
+[node name="Fact" type="Label" parent="ClueHud" unique_id=1719081671]
+visible = false
+anchors_preset = -1
+anchor_top = 0.8
+anchor_right = 1.0
+anchor_bottom = 0.8
+label_settings = SubResource("LabelSettings_clue_fact")
+horizontal_alignment = 1
+
+[node name="FactTimer" type="Timer" parent="ClueHud" unique_id=495204947]
+wait_time = 4.0
+one_shot = true
+
+[node name="Journal" parent="." unique_id=865616750 instance=ExtResource("4_journal")]
+
+[node name="JournalUI" parent="Journal" index="0" unique_id=402589069]
+StartSection = 1
+
+[node name="Frost_Bed" parent="." unique_id=675728546 instance=ExtResource("11_b8l22")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.6, -0.90000004, 9.499999)
+
+[node name="Phone_999" parent="." unique_id=1591077670 instance=ExtResource("12_jxgpk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0.29999995, 9)
+
+[node name="Frost_Vanity" parent="." unique_id=230948242 instance=ExtResource("13_d8ct2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.90000004, 4.9)
+
+[node name="Wardrobe" parent="." unique_id=1011319832 instance=ExtResource("14_fpjdd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.9000003, -0.90000004, 6.1)
+
+[editable path="Player"]
+[editable path="Journal"]
