@@ -11,7 +11,10 @@ namespace SteelAndSalt.Journal;
 /// </summary>
 public partial class JournalManager : Node
 {
+    private const string InlineEntryPrefix = "journal-entry:";
+
     [Signal] public delegate void EntryAddedEventHandler(JournalEntry entry);
+    [Signal] public delegate void EntryUpdatedEventHandler(JournalEntry entry);
     [Signal] public delegate void EntryReadEventHandler(JournalEntry entry);
     /// <summary>Изменился набор непрочитанных (для «!» на закладках и в HUD).</summary>
     [Signal] public delegate void UnreadChangedEventHandler();
@@ -70,6 +73,17 @@ public partial class JournalManager : Node
     public bool Has(JournalEntry entry) => entry is not null && _byKey.ContainsKey(entry.Key);
     public bool Has(string key) => _byKey.ContainsKey(key);
 
+    public void UpdateDescriptionAdditions(string key, string[] additions)
+    {
+        if (!_byKey.TryGetValue(key, out var entry) || entry.DescriptionAdditions.SequenceEqual(additions))
+            return;
+
+        entry.DescriptionAdditions = additions;
+        _unread.Add(key);
+        EmitSignal(SignalName.EntryUpdated, entry);
+        EmitSignal(SignalName.UnreadChanged);
+    }
+
     public bool IsUnread(JournalEntry entry) => entry is not null && _unread.Contains(entry.Key);
 
     public bool HasUnread(JournalSection section) =>
@@ -102,11 +116,44 @@ public partial class JournalManager : Node
 
     // --- Сохранение ---
 
-    public Godot.Collections.Dictionary Save() => new()
+    public Godot.Collections.Dictionary Save()
     {
-        ["entries"] = _entries.Select(e => e.ResourcePath).ToArray(),
-        ["unread"] = _entries.Where(e => _unread.Contains(e.Key)).Select(e => e.ResourcePath).ToArray(),
-    };
+        var inlineEntries = new Godot.Collections.Dictionary();
+        var paths = new List<string>();
+        var unread = new List<string>();
+        foreach (var entry in _entries)
+        {
+            string path = entry.ResourcePath;
+            if (string.IsNullOrEmpty(path) || path.Contains("::") || entry.DescriptionAdditions.Length > 0)
+            {
+                path = InlineEntryPrefix + entry.Key;
+                inlineEntries[path] = new Godot.Collections.Dictionary
+                {
+                    ["id"] = entry.Key,
+                    ["section"] = (int)entry.Section,
+                    ["title"] = entry.Title,
+                    ["description"] = entry.Description,
+                    ["additions"] = entry.DescriptionAdditions,
+                    ["sort_order"] = entry.SortOrder,
+                    ["icon"] = entry.Icon?.ResourcePath ?? "",
+                    ["illustration"] = entry.Illustration?.ResourcePath ?? "",
+                };
+            }
+
+            paths.Add(path);
+            if (_unread.Contains(entry.Key))
+                unread.Add(path);
+        }
+
+        var data = new Godot.Collections.Dictionary
+        {
+            ["entries"] = paths.ToArray(),
+            ["unread"] = unread.ToArray(),
+        };
+        if (inlineEntries.Count > 0)
+            data["inline_entries"] = inlineEntries;
+        return data;
+    }
 
     public void Load(Godot.Collections.Dictionary data)
     {
@@ -116,10 +163,15 @@ public partial class JournalManager : Node
 
         var unreadPaths = data.TryGetValue("unread", out var u) ? u.AsStringArray().ToHashSet() : new HashSet<string>();
         var paths = data.TryGetValue("entries", out var e) ? e.AsStringArray() : [];
+        var inlineEntries = data.TryGetValue("inline_entries", out var inline)
+            ? inline.AsGodotDictionary()
+            : new Godot.Collections.Dictionary();
 
         foreach (var path in paths)
         {
-            var entry = ResourceLoader.Exists(path) ? ResourceLoader.Load<JournalEntry>(path) : null;
+            var entry = inlineEntries.TryGetValue(path, out var record)
+                ? RestoreInlineEntry(record.AsGodotDictionary())
+                : LoadResource<JournalEntry>(path);
             if (entry is null || _byKey.ContainsKey(entry.Key))
             {
                 GD.PushWarning($"Journal: запись '{path}' не найдена при загрузке.");
@@ -135,4 +187,19 @@ public partial class JournalManager : Node
         EmitSignal(SignalName.Reloaded);
         EmitSignal(SignalName.UnreadChanged);
     }
+
+    private static JournalEntry RestoreInlineEntry(Godot.Collections.Dictionary record) => new()
+    {
+        Id = record["id"].AsString(),
+        Section = (JournalSection)record["section"].AsInt32(),
+        Title = record["title"].AsString(),
+        Description = record["description"].AsString(),
+        DescriptionAdditions = record["additions"].AsStringArray(),
+        SortOrder = record["sort_order"].AsInt32(),
+        Icon = LoadResource<Texture2D>(record["icon"].AsString()),
+        Illustration = LoadResource<Texture2D>(record["illustration"].AsString()),
+    };
+
+    private static T LoadResource<T>(string path) where T : Resource =>
+        !string.IsNullOrEmpty(path) && ResourceLoader.Exists(path) ? ResourceLoader.Load<T>(path) : null;
 }

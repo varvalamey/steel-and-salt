@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="TutorialTable" format=3 uid="uid://c5lwqke7i23jm"]
+
+[ext_resource type="Script" uid="uid://bob0fmjxqq7t2" path="res://Scripts/Investigation/TutorialTable.cs" id="1_table"]
+[ext_resource type="Script" uid="uid://dol07sc36kd6r" path="res://Scripts/UI/Journal/JournalEntry.cs" id="2_entry"]
+
+[sub_resource type="Resource" id="Lesson_movement"]
+script = ExtResource("2_entry")
+Id = "tutorial:movement"
+Title = "TUTORIAL_MOVEMENT_TITLE"
+Description = "TUTORIAL_MOVEMENT_TEXT"
+SortOrder = 10
+
+[sub_resource type="Resource" id="Lesson_clues"]
+script = ExtResource("2_entry")
+Id = "tutorial:clues"
+Title = "TUTORIAL_CLUES_TITLE"
+Description = "TUTORIAL_CLUES_TEXT"
+SortOrder = 20
+
+[sub_resource type="Resource" id="Lesson_journal"]
+script = ExtResource("2_entry")
+Id = "tutorial:journal"
+Title = "TUTORIAL_JOURNAL_TITLE"
+Description = "TUTORIAL_JOURNAL_TEXT"
+SortOrder = 30
+
+[sub_resource type="Resource" id="Lesson_summon"]
+script = ExtResource("2_entry")
+Id = "tutorial:summon"
+Title = "TUTORIAL_SUMMON_TITLE"
+Description = "TUTORIAL_SUMMON_TEXT"
+SortOrder = 40
+
+[sub_resource type="Resource" id="Lesson_attacks"]
+script = ExtResource("2_entry")
+Id = "tutorial:attacks"
+Title = "TUTORIAL_ATTACKS_TITLE"
+Description = "TUTORIAL_ATTACKS_TEXT"
+SortOrder = 50
+
+[sub_resource type="Resource" id="Lesson_defense"]
+script = ExtResource("2_entry")
+Id = "tutorial:defense"
+Title = "TUTORIAL_DEFENSE_TITLE"
+Description = "TUTORIAL_DEFENSE_TEXT"
+SortOrder = 60
+
+[sub_resource type="Resource" id="Lesson_counter"]
+script = ExtResource("2_entry")
+Id = "tutorial:counter"
+Title = "TUTORIAL_COUNTER_TITLE"
+Description = "TUTORIAL_COUNTER_TEXT"
+SortOrder = 70
+
+[sub_resource type="Resource" id="Lesson_verdict"]
+script = ExtResource("2_entry")
+Id = "tutorial:verdict"
+Title = "TUTORIAL_VERDICT_TITLE"
+Description = "TUTORIAL_VERDICT_TEXT"
+SortOrder = 80
+
+[resource]
+script = ExtResource("1_table")
+Lessons = Array[ExtResource("2_entry")]([SubResource("Lesson_movement"), SubResource("Lesson_clues"), SubResource("Lesson_journal"), SubResource("Lesson_summon"), SubResource("Lesson_attacks"), SubResource("Lesson_defense"), SubResource("Lesson_counter"), SubResource("Lesson_verdict")])

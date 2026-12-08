@@ -17,16 +17,30 @@ extends CharacterBody3D
 @export_group("Camera")
 @export var mouse_sensitivity: float = 0.003
 
+@export_group("Character Model")
+## Модель с корнем Node3D, лицом к -Z. Включает скелет и AnimationPlayer.
+@export var character_scene: PackedScene
+## Путь внутри character_scene. Пусто — используется первый AnimationPlayer в модели.
+@export var animation_player_path: NodePath
+@export var idle_animation: StringName = &"idle"
+## При отсутствии idle-клипа можно использовать статичный кадр другой анимации.
+@export var idle_pose_time: float = -1.0
+@export var walk_animation: StringName = &"walk"
+@export var fast_walk_animation: StringName = &"fast_walk"
+
 ## false — игрок не ходит и не крутит камеру (дуэль, катсцены). Гравитация продолжает работать.
 var controls_enabled: bool = true
 
 @onready var _model: Node3D = $Model
 @onready var _camera_pivot: Node3D = $CameraPivot
+@onready var _pitch_pivot: Node3D = $CameraPivot/PitchPivot
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+var _animation_player: AnimationPlayer
 
 
 func _ready() -> void:
+	_mount_character()
 	for arm: SpringArm3D in [$CameraPivot/PitchPivot/ShoulderArm,
 			$CameraPivot/PitchPivot/ShoulderArm/BackArm]:
 		arm.add_excluded_object(get_rid())
@@ -42,6 +56,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif controls_enabled and event is InputEventMouseMotion \
 			and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_camera_pivot.rotate_y(-event.relative.x * mouse_sensitivity)
+		_pitch_pivot.rotation.x = clampf(_pitch_pivot.rotation.x - event.relative.y * mouse_sensitivity,
+				deg_to_rad(-65.0), deg_to_rad(35.0))
 
 
 func _physics_process(delta: float) -> void:
@@ -55,7 +71,8 @@ func _physics_process(delta: float) -> void:
 	direction.y = 0.0
 	direction = direction.normalized() * input.length()
 
-	var speed := fast_walk_speed if Input.is_action_pressed("fast_walk") else walk_speed
+	var fast_walk := Input.is_action_pressed("fast_walk")
+	var speed := fast_walk_speed if fast_walk else walk_speed
 	var horizontal := Vector3(velocity.x, 0.0, velocity.z)
 	horizontal = horizontal.lerp(direction * speed, clampf(acceleration * delta, 0.0, 1.0))
 	velocity.x = horizontal.x
@@ -65,8 +82,60 @@ func _physics_process(delta: float) -> void:
 		var target_yaw := atan2(-direction.x, -direction.z)
 		_model.rotation.y = lerp_angle(_model.rotation.y, target_yaw, turn_speed * delta)
 
+	var actual_motion := horizontal
 	if not _try_step_up(horizontal * delta):
 		move_and_slide()
+		actual_motion = get_real_velocity()
+	_update_model_animation(Vector2(actual_motion.x, actual_motion.z), fast_walk)
+
+
+func _mount_character() -> void:
+	if character_scene == null:
+		return
+
+	var instance := character_scene.instantiate()
+	if not instance is Node3D:
+		push_warning("Player character_scene must have a Node3D root.")
+		instance.free()
+		return
+
+	$Model/Skin.add_child(instance)
+	$Model/Placeholder.hide()
+	if not animation_player_path.is_empty():
+		_animation_player = instance.get_node_or_null(animation_player_path) as AnimationPlayer
+	else:
+		var players := instance.find_children("*", "AnimationPlayer", true, false)
+		if not players.is_empty():
+			_animation_player = players[0] as AnimationPlayer
+	_update_model_animation(Vector2.ZERO, false)
+
+
+func _update_model_animation(motion: Vector2, fast_walk: bool) -> void:
+	if _animation_player == null:
+		return
+
+	var next_animation := idle_animation
+	var playback_rate := 1.0
+	if controls_enabled and is_on_floor() and motion.length_squared() > 0.04:
+		next_animation = walk_animation
+		if fast_walk:
+			if _animation_player.has_animation(fast_walk_animation):
+				next_animation = fast_walk_animation
+			elif walk_speed > 0.0:
+				playback_rate = fast_walk_speed / walk_speed
+
+	if not _animation_player.has_animation(next_animation):
+		return
+
+	_animation_player.speed_scale = playback_rate
+	var hold_pose := next_animation == idle_animation and idle_pose_time >= 0.0
+	if hold_pose:
+		if _animation_player.assigned_animation != next_animation or _animation_player.is_playing():
+			_animation_player.play(next_animation, 0.0)
+			_animation_player.seek(idle_pose_time, true)
+			_animation_player.pause()
+	elif _animation_player.assigned_animation != next_animation:
+		_animation_player.play(next_animation, 0.15)
 
 
 ## Мгновенно развернуть модель лицом к точке (например, к призраку в начале дуэли).
@@ -75,6 +144,10 @@ func face_towards(point: Vector3) -> void:
 	if Vector2(offset.x, offset.z).length_squared() < 0.0001:
 		return
 	_model.global_rotation.y = atan2(-offset.x, -offset.z)
+
+
+func set_duel_warning(zone: CombatTypes.Zone) -> void:
+	$Model/DuelTelegraph.mark_zone(zone)
 
 
 ## Шаг вверх: если впереди препятствие не выше step_height и за ним пол, поднимаем игрока на него.

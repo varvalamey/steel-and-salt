@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="JournalEntry" format=3 uid="uid://5s0hkp4in1s1"]
+
+[ext_resource type="Script" uid="uid://dol07sc36kd6r" path="res://Scripts/UI/Journal/JournalEntry.cs" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+Id = "victim_flat_clue_2"
+Section = 1
+Title = "Улика №2"
+Description = "test test №2"
+SortOrder = 2

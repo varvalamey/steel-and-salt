@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
 namespace SteelAndSalt.Journal;
@@ -56,12 +57,23 @@ public partial class JournalUI : Control
     private JournalManager _journal;
     private Input.MouseModeEnum _prevMouseMode;
     private bool _prevPaused;
+    private Button _deductionsButton;
+    private System.Action _openDeductions;
 
     public override void _Ready()
     {
         ProcessMode = ProcessModeEnum.Always;   // журнал работает, пока игра на паузе
         Visible = false;
         CurrentSection = StartSection;
+        _deductionsButton = GetNodeOrNull<Button>("Book/Bookmarks/Deductions");
+        if (_deductionsButton is not null)
+            _deductionsButton.Pressed += () =>
+            {
+                if (_openDeductions is null)
+                    return;
+                Close();
+                _openDeductions.Invoke();
+            };
 
         if (BookmarkContainer is not null)
         {
@@ -85,9 +97,17 @@ public partial class JournalUI : Control
             return;
         }
         _journal.EntryAdded += OnEntryAdded;
+        _journal.EntryUpdated += OnEntryUpdated;
         _journal.UnreadChanged += RefreshBookmarks;
         _journal.Reloaded += OnReloaded;
         RefreshBookmarks();
+    }
+
+    public void ConfigureDeductions(System.Action open)
+    {
+        _openDeductions = open;
+        if (IsInstanceValid(_deductionsButton))
+            _deductionsButton.Visible = open is not null;
     }
 
     public override void _ExitTree()
@@ -95,6 +115,7 @@ public partial class JournalUI : Control
         if (_journal is null || !IsInstanceValid(_journal))
             return;
         _journal.EntryAdded -= OnEntryAdded;
+        _journal.EntryUpdated -= OnEntryUpdated;
         _journal.UnreadChanged -= RefreshBookmarks;
         _journal.Reloaded -= OnReloaded;
     }
@@ -195,14 +216,22 @@ public partial class JournalUI : Control
             EntryIllustration.Visible = picture is not null;
         }
 
-        if (EntryText is not null)
-            EntryText.Text = Tr(entry.Description);
+        UpdateEntryText(entry);
         if (EntryScroll is not null)
             EntryScroll.ScrollVertical = 0;
 
         UpdatePageNavigation();
         _journal.MarkRead(entry);   // снимает «!» → UnreadChanged → RefreshBookmarks
         RefreshBookmarks();
+    }
+
+    private void UpdateEntryText(JournalEntry entry)
+    {
+        if (EntryText is null)
+            return;
+
+        var paragraphs = entry.DescriptionAdditions.Select(text => Tr(text).ToString());
+        EntryText.Text = string.Join("\n\n", paragraphs.Prepend(Tr(entry.Description).ToString()));
     }
 
     /// <summary>Листать записи раздела: -1 — назад, +1 — вперёд.</summary>
@@ -252,7 +281,13 @@ public partial class JournalUI : Control
 
         // для геймпада/клавиатуры: фокус на первую ссылку
         if (IsOpen && first is not null)
-            first.CallDeferred(Control.MethodName.GrabFocus);
+            CallDeferred(MethodName.FocusContentsLink, first);
+    }
+
+    private void FocusContentsLink(Control link)
+    {
+        if (IsOpen && IsInstanceValid(link) && link.IsInsideTree() && link.IsVisibleInTree())
+            link.GrabFocus();
     }
 
     /// <summary>Строка оглавления: [!] [иконка  N. Название]. Тема — вариация «JournalContentsLink».</summary>
@@ -308,6 +343,17 @@ public partial class JournalUI : Control
             RebuildContents();
         else
             UpdatePageNavigation();
+    }
+
+    private void OnEntryUpdated(JournalEntry entry)
+    {
+        if (!IsOpen || entry.Section != CurrentSection)
+            return;
+
+        if (CurrentEntry is null)
+            RebuildContents();
+        else if (CurrentEntry == entry)
+            UpdateEntryText(entry);
     }
 
     private void OnReloaded()
