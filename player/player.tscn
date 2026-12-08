@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b2allhimq627p"]
 
 [ext_resource type="Script" uid="uid://bq4geg7yrhevb" path="res://player/player.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://Resources/Models/character/Personaz_Walk_Godot.glb" id="2_character"]
+[ext_resource type="PackedScene" path="res://assets/characters/Personaz_Walk_Godot.glb" id="2_character"]
 [ext_resource type="Script" path="res://combat/duel_telegraph.gd" id="3_telegraph"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]

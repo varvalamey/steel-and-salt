@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://cr57lkfvkidvf" path="res://Scripts/Investigation/CaseArgument.cs" id="6_argument"]
 [ext_resource type="Script" uid="uid://cgn64y6mf34te" path="res://Scripts/Investigation/CaseLie.cs" id="7_lie"]
 [ext_resource type="Script" uid="uid://j2m6ri6oou0y" path="res://Scripts/Investigation/VerdictSlot.cs" id="8_slot"]
-[ext_resource type="PackedScene" uid="uid://c1gh0hs4gh5gi" path="res://Resources/Models/phone/Phone_999.glb" id="9_phone"]
+[ext_resource type="PackedScene" uid="uid://c1gh0hs4gh5gi" path="res://assets/furniture/Phone_999.glb" id="9_phone"]
 
 [sub_resource type="StandardMaterial3D" id="Fabric"]
 albedo_color = Color(0.24, 0.32, 0.36, 1)

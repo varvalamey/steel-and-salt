@@ -13,17 +13,17 @@
 [ext_resource type="PackedScene" path="res://Scenes/Prefabs/UI/Overlay/CaseInterrogation.tscn" id="15_interrogation"]
 [ext_resource type="PackedScene" path="res://Scenes/Prefabs/UI/Overlay/CaseDeductions.tscn" id="16_deductions"]
 [ext_resource type="Script" uid="uid://bc2khcofxxvb8" path="res://performance/apartment_quality.gd" id="ApartmentQuality"]
-[ext_resource type="PackedScene" uid="uid://b43h7rb2e2tt" path="res://performance/visuals/Bed.res" id="Batch_Bed"]
-[ext_resource type="PackedScene" uid="uid://dfkhpcmqx36hm" path="res://performance/visuals/Dresser.res" id="Batch_Dresser"]
-[ext_resource type="PackedScene" uid="uid://bkmjvdvhf6c5f" path="res://performance/visuals/Kitchen.res" id="Batch_Kitchen"]
-[ext_resource type="PackedScene" uid="uid://blj1n7eas53mb" path="res://performance/visuals/Vanity.res" id="Batch_Vanity"]
-[ext_resource type="Material" path="res://materials/apartment/Ceiling_Limewash.tres" id="Finish_Ceiling_Limewash"]
-[ext_resource type="Material" path="res://materials/apartment/Limestone.tres" id="Finish_Limestone"]
-[ext_resource type="Material" path="res://materials/apartment/Limewash.tres" id="Finish_Limewash"]
-[ext_resource type="Material" path="res://materials/apartment/Oak_Herringbone.tres" id="Finish_Oak_Herringbone"]
+[ext_resource type="PackedScene" uid="uid://b43h7rb2e2tt" path="res://assets/furniture/baked/Bed.res" id="Batch_Bed"]
+[ext_resource type="PackedScene" uid="uid://dfkhpcmqx36hm" path="res://assets/furniture/baked/Dresser.res" id="Batch_Dresser"]
+[ext_resource type="PackedScene" uid="uid://bkmjvdvhf6c5f" path="res://assets/furniture/baked/Kitchen.res" id="Batch_Kitchen"]
+[ext_resource type="PackedScene" uid="uid://blj1n7eas53mb" path="res://assets/furniture/baked/Vanity.res" id="Batch_Vanity"]
+[ext_resource type="Material" path="res://assets/materials/apartment/Ceiling_Limewash.tres" id="Finish_Ceiling_Limewash"]
+[ext_resource type="Material" path="res://assets/materials/apartment/Limestone.tres" id="Finish_Limestone"]
+[ext_resource type="Material" path="res://assets/materials/apartment/Limewash.tres" id="Finish_Limewash"]
+[ext_resource type="Material" path="res://assets/materials/apartment/Oak_Herringbone.tres" id="Finish_Oak_Herringbone"]
 [ext_resource type="PackedScene" uid="uid://do3ag2olhebr2" path="res://assets/furniture/Bath.glb" id="GLB_Bath"]
 [ext_resource type="PackedScene" uid="uid://xkghgvdgpbf6" path="res://assets/furniture/Bedroom.glb" id="GLB_Bedroom"]
-[ext_resource type="PackedScene" uid="uid://c1gh0hs4gh5gi" path="res://Resources/Models/phone/Phone_999.glb" id="GLB_Phone_999"]
+[ext_resource type="PackedScene" uid="uid://c1gh0hs4gh5gi" path="res://assets/furniture/Phone_999.glb" id="GLB_Phone_999"]
 [ext_resource type="PackedScene" uid="uid://b5rrsrc27w4um" path="res://assets/furniture/Threshold.glb" id="GLB_Threshold"]
 [ext_resource type="PackedScene" uid="uid://he1r0ugmifyk" path="res://assets/furniture/Toilet.glb" id="GLB_Toilet"]
 [ext_resource type="PackedScene" uid="uid://du2d7m3ckxx80" path="res://assets/furniture/Washbasin.glb" id="GLB_Washbasin"]
@@ -1100,10 +1100,10 @@ size = Vector3(0.1, 0.074, 1.74)
 background_mode = 1
 background_color = Color(0.063, 0.075, 0.093, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.77, 0.83, 0.94, 1)
-ambient_light_energy = 0.26
+ambient_light_color = Color(0.18084273, 0.65634084, 0.88460183, 1)
+ambient_light_energy = 0.09
 tonemap_mode = 3
-tonemap_white = 1.24
+tonemap_white = 3.04
 ssao_enabled = true
 ssao_radius = 0.48
 ssao_intensity = 0.8
@@ -1112,6 +1112,7 @@ ssao_detail = 0.35
 ssao_light_affect = 0.14
 ssil_radius = 1.45
 ssil_intensity = 0.38
+fog_enabled = true
 adjustment_enabled = true
 adjustment_contrast = 1.07
 adjustment_saturation = 0.89
