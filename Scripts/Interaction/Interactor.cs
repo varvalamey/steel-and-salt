@@ -44,6 +44,9 @@ public partial class Interactor : RayCast3D
 
     public override void _PhysicsProcess(double delta)
     {
+        if (!Input.IsActionPressed(InteractAction))
+            _waitForRelease = false;
+
         UpdateTarget(IsColliding() ? Resolve(GetCollider()) : null);
 
         if (CurrentTarget is null)
@@ -56,13 +59,17 @@ public partial class Interactor : RayCast3D
             PromptChanged?.Invoke(prompt);
         }
 
-        if (Input.IsActionJustReleased(InteractAction))
-            _waitForRelease = false;
-
         if (prompt.Data.RequiresHold)
             ProcessHold(prompt, (float)delta);
         else if (prompt.Available && Input.IsActionJustPressed(InteractAction))
             Perform();
+    }
+
+    public void SetInteractionEnabled(bool enabled)
+    {
+        SetPhysicsProcess(enabled);
+        if (!enabled)
+            UpdateTarget(null);
     }
 
     private void ProcessHold(InteractionPrompt prompt, float delta)

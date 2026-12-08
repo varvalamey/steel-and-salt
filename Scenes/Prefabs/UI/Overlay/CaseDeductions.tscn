@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Investigation/CaseDeductions.cs" id="1_deductions"]
+[ext_resource type="Script" path="res://Scripts/Investigation/FactPicker.cs" id="2_facts"]
+
+[node name="CaseDeductions" type="CanvasLayer" node_paths=PackedStringArray("Topics", "Facts", "Feedback", "Confirm", "Back")]
+process_mode = 3
+layer = 20
+visible = false
+script = ExtResource("1_deductions")
+Topics = NodePath("Panel/Margin/Layout/Columns/Topics")
+Facts = NodePath("Panel/Margin/Layout/Columns/Scroll/Facts")
+Feedback = NodePath("Panel/Margin/Layout/Feedback")
+Confirm = NodePath("Panel/Margin/Layout/Actions/Confirm")
+Back = NodePath("Panel/Margin/Layout/Actions/Back")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.06, 0.06, 0.06, 0.78)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.12
+anchor_top = 0.1
+anchor_right = 0.88
+anchor_bottom = 0.9
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="Layout" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "CASE_DEDUCTIONS_TAB"
+
+[node name="Feedback" type="Label" parent="Panel/Margin/Layout"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Columns" type="HBoxContainer" parent="Panel/Margin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Topics" type="VBoxContainer" parent="Panel/Margin/Layout/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Margin/Layout/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Facts" type="VBoxContainer" parent="Panel/Margin/Layout/Columns/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_facts")
+
+[node name="Actions" type="HBoxContainer" parent="Panel/Margin/Layout"]
+layout_mode = 2
+alignment = 2
+
+[node name="Confirm" type="Button" parent="Panel/Margin/Layout/Actions"]
+layout_mode = 2
+text = "CASE_DEDUCTION_CONFIRM"
+
+[node name="Back" type="Button" parent="Panel/Margin/Layout/Actions"]
+layout_mode = 2
+text = "CASE_BACK_TO_NOTEBOOK"

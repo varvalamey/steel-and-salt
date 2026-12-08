@@ -1,0 +1,296 @@
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using SteelAndSalt.Interaction;
+using SteelAndSalt.Journal;
+
+namespace SteelAndSalt.Investigation;
+
+public partial class CaseLevel : Node
+{
+    [Export] private CaseTable Table { get; set; }
+    [Export] private TutorialTable Tutorial { get; set; }
+    [Export] private Node3D ClueMarkers { get; set; }
+    [Export] private Marker3D ArenaMarker { get; set; }
+    [Export] private PackedScene ArenaScene { get; set; }
+    [Export] private Interactor Interactor { get; set; }
+    [Export] private ClueHud ClueHud { get; set; }
+    [Export] private JournalUI Notebook { get; set; }
+    [Export] private CaseDeductions Deductions { get; set; }
+    [Export] private CaseInterrogation Interrogation { get; set; }
+    [Export] private CaseVerdict Verdict { get; set; }
+
+    private readonly Dictionary<string, ClueTarget> _targets = new();
+    private readonly Dictionary<string, ClueSynergy> _updates = new();
+    private JournalManager _journal;
+    private Node3D _arena;
+    private bool _summonScheduled;
+    private bool _duelInProgress;
+
+    public override void _Ready()
+    {
+        _journal = JournalManager.Instance;
+        if (_journal is null || Table is null || string.IsNullOrWhiteSpace(Table.Id) ||
+            ClueMarkers is null || ArenaMarker is null || ArenaScene is null ||
+            Interactor is null || ClueHud is null || Verdict is null)
+        {
+            GD.PushError($"CaseLevel '{Name}': missing level table or scene references.");
+            return;
+        }
+
+        CreateClueTargets();
+        if (Interrogation is not null)
+            Interrogation.FactResolved += ResolveFact;
+        Verdict.SourceSealed += SealSource;
+        if (Notebook is not null && Deductions is not null && Table.Deductions.Count > 0)
+        {
+            Notebook.ConfigureDeductions(OpenDeductions);
+            Deductions.Deduced += RecordDeduction;
+            Deductions.Closed += ReturnToNotebook;
+        }
+        if (Table.CluesToSummon < 1 || Table.CluesToSummon > _targets.Count)
+            GD.PushError($"Case '{Table.Id}': summon threshold {Table.CluesToSummon} is invalid for {_targets.Count} clues.");
+
+        AddNote("briefing", Table.BriefingTitle, Table.BriefingText, -100);
+        AddNote("rumour", Table.RumourTitle, Table.RumourText, -90);
+        foreach (var fact in Table.InitialFacts)
+            AddFact(fact);
+        if (!string.IsNullOrWhiteSpace(Table.EntryLine))
+            ClueHud.ShowBriefMessage(Table.EntryLine);
+        if (Tutorial is not null)
+            foreach (var lesson in Tutorial.Lessons)
+                _journal.Add(lesson);
+
+        _journal.Reloaded += RefreshInvestigation;
+        RefreshInvestigation();
+    }
+
+    public override void _ExitTree()
+    {
+        if (IsInstanceValid(_journal))
+            _journal.Reloaded -= RefreshInvestigation;
+        if (IsInstanceValid(Notebook))
+            Notebook.ConfigureDeductions(null);
+        if (IsInstanceValid(Deductions))
+        {
+            Deductions.Deduced -= RecordDeduction;
+            Deductions.Closed -= ReturnToNotebook;
+        }
+        if (IsInstanceValid(Interrogation))
+            Interrogation.FactResolved -= ResolveFact;
+        if (IsInstanceValid(Verdict))
+            Verdict.SourceSealed -= SealSource;
+    }
+
+    internal bool Inspect(LevelClue clue)
+    {
+        if (_duelInProgress || !_targets.TryGetValue(clue.Id, out var target) || target.Clue != clue ||
+            !clue.RequiredClueIds.All(HasRecordedFact))
+            return false;
+
+        if (!HasRecordedFact(clue.Id))
+        {
+            if (!AddFact(clue))
+                return false;
+            RefreshInvestigation();
+        }
+        return true;
+    }
+
+    private void CreateClueTargets()
+    {
+        var markers = ClueMarkers.GetChildren().OfType<Marker3D>().ToDictionary(marker => marker.Name.ToString());
+        foreach (var clue in Table.Clues)
+        {
+            if (clue is null || string.IsNullOrWhiteSpace(clue.Id) ||
+                string.IsNullOrWhiteSpace(clue.Title) || string.IsNullOrWhiteSpace(clue.JournalText) ||
+                _targets.ContainsKey(clue.Id))
+            {
+                GD.PushError($"Case '{Table.Id}': an incomplete or duplicate clue '{clue?.Id}'.");
+                continue;
+            }
+
+            if (!markers.TryGetValue(clue.Id, out var marker))
+            {
+                GD.PushError($"Case '{Table.Id}': missing marker for clue '{clue.Id}'.");
+                continue;
+            }
+
+            var target = new ClueTarget { Name = "Inspect" };
+            target.Configure(this, clue);
+            marker.AddChild(target);
+            _targets.Add(clue.Id, target);
+        }
+    }
+
+    private void RefreshInvestigation()
+    {
+        _updates.Clear();
+        var inspected = _targets.Values.Select(target => target.Clue)
+            .Where(clue => HasRecordedFact(clue.Id)).ToArray();
+        var resolved = new HashSet<ClueSynergy>();
+        bool added;
+        do
+        {
+            added = false;
+            foreach (var clue in inspected)
+                foreach (var update in clue.Synergies)
+                {
+                    if (update is null || resolved.Contains(update) ||
+                        !update.RequiredClueIds.All(HasRecordedFact) ||
+                        !update.RequiredUpdateIds.All(_updates.ContainsKey))
+                        continue;
+
+                    resolved.Add(update);
+                    if (!string.IsNullOrWhiteSpace(update.Id))
+                        _updates.TryAdd(update.Id, update);
+                    added = true;
+                }
+        } while (added);
+
+        foreach (var clue in inspected)
+            _journal.UpdateDescriptionAdditions(FactKey(clue.Id), clue.Synergies
+                .Where(resolved.Contains).Select(update => update.JournalText).ToArray());
+
+        foreach (var target in _targets.Values)
+            target.SetDiscoveredArea(target.Clue.RequiredClueIds.All(HasRecordedFact));
+
+        QueueSummonIfReady();
+    }
+
+    private string FactKey(string id) => $"{Table.Id}:clue:{id}";
+    private bool HasRecordedFact(string id) => _journal.Has(FactKey(id));
+    private bool IsKnown(string id) => HasRecordedFact(id) || _updates.ContainsKey(id);
+
+    private bool AddFact(CaseFact fact) => _journal.Add(new JournalEntry
+    {
+        Id = FactKey(fact.Id),
+        Section = JournalSection.Items,
+        Title = fact.Title,
+        Description = fact.JournalText,
+    });
+
+    private void AddNote(string id, string title, string description, int sortOrder)
+    {
+        if (string.IsNullOrWhiteSpace(title))
+            return;
+        _journal.Add(new JournalEntry
+        {
+            Id = $"{Table.Id}:{id}",
+            Title = title,
+            Description = description,
+            SortOrder = sortOrder,
+        });
+    }
+
+    private CaseFact[] CollectedFacts() => Table.InitialFacts
+        .Concat(_targets.Values.Select(target => (CaseFact)target.Clue))
+        .Concat(_updates.Values)
+        .Concat(Table.Deductions)
+        .Concat(Table.Lies.SelectMany(lie => lie.EchoFacts))
+        .Where(fact => IsKnown(fact.Id))
+        .ToArray();
+
+    private void OpenDeductions() => Deductions.Present(Table.Deductions, CollectedFacts, IsKnown);
+
+    private void RecordDeduction(CaseDeduction deduction)
+    {
+        if (AddFact(deduction))
+            QueueSummonIfReady();
+    }
+
+    private void ReturnToNotebook() => Notebook.Open(JournalSection.Items);
+
+    private void QueueSummonIfReady()
+    {
+        if (_arena is not null || _summonScheduled || Table.CluesToSummon < 1)
+            return;
+
+        int inspected = _targets.Keys.Count(HasRecordedFact);
+        if (inspected < Table.CluesToSummon)
+        {
+            ClueHud.ShowSummonHint(string.Format(Tr("CASE_CLUE_PROGRESS"), inspected, Table.CluesToSummon));
+            return;
+        }
+
+        if (!Table.SummonRequiredFactIds.All(IsKnown))
+        {
+            if (!string.IsNullOrEmpty(Table.MissingFactsHint))
+                ClueHud.ShowSummonHint(Table.MissingFactsHint);
+            return;
+        }
+
+        _summonScheduled = true;
+        CallDeferred(MethodName.SpawnArena);
+    }
+
+    private void SpawnArena()
+    {
+        _arena = ArenaScene.Instantiate<Node3D>();
+        _arena.Set("show_ghost_before_duel", false);
+        _arena.Connect("duel_started", Callable.From(OnDuelStarted));
+        _arena.Connect("duel_finished", Callable.From<bool>(OnDuelFinished));
+        if (Interrogation is not null && Table.Lies.Count > 0)
+            _arena.Connect("interrogation_requested", Callable.From<int>(OnInterrogationRequested));
+        ArenaMarker.AddChild(_arena);
+        ClueHud.ShowSummonHint(Table.SummonHint);
+    }
+
+    private void OnDuelStarted()
+    {
+        _duelInProgress = true;
+        Interactor.SetInteractionEnabled(false);
+        ClueHud.Hide();
+        UpdateLieAboveCircle();
+    }
+
+    private void OnInterrogationRequested(int phaseIndex)
+    {
+        if (phaseIndex >= Table.Lies.Count || Table.Lies[phaseIndex].Arguments.Count == 0)
+        {
+            GD.PushError($"Case '{Table.Id}': no arguments for phase {phaseIndex + 1}.");
+            _arena.Call("submit_fact", false);
+            return;
+        }
+
+        Interrogation.Present(Table.Lies[phaseIndex], CollectedFacts(), phaseIndex + 1 == Table.Lies.Count);
+    }
+
+    private void ResolveFact(CaseLie lie, bool correct)
+    {
+        if (correct)
+            foreach (var fact in lie.EchoFacts)
+                AddFact(fact);
+
+        _arena.Call("submit_fact", correct);
+        if (_arena.Get("is_active").AsBool())
+            UpdateLieAboveCircle();
+    }
+
+    private void UpdateLieAboveCircle()
+    {
+        var ghost = _arena.Get("ghost").AsGodotObject();
+        int index = ghost.Get("phase_index").AsInt32();
+        if (index < Table.Lies.Count)
+            _arena.Call("set_lie", Tr(Table.Lies[index].Claim));
+    }
+
+    private void OnDuelFinished(bool won)
+    {
+        if (won)
+        {
+            var duelist = _arena.Get("duelist").AsGodotObject();
+            var facts = CollectedFacts();
+            if (Table.VerdictFactIds.Length > 0)
+                facts = facts.Where(fact => Table.VerdictFactIds.Contains(fact.Id)).ToArray();
+            Verdict.Present(Table, facts, duelist.Get("warmth").AsGodotObject() as Node);
+            return;
+        }
+
+        _duelInProgress = false;
+        Interactor.SetInteractionEnabled(true);
+        ClueHud.Show();
+    }
+
+    private void SealSource() => _arena.Call("seal_source");
+}
