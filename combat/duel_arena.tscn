@@ -14,13 +14,37 @@ albedo_color = Color(0.95, 0.95, 0.92, 1)
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_trigger"]
 radius = 1.2
 
-[node name="DuelArena" type="Node3D" unique_id=770879805 node_paths=PackedStringArray("ghost", "duelist", "duel_camera", "player_mark", "trigger")]
+[sub_resource type="Shader" id="Shader_silver_grid"]
+code = "shader_type spatial;
+render_mode unshaded, cull_disabled;
+
+void fragment() {
+	vec2 grid = abs(fract(UV * 18.0) - vec2(0.5));
+	if (distance(UV, vec2(0.5)) > 0.49 || min(grid.x, grid.y) > 0.075) {
+		discard;
+	}
+	ALBEDO = vec3(0.75, 0.81, 0.87);
+	EMISSION = vec3(0.22, 0.26, 0.31);
+}"
+
+[sub_resource type="ShaderMaterial" id="Material_silver_grid"]
+render_priority = 0
+shader = SubResource("Shader_silver_grid")
+
+[sub_resource type="PlaneMesh" id="Plane_silver_grid"]
+material = SubResource("Material_silver_grid")
+size = Vector2(2.85, 2.85)
+
+[node name="DuelArena" type="Node3D" unique_id=770879805 node_paths=PackedStringArray("ghost", "duelist", "duel_camera", "player_mark", "exit_mark", "trigger", "lie_label", "silver_mesh")]
 script = ExtResource("1_arena")
 ghost = NodePath("Ghost")
 duelist = NodePath("PlayerDuelist")
 duel_camera = NodePath("DuelCamera")
 player_mark = NodePath("PlayerMark")
+exit_mark = NodePath("ExitMark")
 trigger = NodePath("Trigger")
+lie_label = NodePath("LieLabel")
+silver_mesh = NodePath("SilverMesh")
 
 [node name="SaltCircle" type="CSGCylinder3D" parent="." unique_id=588467309]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
@@ -44,11 +68,29 @@ shape = SubResource("CylinderShape3D_trigger")
 [node name="PlayerMark" type="Marker3D" parent="." unique_id=1048795831]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0724463, 0, -0.30302894)
 
+[node name="ExitMark" type="Marker3D" parent="." unique_id=974080356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -1.95)
+
+[node name="LieLabel" type="Label3D" parent="." unique_id=885731295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+visible = false
+pixel_size = 0.0028
+billboard = 1
+no_depth_test = true
+font_size = 66
+outline_size = 16
+
+[node name="SilverMesh" type="MeshInstance3D" parent="." unique_id=920160849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+visible = false
+cast_shadow = 0
+mesh = SubResource("Plane_silver_grid")
+
 [node name="Ghost" parent="." unique_id=1277725955 instance=ExtResource("2_ghost")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, 0)
 
 [node name="DuelCamera" type="Camera3D" parent="." unique_id=254422591]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 1.65, 0.6749524)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.224758, 1.9, 0.51747584)
 fov = 50.0
 
 [node name="GhostLight" type="OmniLight3D" parent="." unique_id=183824515]

@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/Journal/JournalPickup.cs" id="1_pickup"]
+
+[sub_resource type="StandardMaterial3D" id="Material_clue"]
+albedo_color = Color(0.93, 0.61, 0.25, 1)
+emission_enabled = true
+emission = Color(0.93, 0.61, 0.25, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="BoxMesh" id="Mesh_clue"]
+material = SubResource("Material_clue")
+size = Vector3(0.65, 0.65, 0.65)
+
+[sub_resource type="BoxShape3D" id="Shape_clue"]
+size = Vector3(0.9, 1.5, 0.9)
+
+[node name="ClueCube" type="Area3D"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("1_pickup")
+Type = 4
+KeepInWorld = true
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.325, 0)
+mesh = SubResource("Mesh_clue")
+
+[node name="Hitbox" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.75, 0)
+shape = SubResource("Shape_clue")

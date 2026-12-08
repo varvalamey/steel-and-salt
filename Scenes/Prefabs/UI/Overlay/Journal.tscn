@@ -151,6 +151,12 @@ text = "!"
 label_settings = SubResource("LabelSettings_badge")
 horizontal_alignment = 1
 
+[node name="Deductions" type="Button" parent="JournalUI/Book/Bookmarks"]
+visible = false
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+text = "CASE_DEDUCTIONS_TITLE"
+
 [node name="Cover" type="Panel" parent="JournalUI/Book" unique_id=1424029208]
 layout_mode = 1
 anchors_preset = 15

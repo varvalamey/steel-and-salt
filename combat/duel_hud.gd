@@ -12,7 +12,7 @@ extends CanvasLayer
 @export var phase_label: Label
 @export var warmth_label: Label
 @export var concentration_bar: ProgressBar
-## «Space — контратака», виден при полной шкале.
+## «Space — контратака», виден после защиты с полной шкалой.
 @export var counter_hint: Control
 @export var message_label: Label
 @export var head_label: Label
@@ -29,7 +29,7 @@ extends CanvasLayer
 ## Зону закрывает призрак — туда бить бесполезно.
 @export var zone_ghost_guard_color: Color = Color(0.35, 0.6, 1.0, 1.0)
 ## Замах призрака — сюда нужно ставить блок.
-@export var zone_windup_color: Color = Color(1.0, 0.3, 0.2, 1.0)
+@export var zone_windup_color: Color = Color(0.56, 1.0, 0.84, 1.0)
 
 @export_group("Messages")
 @export_range(0.1, 5.0, 0.1, "suffix:s") var message_time: float = 1.2
@@ -40,6 +40,7 @@ var _duelist: PlayerDuelist
 var _ghost: Ghost
 var _zone_labels: Dictionary[CombatTypes.Zone, Label] = {}
 var _message_tween: Tween
+var _shown_phase: int = -1
 
 
 func _ready() -> void:
@@ -63,9 +64,10 @@ func _ready() -> void:
 
 	arena.duel_started.connect(_on_duel_started)
 	arena.duel_ended.connect(_on_duel_ended)
+	arena.duel_finished.connect(_on_duel_finished)
 	_duelist.attacked.connect(_on_attacked)
 	_duelist.defended.connect(_on_defended)
-	_duelist.countered.connect(_show_message.bind("COMBAT_MESSAGE_COUNTER"))
+	_duelist.counter_ready_changed.connect(_on_counter_ready_changed)
 	_duelist.counter_failed.connect(_show_message.bind("COMBAT_MESSAGE_COUNTER_NOT_READY"))
 	_duelist.concentration.changed.connect(_on_concentration_changed)
 	if _duelist.warmth != null:
@@ -104,15 +106,22 @@ func _on_duel_started() -> void:
 	if message_label != null:
 		message_label.text = ""
 	_on_concentration_changed(_duelist.concentration.value, _duelist.concentration.max_value)
+	_on_counter_ready_changed(_duelist.counter_ready)
 	if _duelist.warmth != null:
 		_on_warmth_changed(_duelist.warmth.current, _duelist.warmth.max_warmth)
 
 
 func _on_duel_ended(won: bool) -> void:
 	_show_message("COMBAT_MESSAGE_WIN" if won else "COMBAT_MESSAGE_LOSE")
-	await get_tree().create_timer(arena.end_delay).timeout
-	if not arena.is_active:
-		root.visible = false
+
+
+func _on_duel_finished(_won: bool) -> void:
+	root.hide()
+
+
+func _on_counter_ready_changed(ready: bool) -> void:
+	if counter_hint != null:
+		counter_hint.visible = ready
 
 
 func _on_attacked(_zone: CombatTypes.Zone, result: CombatTypes.AttackResult) -> void:
@@ -124,6 +133,8 @@ func _on_attacked(_zone: CombatTypes.Zone, result: CombatTypes.AttackResult) -> 
 
 
 func _on_defended(_zone: CombatTypes.Zone, result: CombatTypes.DefenseResult) -> void:
+	if not arena.is_active:
+		return
 	match result:
 		CombatTypes.DefenseResult.PARRIED:
 			_show_message("COMBAT_MESSAGE_PARRY")
@@ -137,8 +148,6 @@ func _on_concentration_changed(value: float, maximum: float) -> void:
 	if concentration_bar != null:
 		concentration_bar.max_value = maximum
 		concentration_bar.value = value
-	if counter_hint != null:
-		counter_hint.visible = value >= maximum
 
 
 func _on_warmth_changed(current: int, maximum: int) -> void:
@@ -148,12 +157,13 @@ func _on_warmth_changed(current: int, maximum: int) -> void:
 
 
 func _on_phase_changed(index: int, total: int) -> void:
+	if _shown_phase >= 0 and index > _shown_phase:
+		_show_message("COMBAT_MESSAGE_PHASE_BROKEN")
+	_shown_phase = index
 	var phase := _ghost.phases[index]
 	var title := tr(phase.title) if not phase.title.is_empty() else tr("COMBAT_PHASE") % (index + 1)
 	if phase_label != null:
 		phase_label.text = "%s  (%d / %d)" % [title, index + 1, total]
-	if index > 0:
-		_show_message("COMBAT_MESSAGE_PHASE_BROKEN")
 
 
 func _show_message(key: String) -> void:
