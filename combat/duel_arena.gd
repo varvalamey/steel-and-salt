@@ -1,33 +1,32 @@
 class_name DuelArena
 extends Node3D
-## Солевой круг. Игрок входит в Trigger — начинается дуэль: управление Норой отключается,
-## включается камера дуэли, игрок ставится на PlayerMark лицом к призраку.
-## Победа — призрак сломлен (все фазы), поражение — кончилось Тепло.
-## Повторно дуэль начинается только после того, как игрок выйдет из круга и войдёт снова.
 
 signal duel_started
 signal duel_ended(won: bool)
+signal duel_finished(won: bool)
+signal interrogation_requested(phase_index: int)
 
 @export var ghost: Ghost
 @export var duelist: PlayerDuelist
 @export var duel_camera: Camera3D
-## Куда ставится игрок на время дуэли.
 @export var player_mark: Marker3D
-## Зона входа в круг. Пусто — дуэль запускается только вызовом start_duel().
+@export var exit_mark: Marker3D
 @export var trigger: Area3D
+@export var lie_label: Label3D
+@export var silver_mesh: MeshInstance3D
 
 @export_group("Rules")
 @export var start_on_enter: bool = true
-## Пауза между концом дуэли и возвратом управления (успеть прочитать итог).
-@export_range(0.0, 5.0, 0.1, "suffix:s") var end_delay: float = 1.5
-## Высота точки на призраке, куда смотрит камера дуэли.
+@export var show_ghost_before_duel: bool = true
+@export_range(0.0, 5.0, 0.1, "suffix:s") var end_delay: float = 0.8
 @export var look_height: float = 1.2
 
 var is_active: bool = false
 var player: Player
-
 var _previous_camera: Camera3D
-var _wait_for_exit: bool = false # после дуэли не начинать новую, пока игрок не выйдет из круга
+var _finishing: bool = false
+var _interrogating: bool = false
+var _solved: bool = false
 
 
 func _ready() -> void:
@@ -37,20 +36,20 @@ func _ready() -> void:
 
 	ghost.target = duelist
 	duelist.opponent = ghost
+	ghost.visible = show_ghost_before_duel
 	ghost.defeated.connect(_on_ghost_defeated)
+	ghost.telegraph_changed.connect(_on_telegraph_changed)
+	duelist.countered.connect(_on_countered)
 	if duelist.warmth != null:
 		duelist.warmth.depleted.connect(_on_warmth_depleted)
 	if player_mark != null:
 		ghost.look_at(Vector3(player_mark.global_position.x, ghost.global_position.y, player_mark.global_position.z))
-
 	if trigger != null:
 		trigger.body_entered.connect(_on_body_entered)
-		trigger.body_exited.connect(_on_body_exited)
 
 
-## Начать дуэль с игроком.
 func start_duel(new_player: Player) -> void:
-	if is_active or new_player == null:
+	if is_active or _finishing or _solved or new_player == null or ghost == null or duelist == null:
 		return
 
 	is_active = true
@@ -63,50 +62,81 @@ func start_duel(new_player: Player) -> void:
 
 	if duel_camera != null:
 		_previous_camera = get_viewport().get_camera_3d()
-		duel_camera.look_at(ghost.global_position + Vector3.UP * look_height)
+		var center := player.global_position.lerp(ghost.global_position, 0.55)
+		duel_camera.look_at(center + Vector3.UP * look_height)
 		duel_camera.make_current()
 
 	duelist.reset()
 	duelist.active = true
+	ghost.show()
 	ghost.begin_duel()
 	duel_started.emit()
 
 
-## Закончить дуэль. won — призрак сломлен.
+func set_lie(text: String) -> void:
+	if lie_label != null:
+		lie_label.text = text
+		lie_label.visible = is_active and not text.is_empty()
+
+
+func submit_fact(correct: bool) -> void:
+	if not is_active or not _interrogating:
+		return
+
+	_interrogating = false
+	if correct:
+		ghost.advance_phase()
+	else:
+		duelist.concentration.reset()
+		if duelist.warmth != null:
+			duelist.warmth.take_hit()
+		if is_active:
+			ghost.begin_duel()
+
+	if is_active:
+		duelist.active = true
+
+
+func seal_source() -> void:
+	if _solved and silver_mesh != null:
+		silver_mesh.show()
+		ghost.hide()
+
+
 func end_duel(won: bool) -> void:
 	if not is_active:
 		return
 
 	is_active = false
-	_wait_for_exit = true
+	_finishing = true
+	_interrogating = false
+	_solved = won
 	duelist.active = false
+	set_lie("")
 	if not won:
 		ghost.stop_duel()
 	duel_ended.emit(won)
 
-	if end_delay > 0.0:
-		await get_tree().create_timer(end_delay).timeout
-	_release_player()
-
-
-func _release_player() -> void:
-	if player != null and is_instance_valid(player):
+	await get_tree().create_timer(end_delay, false).timeout
+	if is_instance_valid(player):
+		if not won and exit_mark != null:
+			player.global_position = exit_mark.global_position
+			player.velocity = Vector3.ZERO
 		player.controls_enabled = true
-	if _previous_camera != null and is_instance_valid(_previous_camera):
+		player.set_duel_warning(CombatTypes.Zone.NONE)
+	player = null
+	if not won and is_instance_valid(_previous_camera):
 		_previous_camera.make_current()
 	_previous_camera = null
+	if not won:
+		ghost.visible = show_ghost_before_duel
+	_finishing = false
+	duel_finished.emit(won)
 
-
-# --- Сигналы ---
 
 func _on_body_entered(body: Node3D) -> void:
-	if start_on_enter and not _wait_for_exit and body is Player:
+	if start_on_enter and body is Player:
 		start_duel.call_deferred(body as Player)
-
-
-func _on_body_exited(body: Node3D) -> void:
-	if body is Player and not is_active:
-		_wait_for_exit = false
 
 
 func _on_ghost_defeated() -> void:
@@ -115,3 +145,21 @@ func _on_ghost_defeated() -> void:
 
 func _on_warmth_depleted() -> void:
 	end_duel(false)
+
+
+func _on_telegraph_changed(zone: CombatTypes.Zone) -> void:
+	if is_instance_valid(player):
+		player.set_duel_warning(zone)
+
+
+func _on_countered() -> void:
+	if not is_active or _interrogating:
+		return
+	_interrogating = true
+	duelist.active = false
+	ghost.suspend_for_interrogation()
+	if get_signal_connection_list(&"interrogation_requested").is_empty():
+		# Боевой полигон без таблицы дела.
+		submit_fact(true)
+	else:
+		interrogation_requested.emit(ghost.phase_index)

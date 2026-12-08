@@ -23,6 +23,7 @@ public partial class JournalEntry : Resource
     [Export] public string Title { get; set; } = "";
     /// <summary>Текст страницы. Поддерживает BBCode.</summary>
     [Export(PropertyHint.MultilineText)] public string Description { get; set; } = "";
+    internal string[] DescriptionAdditions { get; set; } = [];
     /// <summary>Маленькая иконка в оглавлении.</summary>
     [Export] public Texture2D Icon { get; set; }
     /// <summary>Картинка на странице записи. Пусто — для предметов берётся Icon.</summary>

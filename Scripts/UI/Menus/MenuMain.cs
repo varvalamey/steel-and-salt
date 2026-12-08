@@ -1,5 +1,5 @@
 using Godot;
-using System;
+using SteelAndSalt.Journal;
 
 namespace SteelAndSalt.Menus;
 
@@ -16,7 +16,6 @@ public partial class MenuMain : Control
     [Export] private Control OverlayContainer;
 
     [ExportSubgroup("Prefabs")]
-    [Export] private PackedScene scnSaveSelection;
     [Export] private PackedScene scnSettings;
     [Export] private PackedScene scnCredits;
     [Export] private PopupConfirmation popup;
@@ -24,14 +23,22 @@ public partial class MenuMain : Control
     [ExportSubgroup("Game Entry")]
     [Export] private PackedScene scnGameLevel;
 
-    private string SAVE_FILE_PATH;
-
     public override void _Ready()
     {
-        btnPlay.Pressed += () => OverlayOpen(scnSaveSelection);
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+        btnPlay.Pressed += Play;
         btnSettings.Pressed += () => OverlayOpen(scnSettings);
         btnCredits.Pressed += () => OverlayOpen(scnCredits);
         btnQuit.Pressed += () => popup.Open(OnQuitPressed, null);
+    }
+
+    private void Play()
+    {
+        var error = GetTree().ChangeSceneToPacked(scnGameLevel);
+        if (error == Error.Ok)
+            JournalManager.Instance?.Clear();
+        else
+            GD.PushError($"Could not start the game: {error}");
     }
 
     private void OverlayOpen(PackedScene scn)

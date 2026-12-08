@@ -5,24 +5,39 @@
 [ext_resource type="PackedScene" uid="uid://d0dac4hqspy26" path="res://Scenes/Prefabs/UI/Menus/MenuPause.tscn" id="3_eylvp"]
 [ext_resource type="PackedScene" uid="uid://b7efpiswodin4" path="res://Scenes/Prefabs/UI/Overlay/Journal.tscn" id="4_journal"]
 [ext_resource type="Script" uid="uid://u24bdhjbtwyi" path="res://Scripts/Interaction/Interactor.cs" id="5_interactor"]
-[ext_resource type="PackedScene" path="res://Scenes/Prefabs/ClueCube.tscn" id="6_cube"]
-[ext_resource type="Resource" path="res://Resources/Journal/VictimFlatClue1.tres" id="7_clue1"]
-[ext_resource type="Resource" uid="uid://5s0hkp4in1s1" path="res://Resources/Journal/VictimFlatClue2.tres" id="8_clue2"]
-[ext_resource type="Resource" uid="uid://dmjl6grh4jtmt" path="res://Resources/Journal/VictimFlatClue3.tres" id="9_clue3"]
+[ext_resource type="Script" uid="uid://bfgqwle5e3cf6" path="res://Scripts/Investigation/CaseLevel.cs" id="6_case"]
+[ext_resource type="Resource" uid="uid://dvjk4jgik607h" path="res://Resources/Investigation/VictimFlatCase.tres" id="7_table"]
+[ext_resource type="Resource" uid="uid://c5lwqke7i23jm" path="res://Resources/Investigation/Tutorial.tres" id="8_tutorial"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/UI/Overlay/CaseVerdict.tscn" id="9_verdict"]
 [ext_resource type="Script" uid="uid://bmqpp2xctucxs" path="res://Scripts/UI/Journal/ClueHud.cs" id="10_clue_hud"]
 [ext_resource type="PackedScene" uid="uid://1451x2060bnt" path="res://Resources/Models/bed/Frost_Bed.glb" id="11_b8l22"]
-[ext_resource type="PackedScene" uid="uid://c1gh0hs4gh5gi" path="res://Resources/Models/phone/Phone_999.glb" id="12_jxgpk"]
+[ext_resource type="PackedScene" uid="uid://cxu0t6ouausum" path="res://Resources/Models/dresser/Dresser.glb" id="12_dresser"]
 [ext_resource type="PackedScene" uid="uid://dbvykb1jhegdc" path="res://Resources/Models/vanity/Frost_Vanity.glb" id="13_d8ct2"]
 [ext_resource type="PackedScene" uid="uid://b7by63avjks2f" path="res://Resources/Models/wardrobe/Wardrobe.glb" id="14_fpjdd"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/UI/Overlay/CaseInterrogation.tscn" id="15_interrogation"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/UI/Overlay/CaseDeductions.tscn" id="16_deductions"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_clue_hud"]
 outline_size = 6
 outline_color = Color(0.07, 0.1, 0.08, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_clue_fact"]
+[sub_resource type="LabelSettings" id="LabelSettings_clue_title"]
 font_size = 24
 outline_size = 8
 outline_color = Color(0.07, 0.1, 0.08, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_table"]
+albedo_color = Color(0.27, 0.18, 0.14, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_drinkware"]
+albedo_color = Color(0.55, 0.57, 0.58, 1)
+metallic = 0.45
+
+[sub_resource type="CylinderMesh" id="Mesh_empty_glass"]
+material = SubResource("Material_drinkware")
+top_radius = 0.06
+bottom_radius = 0.035
+height = 0.15
 
 [node name="victim\'s flat" type="Node3D" unique_id=1438654312]
 
@@ -216,7 +231,7 @@ script = ExtResource("5_interactor")
 Actor = NodePath("../../../../../..")
 Reach = 5.5
 
-[node name="DuelArena" parent="." unique_id=770879805 instance=ExtResource("2_ful3y")]
+[node name="ArenaMarker" type="Marker3D" parent="." unique_id=1051803648]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.175, -0.94, 7.5999994)
 
 [node name="PauseLayer" type="CanvasLayer" parent="." unique_id=364084045]
@@ -225,23 +240,37 @@ layer = 10
 [node name="MenuPause" parent="PauseLayer" unique_id=1398047756 instance=ExtResource("3_eylvp")]
 metadata/_edit_use_anchors_ = true
 
-[node name="Clues" type="Node3D" parent="." unique_id=330564598]
+[node name="ClueMarkers" type="Node3D" parent="." unique_id=330564598]
 
-[node name="Clue1" parent="Clues" unique_id=302625297 instance=ExtResource("6_cube")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.35, -0.9416001, -2.1999998)
-Entry = ExtResource("7_clue1")
+[node name="mess" type="Marker3D" parent="ClueMarkers" unique_id=1739881183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, -0.85, 0.25)
 
-[node name="Clue2" parent="Clues" unique_id=1260926820 instance=ExtResource("6_cube")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.65, -0.9416001, 5.2000003)
-Entry = ExtResource("8_clue2")
+[node name="dinner" type="Marker3D" parent="ClueMarkers" unique_id=1500193089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 0, 0.85)
 
-[node name="Clue3" parent="Clues" unique_id=1425751059 instance=ExtResource("6_cube")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -0.9416, 0.25)
-Entry = ExtResource("9_clue3")
+[node name="medicine" type="Marker3D" parent="ClueMarkers" unique_id=1174992364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, -0.81, 5.55)
 
-[node name="Clue4" parent="Clues" unique_id=304084351 instance=ExtResource("6_cube")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, -0.9416, 2.95)
-Entry = ExtResource("9_clue3")
+[node name="door" type="Marker3D" parent="ClueMarkers" unique_id=390529321]
+transform = Transform3D(0.7518057, 0, -0.65938467, 0, 1, 0, 0.65938467, 0, 0.7518057, 7.3, 0.1000002, 3.1000004)
+
+[node name="scratches" type="Marker3D" parent="ClueMarkers" unique_id=1994230375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, -0.931, 3.31)
+
+[node name="phone" type="Marker3D" parent="ClueMarkers" unique_id=2047484881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.78, -0.89, 3.79)
+
+[node name="frost_bed" type="Marker3D" parent="ClueMarkers" unique_id=223986530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, -0.925, 6.75)
+
+[node name="frost_hall" type="Marker3D" parent="ClueMarkers" unique_id=520549677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.82, -0.925, 3.09)
+
+[node name="frost_kitchen" type="Marker3D" parent="ClueMarkers" unique_id=1471683372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.13, -0.925, -2.58)
+
+[node name="perfume" type="Marker3D" parent="ClueMarkers" unique_id=697530203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.52, -0.805, 6.49)
 
 [node name="ClueHud" type="CanvasLayer" parent="." unique_id=124750263 node_paths=PackedStringArray("ClueInteractor")]
 script = ExtResource("10_clue_hud")
@@ -269,38 +298,107 @@ offset_top = 18.0
 label_settings = SubResource("LabelSettings_clue_hud")
 horizontal_alignment = 1
 
-[node name="JournalHint" type="Label" parent="ClueHud" unique_id=2001465849]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 22.0
-offset_top = -42.0
-text = "[J] Журнал"
-label_settings = SubResource("LabelSettings_clue_hud")
-
-[node name="Fact" type="Label" parent="ClueHud" unique_id=1719081671]
+[node name="ClueTitle" type="Label" parent="ClueHud" unique_id=1719081671]
 visible = false
 anchors_preset = -1
-anchor_top = 0.8
+anchor_top = 0.7
 anchor_right = 1.0
-anchor_bottom = 0.8
-label_settings = SubResource("LabelSettings_clue_fact")
+anchor_bottom = 0.7
+label_settings = SubResource("LabelSettings_clue_title")
 horizontal_alignment = 1
 
-[node name="FactTimer" type="Timer" parent="ClueHud" unique_id=495204947]
-wait_time = 4.0
+[node name="Status" type="VBoxContainer" parent="ClueHud" unique_id=2118509099]
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 1.0
+anchor_right = 0.94
+anchor_bottom = 1.0
+offset_top = -24.0
+offset_bottom = -24.0
+grow_vertical = 0
+mouse_filter = 2
+alignment = 2
+
+[node name="JournalNotice" type="Label" parent="ClueHud/Status" unique_id=1222069931]
+visible = false
+layout_mode = 2
+label_settings = SubResource("LabelSettings_clue_hud")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SummonHint" type="Label" parent="ClueHud/Status" unique_id=1251117949]
+visible = false
+layout_mode = 2
+label_settings = SubResource("LabelSettings_clue_hud")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TitleTimer" type="Timer" parent="ClueHud" unique_id=495204947]
+wait_time = 3.0
+one_shot = true
+
+[node name="NoticeTimer" type="Timer" parent="ClueHud" unique_id=1464816473]
+wait_time = 6.0
 one_shot = true
 
 [node name="Journal" parent="." unique_id=865616750 instance=ExtResource("4_journal")]
 
-[node name="JournalUI" parent="Journal" index="0" unique_id=402589069]
-StartSection = 1
+[node name="CaseVerdict" parent="." unique_id=991963411 instance=ExtResource("9_verdict")]
+
+[node name="CaseInterrogation" parent="." unique_id=1706171318 instance=ExtResource("15_interrogation")]
+
+[node name="CaseDeductions" parent="." unique_id=513594760 instance=ExtResource("16_deductions")]
+
+[node name="Investigation" type="Node" parent="." unique_id=2124180737 node_paths=PackedStringArray("ClueMarkers", "ArenaMarker", "Interactor", "ClueHud", "Interrogation", "Verdict")]
+script = ExtResource("6_case")
+Table = ExtResource("7_table")
+Tutorial = ExtResource("8_tutorial")
+ClueMarkers = NodePath("../ClueMarkers")
+ArenaMarker = NodePath("../ArenaMarker")
+ArenaScene = ExtResource("2_ful3y")
+Interactor = NodePath("../Player/CameraPivot/PitchPivot/ShoulderArm/BackArm/Camera3D/ClueInteractor")
+ClueHud = NodePath("../ClueHud")
+Interrogation = NodePath("../CaseInterrogation")
+Verdict = NodePath("../CaseVerdict")
 
 [node name="Frost_Bed" parent="." unique_id=675728546 instance=ExtResource("11_b8l22")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.6, -0.90000004, 9.499999)
 
-[node name="Phone_999" parent="." unique_id=1591077670 instance=ExtResource("12_jxgpk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0.29999995, 9)
+[node name="Dresser" parent="." unique_id=1198191062 instance=ExtResource("12_dresser")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, -0.9416, 4.04)
+
+[node name="DinnerTable" type="CSGBox3D" parent="." unique_id=1328152589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.68, -0.27, 0.87)
+size = Vector3(1.1, 0.12, 0.76)
+material = SubResource("Material_table")
+
+[node name="DinnerLeg1" type="CSGBox3D" parent="." unique_id=1819163130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.22, -0.625, 0.57)
+size = Vector3(0.09, 0.62, 0.09)
+material = SubResource("Material_table")
+
+[node name="DinnerLeg2" type="CSGBox3D" parent="." unique_id=347213683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.14, -0.625, 0.57)
+size = Vector3(0.09, 0.62, 0.09)
+material = SubResource("Material_table")
+
+[node name="DinnerLeg3" type="CSGBox3D" parent="." unique_id=1644245687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.22, -0.625, 1.17)
+size = Vector3(0.09, 0.62, 0.09)
+material = SubResource("Material_table")
+
+[node name="DinnerLeg4" type="CSGBox3D" parent="." unique_id=860593368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.14, -0.625, 1.17)
+size = Vector3(0.09, 0.62, 0.09)
+material = SubResource("Material_table")
+
+[node name="EmptyGlass1" type="MeshInstance3D" parent="." unique_id=1085856218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.48, -0.12, 0.72)
+mesh = SubResource("Mesh_empty_glass")
+
+[node name="EmptyGlass2" type="MeshInstance3D" parent="." unique_id=2026498392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.92, -0.12, 1.03)
+mesh = SubResource("Mesh_empty_glass")
 
 [node name="Frost_Vanity" parent="." unique_id=230948242 instance=ExtResource("13_d8ct2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.90000004, 4.9)
@@ -309,4 +407,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.90000004, 4.9)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.9000003, -0.90000004, 6.1)
 
 [editable path="Player"]
-[editable path="Journal"]

@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Investigation/CaseVerdict.cs" id="1_verdict"]
+
+[node name="CaseVerdict" type="CanvasLayer" node_paths=PackedStringArray("Header", "WarmthLabel", "Feedback", "Statement", "Puzzle", "Slots", "Facts", "Confirm", "Result", "Title", "Body", "MenuButton")]
+process_mode = 3
+layer = 20
+visible = false
+script = ExtResource("1_verdict")
+Header = NodePath("Panel/Margin/Layout/Header")
+WarmthLabel = NodePath("Panel/Margin/Layout/Puzzle/Warmth")
+Feedback = NodePath("Panel/Margin/Layout/Puzzle/Feedback")
+Statement = NodePath("Panel/Margin/Layout/Statement")
+Puzzle = NodePath("Panel/Margin/Layout/Puzzle")
+Slots = NodePath("Panel/Margin/Layout/Puzzle/Slots")
+Facts = NodePath("Panel/Margin/Layout/Puzzle/Scroll/Facts")
+Confirm = NodePath("Panel/Margin/Layout/Puzzle/Confirm")
+Result = NodePath("Panel/Margin/Layout/Result")
+Title = NodePath("Panel/Margin/Layout/Result/Title")
+Body = NodePath("Panel/Margin/Layout/Result/Body")
+MenuButton = NodePath("Panel/Margin/Layout/Result/Menu")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.06, 0.06, 0.06, 0.76)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.12
+anchor_top = 0.09
+anchor_right = 0.88
+anchor_bottom = 0.91
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 18
+
+[node name="Layout" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="Label" parent="Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "CASE_VERDICT_TAB"
+
+[node name="Statement" type="Label" parent="Panel/Margin/Layout"]
+visible = false
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Puzzle" type="VBoxContainer" parent="Panel/Margin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Warmth" type="Label" parent="Panel/Margin/Layout/Puzzle"]
+layout_mode = 2
+
+[node name="Feedback" type="Label" parent="Panel/Margin/Layout/Puzzle"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Slots" type="VBoxContainer" parent="Panel/Margin/Layout/Puzzle"]
+layout_mode = 2
+
+[node name="Separator" type="HSeparator" parent="Panel/Margin/Layout/Puzzle"]
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Margin/Layout/Puzzle"]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Facts" type="VBoxContainer" parent="Panel/Margin/Layout/Puzzle/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Confirm" type="Button" parent="Panel/Margin/Layout/Puzzle"]
+layout_mode = 2
+size_flags_horizontal = 8
+disabled = true
+text = "CASE_VERDICT_CONFIRM"
+
+[node name="Result" type="VBoxContainer" parent="Panel/Margin/Layout"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Panel/Margin/Layout/Result"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+autowrap_mode = 3
+
+[node name="Body" type="RichTextLabel" parent="Panel/Margin/Layout/Result"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 19
+
+[node name="Menu" type="Button" parent="Panel/Margin/Layout/Result"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "CASE_MAIN_MENU"

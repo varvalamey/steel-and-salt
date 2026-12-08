@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dty4de52jgl56" path="res://Scripts/UI/Menus/MenuMain.cs" id="1_ok167"]
 [ext_resource type="PackedScene" uid="uid://2vpfinqh3mts" path="res://Scenes/Prefabs/UI/Overlay/PopupConfirmation.tscn" id="2_r8nxv"]
+[ext_resource type="PackedScene" path="res://Scenes/victim's_flat.tscn" id="3_game"]
 
 [node name="MenuMain" type="Control" unique_id=1955562498 node_paths=PackedStringArray("btnPlay", "btnSettings", "btnCredits", "btnQuit", "popup")]
 layout_mode = 3
@@ -16,6 +17,7 @@ btnSettings = NodePath("VBoxContainer/Settings")
 btnCredits = NodePath("VBoxContainer/Credits")
 btnQuit = NodePath("VBoxContainer/Quit")
 popup = NodePath("PopupConfirmation")
+scnGameLevel = ExtResource("3_game")
 
 [node name="PopupConfirmation" parent="." unique_id=211786670 instance=ExtResource("2_r8nxv")]
 

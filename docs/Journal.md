@@ -1,8 +1,20 @@
 # Journal System
 
-A two-section journal (**Notes** and **Items**). Each section opens on a **contents page** that lists only the entries the player has picked up. Clicking a link opens that entry's **page**. Bookmark buttons switch between sections. A new entry carries a **"!"** marker until the player opens its page for the first time.
+A two-section journal (**Notes** and **Facts**). Each section opens on a **contents page**. Clicking a link opens that entry's **page**. Bookmark buttons switch between sections. A new or updated entry carries a **"!"** marker until the player opens its page.
 
 All scripts are in `Scripts/UI/Journal/` under the namespace `SteelAndSalt.Journal`.
+
+## Investigation levels
+
+- Each level assigns a `CaseTable` to its `CaseLevel` node. The victim's flat uses `Resources/Investigation/VictimFlatCase.tres`. Each row owns the clue ID, mesh, title, journal text and optional synergy paragraphs. Place a `Marker3D` under the level's clue marker container with the same name as the row ID. The runtime builds the mesh and interactable at that marker.
+- Each update can depend on base clue IDs and earlier update IDs. The case resolves the chain until no more updates qualify, including updates on objects discovered later. The notebook appends paragraphs to the original entry and marks it unread. Use stable update IDs to make updated facts available in deductions and interrogation.
+- `Resources/Investigation/Tutorial.tres` contains the lessons for **Notes**. The briefing comes from the current case table. The same table holds the unique-clue threshold and the text shown on the victory screen. The level instantiates the duel arena at its arena marker when the threshold is met.
+- The flat case starts with Marcel Ridger's briefing, the rumour about Edward and the general observation about unmelting frost. Scratches reveal the phone. Observations from the bedroom, hall and kitchen identify the opened Creep bottle as the Source through its update.
+- `CaseTable.Deductions` defines the four working conclusions assembled in the notebook. The circle opens after the location observations and these conclusions are available. The ghost refutes or confirms them during interrogation.
+- `CaseTable.Lies` has one row per ghost phase. Each lie has one or more successive arguments. An argument checks the submitted fact IDs and can accept either a complete set or a specified number of relevant facts. A wrong submission costs Warmth. Completing the arguments records a textual Echo and advances the phase. Solved phases survive ejection from the circle during the same visit.
+- `CaseTable.VerdictSlots` sets the prompt and correct fact ID for each blank in **Verdict**. All three must match to seal the Source. A failed submission costs Warmth without identifying the mistake. Running out clears the blanks and restores Warmth for another attempt without restarting the fight.
+
+The public verdict attributes the death to the makers of Creep and leaves the river unresolved. Muriel Wood's involvement and the accomplice who moved the body belong to the later story.
 
 ---
 

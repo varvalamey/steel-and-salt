@@ -1,14 +1,12 @@
-[gd_resource type="Resource" script_class="GhostPhase" format=3]
+[gd_resource type="Resource" script_class="GhostPhase" format=3 uid="uid://bvf06fsmap7pg"]
 
-[ext_resource type="Script" path="res://combat/ghost_phase.gd" id="1_phase"]
+[ext_resource type="Script" uid="uid://42b27rw4rlso" path="res://combat/ghost_phase.gd" id="1_phase"]
 
 [resource]
 script = ExtResource("1_phase")
 title = "COMBAT_PHASE_1"
-idle_time_min = 1.4
-idle_time_max = 2.4
-windup_time = 1.1
-recover_time = 0.7
-guard_change_interval = 2.5
-counters_to_break = 1
-stagger_time = 1.5
+windup_time = 0.95
+recover_time = 0.29
+idle_time_min = 1.35
+idle_time_max = 2.05
+guard_change_interval = 2.6

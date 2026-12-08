@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b2allhimq627p"]
 
 [ext_resource type="Script" uid="uid://bq4geg7yrhevb" path="res://player/player.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://Resources/Models/character/Personaz_Walk_Godot.glb" id="2_character"]
+[ext_resource type="Script" path="res://combat/duel_telegraph.gd" id="3_telegraph"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.28
@@ -30,6 +32,11 @@ radius = 0.15
 
 [node name="Player" type="CharacterBody3D" unique_id=2073426112]
 script = ExtResource("1_script")
+character_scene = ExtResource("2_character")
+animation_player_path = NodePath("AnimationPlayer")
+idle_animation = &"Draw_Sword"
+idle_pose_time = 0.0
+walk_animation = &"Walk_Sword"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1749757849]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
@@ -37,11 +44,20 @@ shape = SubResource("CapsuleShape3D_body")
 
 [node name="Model" type="Node3D" parent="." unique_id=1792253720]
 
-[node name="Body" type="MeshInstance3D" parent="Model" unique_id=22630674]
+[node name="DuelTelegraph" type="MeshInstance3D" parent="Model"]
+visible = false
+script = ExtResource("3_telegraph")
+
+[node name="Skin" type="Node3D" parent="Model"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.26, 0)
+
+[node name="Placeholder" type="Node3D" parent="Model"]
+
+[node name="Body" type="MeshInstance3D" parent="Model/Placeholder" unique_id=22630674]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
 mesh = SubResource("CapsuleMesh_body")
 
-[node name="Facing" type="MeshInstance3D" parent="Model" unique_id=1873732289]
+[node name="Facing" type="MeshInstance3D" parent="Model/Placeholder" unique_id=1873732289]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.26)
 mesh = SubResource("BoxMesh_facing")
 
@@ -49,7 +65,7 @@ mesh = SubResource("BoxMesh_facing")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
 [node name="PitchPivot" type="Node3D" parent="CameraPivot" unique_id=372911565]
-transform = Transform3D(1, 0, 0, 0, 0.90630805, 0.42261842, 0, -0.42261842, 0.90630805, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.9396926, -0.34202015, 0, 0.34202015, 0.9396926, 0, 0, 0)
 
 [node name="ShoulderArm" type="SpringArm3D" parent="CameraPivot/PitchPivot" unique_id=1996920540]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
