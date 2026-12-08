@@ -6,9 +6,11 @@ namespace SteelAndSalt.Investigation;
 public partial class ClueTarget : Interactable
 {
     private CaseLevel _case;
+    private Node3D _revealProp;
     public LevelClue Clue { get; private set; }
+    public bool HideWithArena { get; private set; }
 
-    public void Configure(CaseLevel level, LevelClue clue)
+    public void Configure(CaseLevel level, LevelClue clue, Marker3D marker)
     {
         _case = level;
         Clue = clue;
@@ -19,22 +21,31 @@ public partial class ClueTarget : Interactable
         Monitoring = false;
         Monitorable = false;
 
-        var bounds = clue.Mesh?.GetAabb() ?? new Aabb(-Vector3.One * 0.25f, Vector3.One * 0.5f);
-        if (clue.VisualScene is not null)
-            AddChild(clue.VisualScene.Instantiate());
-        else if (clue.Mesh is not null)
-            AddChild(new MeshInstance3D { Mesh = clue.Mesh });
+        bool useSceneVisual = marker.GetMeta("use_scene_visual", false).AsBool();
+        HideWithArena = marker.GetMeta("hide_with_arena", false).AsBool();
+        if (marker.HasMeta("reveal_prop"))
+            _revealProp = marker.GetNode<Node3D>(marker.GetMeta("reveal_prop").AsNodePath());
 
-        var size = clue.HitboxSize == Vector3.Zero ? bounds.Size.Max(Vector3.One * 0.4f) : clue.HitboxSize;
+        var mesh = useSceneVisual ? null : clue.Mesh;
+        var bounds = mesh?.GetAabb() ?? new Aabb(-Vector3.One * 0.25f, Vector3.One * 0.5f);
+        if (!useSceneVisual && clue.VisualScene is not null)
+            AddChild(clue.VisualScene.Instantiate());
+        else if (mesh is not null)
+            AddChild(new MeshInstance3D { Mesh = mesh });
+
+        var size = marker.GetMeta("hitbox_size", clue.HitboxSize).AsVector3();
         AddChild(new CollisionShape3D
         {
             Position = bounds.GetCenter(),
-            Shape = new BoxShape3D { Size = size },
+            Shape = new BoxShape3D { Size = size == Vector3.Zero ? bounds.Size.Max(Vector3.One * 0.4f) : size },
         });
     }
 
     public void SetDiscoveredArea(bool available)
     {
+        if (_revealProp is not null)
+            _revealProp.Visible = available;
+
         if (Enabled == available && Visible == available)
             return;
 

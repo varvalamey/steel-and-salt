@@ -73,7 +73,7 @@ public partial class CaseInterrogation : CanvasLayer
         Continue.Disabled = true;
         Continue.Text = "CASE_INTERROGATION_RESUME";
         Submit.Disabled = true;
-        var first = Facts.Populate(_facts, argument.RequiredFactIds.Length);
+        var first = Facts.Populate(_facts, argument.RequiredFactIds);
         Scroll.ScrollVertical = 0;
         if (first is not null)
             first.GrabFocus();

@@ -13,6 +13,7 @@ public partial class CaseLevel : Node
     [Export] private Node3D ClueMarkers { get; set; }
     [Export] private Marker3D ArenaMarker { get; set; }
     [Export] private PackedScene ArenaScene { get; set; }
+    [Export] private Node3D ArenaFurniture { get; set; }
     [Export] private Interactor Interactor { get; set; }
     [Export] private ClueHud ClueHud { get; set; }
     [Export] private JournalUI Notebook { get; set; }
@@ -48,6 +49,10 @@ public partial class CaseLevel : Node
             Deductions.Deduced += RecordDeduction;
             Deductions.Closed += ReturnToNotebook;
         }
+        else if (Table.Deductions.Count > 0)
+            GD.PushError($"Case '{Table.Id}': deductions require both notebook and deductions UI.");
+        if (Table.Lies.Count > 0 && Interrogation is null)
+            GD.PushError($"Case '{Table.Id}': lies require interrogation UI.");
         if (Table.CluesToSummon < 1 || Table.CluesToSummon > _targets.Count)
             GD.PushError($"Case '{Table.Id}': summon threshold {Table.CluesToSummon} is invalid for {_targets.Count} clues.");
 
@@ -84,7 +89,7 @@ public partial class CaseLevel : Node
 
     internal bool Inspect(LevelClue clue)
     {
-        if (_duelInProgress || !_targets.TryGetValue(clue.Id, out var target) || target.Clue != clue ||
+        if (_duelInProgress || !_targets.TryGetValue(clue.Id, out var target) || !target.Enabled || target.Clue != clue ||
             !clue.RequiredClueIds.All(HasRecordedFact))
             return false;
 
@@ -117,7 +122,7 @@ public partial class CaseLevel : Node
             }
 
             var target = new ClueTarget { Name = "Inspect" };
-            target.Configure(this, clue);
+            target.Configure(this, clue, marker);
             marker.AddChild(target);
             _targets.Add(clue.Id, target);
         }
@@ -153,7 +158,8 @@ public partial class CaseLevel : Node
                 .Where(resolved.Contains).Select(update => update.JournalText).ToArray());
 
         foreach (var target in _targets.Values)
-            target.SetDiscoveredArea(target.Clue.RequiredClueIds.All(HasRecordedFact));
+            target.SetDiscoveredArea((_arena is null || !target.HideWithArena) &&
+                target.Clue.RequiredClueIds.All(HasRecordedFact));
 
         QueueSummonIfReady();
     }
@@ -227,6 +233,14 @@ public partial class CaseLevel : Node
     private void SpawnArena()
     {
         _arena = ArenaScene.Instantiate<Node3D>();
+        if (ArenaFurniture is not null)
+        {
+            ArenaFurniture.Hide();
+            ArenaFurniture.ProcessMode = ProcessModeEnum.Disabled;
+        }
+        foreach (var target in _targets.Values.Where(target => target.HideWithArena))
+            target.SetDiscoveredArea(false);
+
         _arena.Set("show_ghost_before_duel", false);
         _arena.Connect("duel_started", Callable.From(OnDuelStarted));
         _arena.Connect("duel_finished", Callable.From<bool>(OnDuelFinished));

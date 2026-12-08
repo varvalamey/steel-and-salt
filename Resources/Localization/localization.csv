@@ -62,7 +62,7 @@ CONFIRMATION_DEFAULT_CANCEL,No,Нет
 CLUE_INSPECT,"Inspect","Осмотреть"
 CASE_JOURNAL_UPDATED,"New information in the journal","В журнале появились новые сведения"
 CASE_SUMMON_READY,"The salt circle is ready. Step inside to summon the ghost.","Солевой круг готов. Войдите в него, чтобы вызвать призрака."
-VICTIM_FLAT_SUMMON_READY,"A salt circle has appeared near the bed. Step inside to summon the ghost.","У кровати проявился солевой круг. Войдите в него, чтобы вызвать призрака."
+VICTIM_FLAT_SUMMON_READY,"A salt circle has appeared where the living-room table stood. Step inside to summon the ghost.","На месте стола в гостиной проявился солевой круг. Войдите в него, чтобы вызвать призрака."
 CASE_MAIN_MENU,"Main menu","В главное меню"
 TUTORIAL_MOVEMENT_TITLE,"Movement and camera","Движение и камера"
 TUTORIAL_MOVEMENT_TEXT,"Use W, A, S and D to walk relative to the camera. Hold Shift to move faster. Move the mouse to turn the camera and point the centre marker at objects. Escape opens the pause menu. The movement bindings can be changed in Settings.","Клавиши W, A, S и D перемещают Нору относительно камеры. Удерживай Shift, чтобы идти быстрее. Мышь поворачивает камеру. Наводи центральную точку на предметы. Escape открывает меню паузы. Клавиши движения можно изменить в настройках."

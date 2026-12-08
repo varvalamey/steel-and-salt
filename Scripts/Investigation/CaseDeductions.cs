@@ -42,7 +42,7 @@ public partial class CaseDeductions : CanvasLayer
         _getFacts = getFacts;
         _isKnown = isKnown;
         _deduction = null;
-        Facts.Populate(Array.Empty<CaseFact>(), 0);
+        Facts.Populate(Array.Empty<CaseFact>(), Array.Empty<string>());
         Feedback.Text = "CASE_DEDUCTION_SELECT";
         Confirm.Disabled = true;
         foreach (var child in Topics.GetChildren())
@@ -80,7 +80,7 @@ public partial class CaseDeductions : CanvasLayer
     {
         _deduction = deduction;
         bool known = _isKnown(deduction.Id);
-        Facts.Populate(known ? Array.Empty<CaseFact>() : _getFacts(), deduction.RequiredFactIds.Length);
+        Facts.Populate(known ? Array.Empty<CaseFact>() : _getFacts(), deduction.RequiredFactIds);
         Feedback.Text = known ? deduction.JournalText
             : string.Format(Tr("CASE_DEDUCTION_COUNT"), deduction.RequiredFactIds.Length);
         UpdateConfirm();
