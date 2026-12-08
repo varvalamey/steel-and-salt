@@ -349,7 +349,7 @@ one_shot = true
 
 [node name="CaseDeductions" parent="." unique_id=513594760 instance=ExtResource("16_deductions")]
 
-[node name="Investigation" type="Node" parent="." unique_id=2124180737 node_paths=PackedStringArray("ClueMarkers", "ArenaMarker", "Interactor", "ClueHud", "Interrogation", "Verdict")]
+[node name="Investigation" type="Node" parent="." unique_id=2124180737 node_paths=PackedStringArray("ClueMarkers", "ArenaMarker", "Interactor", "ClueHud", "Notebook", "Deductions", "Interrogation", "Verdict")]
 script = ExtResource("6_case")
 Table = ExtResource("7_table")
 Tutorial = ExtResource("8_tutorial")
@@ -358,6 +358,8 @@ ArenaMarker = NodePath("../ArenaMarker")
 ArenaScene = ExtResource("2_ful3y")
 Interactor = NodePath("../Player/CameraPivot/PitchPivot/ShoulderArm/BackArm/Camera3D/ClueInteractor")
 ClueHud = NodePath("../ClueHud")
+Notebook = NodePath("../Journal/JournalUI")
+Deductions = NodePath("../CaseDeductions")
 Interrogation = NodePath("../CaseInterrogation")
 Verdict = NodePath("../CaseVerdict")
 
