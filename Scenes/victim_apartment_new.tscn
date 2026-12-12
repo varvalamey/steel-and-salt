@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bnc4aa0cywvwp"]
 
 [ext_resource type="Script" uid="uid://2i2puh2kiqa8" path="res://apartment_walkthrough.gd" id="1_walkthrough"]
 [ext_resource type="Script" uid="uid://bc2khcofxxvb8" path="res://performance/apartment_quality.gd" id="ApartmentQuality"]
@@ -2784,9 +2784,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.876, 0.012, 5.65)
 
 [node name="PhoneModel" parent="Hall/Evidence/PhoneUnderConsole" unique_id=242677657 instance=ExtResource("GLB_Phone_999")]
 transform = Transform3D(0.98162717, 0, -0.19080898, 0, 1, 0, 0.19080898, 0, 0.98162717, 0, 0, 0)
-
-[node name="ÐŸÐ¾Ð´ÑÐ²ÐµÑ‚ÐºÐ°" parent="Hall/Evidence/PhoneUnderConsole/PhoneModel" index="5" unique_id=295439156]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.00494, 0)
 
 [node name="BloodTrail" type="Node3D" parent="Hall/Evidence" unique_id=601979089 groups=["evidence"]]
 
