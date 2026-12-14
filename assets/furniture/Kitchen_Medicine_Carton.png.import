@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://crr3ug6i23duh"
 path.s3tc="res://.godot/imported/Kitchen_Medicine_Carton.png-57bc75919432f301ac578c5f8e65961f.s3tc.ctex"
+path.etc2="res://.godot/imported/Kitchen_Medicine_Carton.png-57bc75919432f301ac578c5f8e65961f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/furniture/Kitchen_Medicine_Carton.png"
-dest_files=["res://.godot/imported/Kitchen_Medicine_Carton.png-57bc75919432f301ac578c5f8e65961f.s3tc.ctex"]
+dest_files=["res://.godot/imported/Kitchen_Medicine_Carton.png-57bc75919432f301ac578c5f8e65961f.s3tc.ctex", "res://.godot/imported/Kitchen_Medicine_Carton.png-57bc75919432f301ac578c5f8e65961f.etc2.ctex"]
 
 [params]
 

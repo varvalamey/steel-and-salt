@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bofcsramo0h48"
 path.s3tc="res://.godot/imported/Rime.png-e7f8ae1aa65e231ea28caeadb7edd11a.s3tc.ctex"
+path.etc2="res://.godot/imported/Rime.png-e7f8ae1aa65e231ea28caeadb7edd11a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/furniture/shared/Rime.png"
-dest_files=["res://.godot/imported/Rime.png-e7f8ae1aa65e231ea28caeadb7edd11a.s3tc.ctex"]
+dest_files=["res://.godot/imported/Rime.png-e7f8ae1aa65e231ea28caeadb7edd11a.s3tc.ctex", "res://.godot/imported/Rime.png-e7f8ae1aa65e231ea28caeadb7edd11a.etc2.ctex"]
 
 [params]
 

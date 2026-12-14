@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ce1e2qfwu3u5p"
 path.s3tc="res://.godot/imported/Slats_Dark_Caramel_normal.png-d03cb3fdd94a15fdad416cdb49c68dab.s3tc.ctex"
+path.etc2="res://.godot/imported/Slats_Dark_Caramel_normal.png-d03cb3fdd94a15fdad416cdb49c68dab.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/materials/apartment/maps/Slats_Dark_Caramel_normal.png"
-dest_files=["res://.godot/imported/Slats_Dark_Caramel_normal.png-d03cb3fdd94a15fdad416cdb49c68dab.s3tc.ctex"]
+dest_files=["res://.godot/imported/Slats_Dark_Caramel_normal.png-d03cb3fdd94a15fdad416cdb49c68dab.s3tc.ctex", "res://.godot/imported/Slats_Dark_Caramel_normal.png-d03cb3fdd94a15fdad416cdb49c68dab.etc2.ctex"]
 
 [params]
 

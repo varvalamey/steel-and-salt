@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7jkfv316685a"
 path.s3tc="res://.godot/imported/Kitchen_Medicine_Blister.png-921becfc3fc303404cbda1d2662c2824.s3tc.ctex"
+path.etc2="res://.godot/imported/Kitchen_Medicine_Blister.png-921becfc3fc303404cbda1d2662c2824.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/furniture/Kitchen_Medicine_Blister.png"
-dest_files=["res://.godot/imported/Kitchen_Medicine_Blister.png-921becfc3fc303404cbda1d2662c2824.s3tc.ctex"]
+dest_files=["res://.godot/imported/Kitchen_Medicine_Blister.png-921becfc3fc303404cbda1d2662c2824.s3tc.ctex", "res://.godot/imported/Kitchen_Medicine_Blister.png-921becfc3fc303404cbda1d2662c2824.etc2.ctex"]
 
 [params]
 

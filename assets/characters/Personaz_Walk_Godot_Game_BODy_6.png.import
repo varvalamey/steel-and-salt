@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctn0ljaf32hse"
 path.s3tc="res://.godot/imported/Personaz_Walk_Godot_Game_BODy_6.png-c248a481585de921270d23f6e886b606.s3tc.ctex"
+path.etc2="res://.godot/imported/Personaz_Walk_Godot_Game_BODy_6.png-c248a481585de921270d23f6e886b606.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/Personaz_Walk_Godot_Game_BODy_6.png"
-dest_files=["res://.godot/imported/Personaz_Walk_Godot_Game_BODy_6.png-c248a481585de921270d23f6e886b606.s3tc.ctex"]
+dest_files=["res://.godot/imported/Personaz_Walk_Godot_Game_BODy_6.png-c248a481585de921270d23f6e886b606.s3tc.ctex", "res://.godot/imported/Personaz_Walk_Godot_Game_BODy_6.png-c248a481585de921270d23f6e886b606.etc2.ctex"]
 
 [params]
 

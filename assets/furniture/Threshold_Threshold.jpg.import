@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://rh3q70nbw5jx"
 path.s3tc="res://.godot/imported/Threshold_Threshold.jpg-449404e1c99a21c57fc757dfe893e546.s3tc.ctex"
+path.etc2="res://.godot/imported/Threshold_Threshold.jpg-449404e1c99a21c57fc757dfe893e546.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/furniture/Threshold_Threshold.jpg"
-dest_files=["res://.godot/imported/Threshold_Threshold.jpg-449404e1c99a21c57fc757dfe893e546.s3tc.ctex"]
+dest_files=["res://.godot/imported/Threshold_Threshold.jpg-449404e1c99a21c57fc757dfe893e546.s3tc.ctex", "res://.godot/imported/Threshold_Threshold.jpg-449404e1c99a21c57fc757dfe893e546.etc2.ctex"]
 
 [params]
 

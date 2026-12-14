@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfn5d0pbeu8nt"
 path.s3tc="res://.godot/imported/Wall_Limewash_normal.png-c60567976cd875138f0d21ae3c7f2f8e.s3tc.ctex"
+path.etc2="res://.godot/imported/Wall_Limewash_normal.png-c60567976cd875138f0d21ae3c7f2f8e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/materials/apartment/maps/Wall_Limewash_normal.png"
-dest_files=["res://.godot/imported/Wall_Limewash_normal.png-c60567976cd875138f0d21ae3c7f2f8e.s3tc.ctex"]
+dest_files=["res://.godot/imported/Wall_Limewash_normal.png-c60567976cd875138f0d21ae3c7f2f8e.s3tc.ctex", "res://.godot/imported/Wall_Limewash_normal.png-c60567976cd875138f0d21ae3c7f2f8e.etc2.ctex"]
 
 [params]
 

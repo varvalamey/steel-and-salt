@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://da1u6gkoah7hr"
 path.s3tc="res://.godot/imported/Bath_Limestone_color.png-bdd916cb5a61b6638a81747dc1c61310.s3tc.ctex"
+path.etc2="res://.godot/imported/Bath_Limestone_color.png-bdd916cb5a61b6638a81747dc1c61310.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/materials/apartment/maps/Bath_Limestone_color.png"
-dest_files=["res://.godot/imported/Bath_Limestone_color.png-bdd916cb5a61b6638a81747dc1c61310.s3tc.ctex"]
+dest_files=["res://.godot/imported/Bath_Limestone_color.png-bdd916cb5a61b6638a81747dc1c61310.s3tc.ctex", "res://.godot/imported/Bath_Limestone_color.png-bdd916cb5a61b6638a81747dc1c61310.etc2.ctex"]
 
 [params]
 

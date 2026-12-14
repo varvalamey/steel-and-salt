@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ba6cq6saodj8b"
 path.s3tc="res://.godot/imported/Personaz_Walk_Godot_Game_golova_11.png-3c5a8a83f10f04f983fa0037cb5ae447.s3tc.ctex"
+path.etc2="res://.godot/imported/Personaz_Walk_Godot_Game_golova_11.png-3c5a8a83f10f04f983fa0037cb5ae447.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/Personaz_Walk_Godot_Game_golova_11.png"
-dest_files=["res://.godot/imported/Personaz_Walk_Godot_Game_golova_11.png-3c5a8a83f10f04f983fa0037cb5ae447.s3tc.ctex"]
+dest_files=["res://.godot/imported/Personaz_Walk_Godot_Game_golova_11.png-3c5a8a83f10f04f983fa0037cb5ae447.s3tc.ctex", "res://.godot/imported/Personaz_Walk_Godot_Game_golova_11.png-3c5a8a83f10f04f983fa0037cb5ae447.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dku4yxuxm3v16"
 path.s3tc="res://.godot/imported/Floor_Oak_Herringbone_rough.png-a3407c1eb2aae3cb61793fbc1e41ce33.s3tc.ctex"
+path.etc2="res://.godot/imported/Floor_Oak_Herringbone_rough.png-a3407c1eb2aae3cb61793fbc1e41ce33.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/materials/apartment/maps/Floor_Oak_Herringbone_rough.png"
-dest_files=["res://.godot/imported/Floor_Oak_Herringbone_rough.png-a3407c1eb2aae3cb61793fbc1e41ce33.s3tc.ctex"]
+dest_files=["res://.godot/imported/Floor_Oak_Herringbone_rough.png-a3407c1eb2aae3cb61793fbc1e41ce33.s3tc.ctex", "res://.godot/imported/Floor_Oak_Herringbone_rough.png-a3407c1eb2aae3cb61793fbc1e41ce33.etc2.ctex"]
 
 [params]
 

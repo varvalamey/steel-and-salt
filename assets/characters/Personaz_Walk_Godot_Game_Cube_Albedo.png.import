@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dr2k58m28ahlg"
 path.s3tc="res://.godot/imported/Personaz_Walk_Godot_Game_Cube_Albedo.png-f480d0b7c607eba3da230142e9ce43f6.s3tc.ctex"
+path.etc2="res://.godot/imported/Personaz_Walk_Godot_Game_Cube_Albedo.png-f480d0b7c607eba3da230142e9ce43f6.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/Personaz_Walk_Godot_Game_Cube_Albedo.png"
-dest_files=["res://.godot/imported/Personaz_Walk_Godot_Game_Cube_Albedo.png-f480d0b7c607eba3da230142e9ce43f6.s3tc.ctex"]
+dest_files=["res://.godot/imported/Personaz_Walk_Godot_Game_Cube_Albedo.png-f480d0b7c607eba3da230142e9ce43f6.s3tc.ctex", "res://.godot/imported/Personaz_Walk_Godot_Game_Cube_Albedo.png-f480d0b7c607eba3da230142e9ce43f6.etc2.ctex"]
 
 [params]
 

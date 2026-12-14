@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjjl1qsp46xxd"
 path.s3tc="res://.godot/imported/Phone_999_Dial.png-cc2223fd5373395a29c812a3a96d6caf.s3tc.ctex"
+path.etc2="res://.godot/imported/Phone_999_Dial.png-cc2223fd5373395a29c812a3a96d6caf.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/furniture/Phone_999_Dial.png"
-dest_files=["res://.godot/imported/Phone_999_Dial.png-cc2223fd5373395a29c812a3a96d6caf.s3tc.ctex"]
+dest_files=["res://.godot/imported/Phone_999_Dial.png-cc2223fd5373395a29c812a3a96d6caf.s3tc.ctex", "res://.godot/imported/Phone_999_Dial.png-cc2223fd5373395a29c812a3a96d6caf.etc2.ctex"]
 
 [params]
 
