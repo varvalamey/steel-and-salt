@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://c5lwqke7i23jm" path="res://Resources/Investigation/Tutorial.tres" id="8_tutorial"]
 [ext_resource type="PackedScene" path="res://Scenes/Prefabs/UI/Overlay/CaseVerdict.tscn" id="9_verdict"]
 [ext_resource type="Script" uid="uid://bmqpp2xctucxs" path="res://Scripts/UI/Journal/ClueHud.cs" id="10_clue_hud"]
+[ext_resource type="Theme" path="res://Scenes/Prefabs/UI/JournalTheme.tres" id="JournalTheme"]
 [ext_resource type="PackedScene" path="res://Scenes/Prefabs/UI/Overlay/CaseInterrogation.tscn" id="15_interrogation"]
 [ext_resource type="PackedScene" path="res://Scenes/Prefabs/UI/Overlay/CaseDeductions.tscn" id="16_deductions"]
 [ext_resource type="Script" uid="uid://bc2khcofxxvb8" path="res://performance/apartment_quality.gd" id="ApartmentQuality"]
@@ -1116,15 +1117,6 @@ fog_enabled = true
 adjustment_enabled = true
 adjustment_contrast = 1.07
 adjustment_saturation = 0.89
-
-[sub_resource type="LabelSettings" id="LabelSettings_clue_hud"]
-outline_size = 6
-outline_color = Color(0.07, 0.1, 0.08, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_clue_title"]
-font_size = 24
-outline_size = 8
-outline_color = Color(0.07, 0.1, 0.08, 1)
 
 [node name="victim\'s flat" type="Node3D" unique_id=1438654312]
 
@@ -3261,15 +3253,25 @@ script = ExtResource("ApartmentQuality")
 
 [node name="Player" parent="." unique_id=2073426112 instance=ExtResource("1_1nm40")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2399998, -0.835, 10.089999)
+mouse_sensitivity = 0.0022
 
-[node name="Camera3D" parent="Player/CameraPivot/PitchPivot/ShoulderArm/BackArm" parent_id_path=PackedInt32Array(2073426112, 838410754) index="0" unique_id=1061523453]
+[node name="Model" parent="Player" index="1" unique_id=1792253720]
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="CameraPivot" parent="Player" index="2" unique_id=1202912947]
+position = Vector3(0, 1.36, 0)
+
+[node name="CameraMount" parent="Player/CameraPivot/PitchPivot" index="1"]
+position = Vector3(0.3, 0, 1.95)
+
+[node name="Camera3D" parent="Player/CameraPivot/PitchPivot/CameraMount" index="0" unique_id=1061523453]
 current = true
 
-[node name="ClueInteractor" type="RayCast3D" parent="Player/CameraPivot/PitchPivot/ShoulderArm/BackArm/Camera3D" index="0" unique_id=1729078783 node_paths=PackedStringArray("Actor")]
+[node name="ClueInteractor" type="RayCast3D" parent="Player/CameraPivot/PitchPivot/CameraMount/Camera3D" index="0" unique_id=1729078783 node_paths=PackedStringArray("Actor")]
 collision_mask = 3
 script = ExtResource("5_interactor")
-Actor = NodePath("../../../../../..")
-Reach = 5.5
+Actor = NodePath("../../../../..")
+Reach = 4.7
 
 [node name="PauseLayer" type="CanvasLayer" parent="." unique_id=364084045]
 layer = 10
@@ -3283,51 +3285,90 @@ metadata/_edit_use_anchors_ = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4700003, 0.54, 0.5099999)
 metadata/use_scene_visual = true
 metadata/hitbox_size = Vector3(0.63, 0.27, 0.54)
+metadata/closeup_offset = Vector3(-0.59, 0.67, 0.49)
+metadata/closeup_focus = Vector3(0, 0.025, 0)
 
 [node name="dinner" type="Marker3D" parent="ClueMarkers" unique_id=1500193089]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.59, 0.66, 1.85)
 metadata/use_scene_visual = true
-metadata/hitbox_size = Vector3(0.4, 0.42, 0.42)
+metadata/hitbox_size = Vector3(0.52, 0.5, 0.52)
 metadata/hide_with_arena = true
+metadata/hint_height = 0.26
+metadata/closeup_offset = Vector3(0.48, 0.61, 0.7)
+metadata/closeup_focus = Vector3(0.1, -0.07, 0.08)
 
 [node name="medicine" type="Marker3D" parent="ClueMarkers" unique_id=1174992364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2999997, 0.81, 4.88)
 metadata/use_scene_visual = true
 metadata/hitbox_size = Vector3(0.56, 0.31, 0.34)
+metadata/closeup_offset = Vector3(0.74, 0.43, 0.28)
+metadata/closeup_focus = Vector3(0.11, 0.065, 0)
 
 [node name="door" type="Marker3D" parent="ClueMarkers" unique_id=390529321]
 transform = Transform3D(-0.06974696, 0, -0.99756473, 0, 1, 0, 0.99756473, 0, -0.06974696, 3.21, 1.06, 7.14)
 metadata/use_scene_visual = true
 metadata/hitbox_size = Vector3(0.78, 1.65, 0.24)
+metadata/closeup_offset = Vector3(0.9, 0.33, -0.76)
+metadata/closeup_focus = Vector3(0, -0.03, -0.22)
 
 [node name="scratches" type="Marker3D" parent="ClueMarkers" unique_id=1994230375]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.51, 0.072, 5.27)
 metadata/use_scene_visual = true
 metadata/hitbox_size = Vector3(0.52, 0.15, 0.34)
+metadata/hint_height = 0.08
+metadata/closeup_offset = Vector3(-0.41, 0.55, -0.38)
+metadata/closeup_focus = Vector3(0.08, -0.063, 0.055)
 
 [node name="phone" type="Marker3D" parent="ClueMarkers" unique_id=2047484881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.875, 0.085, 5.65)
 metadata/use_scene_visual = true
 metadata/hitbox_size = Vector3(0.32, 0.23, 0.38)
 metadata/reveal_prop = NodePath("../../Hall/Evidence/PhoneUnderConsole")
+metadata/hint_height = 0.02
+metadata/closeup_offset = Vector3(-0.415, 0.205, -0.1)
+metadata/closeup_focus = Vector3(0.001, -0.059, 0)
 
 [node name="frost_bed" type="Marker3D" parent="ClueMarkers" unique_id=223986530]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.36, 0.018, 1.48)
+metadata/hide_when_inspected = true
+metadata/closeup_offset = Vector3(-0.56, 0.96, 0.84)
+metadata/closeup_focus = Vector3(0.32, 0.3, -0.23)
 
 [node name="frost_hall" type="Marker3D" parent="ClueMarkers" unique_id=520549677]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 0.018, 3.55)
+metadata/hide_when_inspected = true
+metadata/closeup_offset = Vector3(-0.62, 0.5, 0.16)
+metadata/closeup_focus = Vector3(0, 0.015, 0)
 
 [node name="frost_kitchen" type="Marker3D" parent="ClueMarkers" unique_id=1471683372]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.56, 0.025, 5.37)
+metadata/use_scene_visual = true
+metadata/closeup_offset = Vector3(-0.54, 1.21, -0.48)
+metadata/closeup_focus = Vector3(0.06, 0.43, 0)
 
 [node name="perfume" type="Marker3D" parent="ClueMarkers" unique_id=697530203]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.17, 0.89, 1.16)
 metadata/use_scene_visual = true
 metadata/hitbox_size = Vector3(0.31, 0.23, 0.33)
+metadata/hint_height = 0.12
+metadata/closeup_offset = Vector3(0.12, 0.51, 0.42)
+metadata/closeup_focus = Vector3(0, 0.08, 0)
 
-[node name="ClueHud" type="CanvasLayer" parent="." unique_id=124750263 node_paths=PackedStringArray("ClueInteractor")]
+[node name="ClueCloseupCamera" type="Camera3D" parent="."]
+physics_interpolation_mode = 2
+near = 0.025
+fov = 36.0
+
+[node name="ClueHud" type="CanvasLayer" parent="." unique_id=124750263 node_paths=PackedStringArray("ClueInteractor", "CloseupPage", "CloseupCamera", "CloseupTitle", "CloseupText", "CloseupHint", "CloseupBack")]
+process_mode = 3
 script = ExtResource("10_clue_hud")
-ClueInteractor = NodePath("../Player/CameraPivot/PitchPivot/ShoulderArm/BackArm/Camera3D/ClueInteractor")
+ClueInteractor = NodePath("../Player/CameraPivot/PitchPivot/CameraMount/Camera3D/ClueInteractor")
+CloseupPage = NodePath("Closeup")
+CloseupCamera = NodePath("../ClueCloseupCamera")
+CloseupTitle = NodePath("Closeup/Content/Title")
+CloseupText = NodePath("Closeup/Content/Text")
+CloseupHint = NodePath("Closeup/Content/Hint")
+CloseupBack = NodePath("Closeup/Content/Back")
 
 [node name="AimDot" type="ColorRect" parent="ClueHud" unique_id=2020673012]
 anchors_preset = 8
@@ -3340,6 +3381,7 @@ offset_top = -2.0
 offset_right = 2.0
 offset_bottom = 2.0
 mouse_filter = 2
+color = Color(0.72, 0.87, 0.94, 0.92)
 
 [node name="InspectPrompt" type="Label" parent="ClueHud" unique_id=508875465]
 visible = false
@@ -3348,7 +3390,8 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_top = 18.0
-label_settings = SubResource("LabelSettings_clue_hud")
+theme = ExtResource("JournalTheme")
+theme_type_variation = &"JournalHudLabel"
 horizontal_alignment = 1
 
 [node name="ClueTitle" type="Label" parent="ClueHud" unique_id=1719081671]
@@ -3357,7 +3400,9 @@ anchors_preset = -1
 anchor_top = 0.7
 anchor_right = 1.0
 anchor_bottom = 0.7
-label_settings = SubResource("LabelSettings_clue_title")
+theme = ExtResource("JournalTheme")
+theme_type_variation = &"JournalHudLabel"
+theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 
 [node name="Status" type="VBoxContainer" parent="ClueHud" unique_id=2118509099]
@@ -3375,14 +3420,16 @@ alignment = 2
 [node name="JournalNotice" type="Label" parent="ClueHud/Status" unique_id=1222069931]
 visible = false
 layout_mode = 2
-label_settings = SubResource("LabelSettings_clue_hud")
+theme = ExtResource("JournalTheme")
+theme_type_variation = &"JournalHudLabel"
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="SummonHint" type="Label" parent="ClueHud/Status" unique_id=1251117949]
 visible = false
 layout_mode = 2
-label_settings = SubResource("LabelSettings_clue_hud")
+theme = ExtResource("JournalTheme")
+theme_type_variation = &"JournalHudLabel"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -3393,6 +3440,42 @@ one_shot = true
 [node name="NoticeTimer" type="Timer" parent="ClueHud" unique_id=1464816473]
 wait_time = 6.0
 one_shot = true
+
+[node name="Closeup" type="PanelContainer" parent="ClueHud"]
+visible = false
+anchor_left = 0.23
+anchor_top = 0.72
+anchor_right = 0.77
+anchor_bottom = 0.94
+theme = ExtResource("JournalTheme")
+theme_type_variation = &"JournalHudPanel"
+
+[node name="Content" type="VBoxContainer" parent="ClueHud/Closeup"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="ClueHud/Closeup/Content"]
+layout_mode = 2
+theme_type_variation = &"JournalHudLabel"
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 3
+
+[node name="Text" type="Label" parent="ClueHud/Closeup/Content"]
+layout_mode = 2
+theme_type_variation = &"JournalHudLabel"
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="ClueHud/Closeup/Content"]
+visible = false
+layout_mode = 2
+theme_type_variation = &"JournalHudLabel"
+theme_override_colors/font_color = Color(0.62, 0.79, 0.88, 1)
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="ClueHud/Closeup/Content"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_type_variation = &"JournalHudButton"
 
 [node name="Journal" parent="." unique_id=865616750 instance=ExtResource("4_journal")]
 
@@ -3409,7 +3492,7 @@ Tutorial = ExtResource("8_tutorial")
 ClueMarkers = NodePath("../ClueMarkers")
 ArenaMarker = NodePath("../LivingRoom/Furniture/TableSpot/ArenaMarker")
 ArenaScene = ExtResource("2_ful3y")
-Interactor = NodePath("../Player/CameraPivot/PitchPivot/ShoulderArm/BackArm/Camera3D/ClueInteractor")
+Interactor = NodePath("../Player/CameraPivot/PitchPivot/CameraMount/Camera3D/ClueInteractor")
 ClueHud = NodePath("../ClueHud")
 Notebook = NodePath("../Journal/JournalUI")
 Deductions = NodePath("../CaseDeductions")

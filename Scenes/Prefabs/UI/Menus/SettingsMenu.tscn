@@ -1,16 +1,7 @@
 [gd_scene format=3 uid="uid://brwhmy3tcmjen"]
 
 [ext_resource type="Script" uid="uid://bnr80nlr4pegn" path="res://Scripts/UI/Menus/MenuSettings.cs" id="1_2mxg4"]
-
-[sub_resource type="StyleBoxLine" id="StyleBoxLine_2mxg4"]
-color = Color(1, 1, 1, 1)
-grow_begin = 4.0
-grow_end = 4.0
-thickness = 2
-
-[sub_resource type="Theme" id="Theme_r0b7t"]
-TabContainer/constants/side_margin = 0
-TabContainer/constants/tab_separation = 4
+[ext_resource type="Theme" path="res://Scenes/Prefabs/UI/JournalTheme.tres" id="2_journal_theme"]
 
 [node name="SettingsMenu" type="Control" unique_id=523148531 node_paths=PackedStringArray("_languageOption")]
 layout_mode = 3
@@ -19,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_journal_theme")
 script = ExtResource("1_2mxg4")
 _languageOption = NodePath("PanelContainer/MarginContainer/VBoxContainer/MarginContainer/OptionButton")
 
@@ -29,7 +21,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.37996623, 0.17256993, 2.4065375e-08, 0.4862745)
+color = Color(0, 0, 0, 0.55)
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1736036195]
 layout_mode = 1
@@ -77,12 +69,10 @@ popup/item_1/id = 1
 
 [node name="HSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=502431417]
 layout_mode = 2
-theme_override_styles/separator = SubResource("StyleBoxLine_2mxg4")
 
 [node name="TabContainer" type="TabContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1546433556]
 custom_minimum_size = Vector2(700, 320)
 layout_mode = 2
-theme = SubResource("Theme_r0b7t")
 current_tab = 0
 
 [node name="MENU_SETTINGS_CONTROLS" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=1152611690]

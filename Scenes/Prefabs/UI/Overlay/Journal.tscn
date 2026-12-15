@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d01n2btdtpqir" path="res://Scripts/UI/Journal/JournalUI.cs" id="1_5qo4m"]
 [ext_resource type="Script" uid="uid://dfomk4n7gbtqh" path="res://Scripts/UI/Journal/JournalBookmark.cs" id="2_v5035"]
+[ext_resource type="Theme" path="res://Scenes/Prefabs/UI/JournalTheme.tres" id="3_journal_theme"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_badge"]
 font_size = 22
@@ -18,17 +19,6 @@ corner_radius_bottom_left = 8
 shadow_color = Color(0, 0, 0, 0.5)
 shadow_size = 12
 
-[sub_resource type="Theme" id="Theme_ink"]
-Button/colors/font_color = Color(0.22, 0.14, 0.08, 1)
-Button/colors/font_disabled_color = Color(0.22, 0.14, 0.08, 0.3)
-Button/colors/font_focus_color = Color(0.22, 0.14, 0.08, 1)
-Button/colors/font_hover_color = Color(0.55, 0.12, 0.1, 1)
-Button/colors/font_hover_pressed_color = Color(0.55, 0.12, 0.1, 1)
-Button/colors/font_pressed_color = Color(0.55, 0.12, 0.1, 1)
-HSeparator/constants/separation = 12
-Label/colors/font_color = Color(0.22, 0.14, 0.08, 1)
-RichTextLabel/colors/default_color = Color(0.22, 0.14, 0.08, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBox_paper"]
 content_margin_left = 36.0
 content_margin_top = 28.0
@@ -43,7 +33,7 @@ corner_radius_bottom_left = 3
 [node name="Journal" type="CanvasLayer" unique_id=1614056806]
 layer = 10
 
-[node name="JournalUI" type="Control" parent="." unique_id=402589069 node_paths=PackedStringArray("BookmarkContainer", "ContentsPage", "ContentsTitle", "ContentsList", "ContentsEmptyLabel", "EntryPage", "EntryTitle", "EntryIllustration", "EntryText", "EntryScroll", "BackButton", "PrevButton", "NextButton", "PageNumber")]
+[node name="JournalUI" type="Control" parent="." unique_id=402589069 node_paths=PackedStringArray("BookmarkContainer", "ContentsPage", "ContentsTitle", "ContentsCards", "ContentsEmptyLabel", "EntryPage", "EntryTitle", "EntryIllustration", "EntryText", "EntryScroll", "BackButton", "PrevButton", "NextButton", "PageNumber")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -51,11 +41,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_journal_theme")
 script = ExtResource("1_5qo4m")
 BookmarkContainer = NodePath("Book/Bookmarks")
 ContentsPage = NodePath("Book/Page/ContentsPage")
 ContentsTitle = NodePath("Book/Page/ContentsPage/Title")
-ContentsList = NodePath("Book/Page/ContentsPage/Scroll/List")
+ContentsCards = NodePath("Book/Page/ContentsPage/Scroll/Cards")
 ContentsEmptyLabel = NodePath("Book/Page/ContentsPage/Empty")
 EntryPage = NodePath("Book/Page/EntryPage")
 EntryTitle = NodePath("Book/Page/EntryPage/Header/Title")
@@ -177,7 +168,6 @@ offset_right = -14.0
 offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_ink")
 theme_override_styles/panel = SubResource("StyleBox_paper")
 
 [node name="ContentsPage" type="VBoxContainer" parent="JournalUI/Book/Page" unique_id=287239119]
@@ -195,12 +185,15 @@ layout_mode = 2
 [node name="Scroll" type="ScrollContainer" parent="JournalUI/Book/Page/ContentsPage" unique_id=1980204477]
 layout_mode = 2
 size_flags_vertical = 3
+follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="List" type="VBoxContainer" parent="JournalUI/Book/Page/ContentsPage/Scroll" unique_id=139580495]
+[node name="Cards" type="GridContainer" parent="JournalUI/Book/Page/ContentsPage/Scroll" unique_id=139580495]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2
 
 [node name="Empty" type="Label" parent="JournalUI/Book/Page/ContentsPage" unique_id=1980612076]
 modulate = Color(1, 1, 1, 0.6)
@@ -221,16 +214,15 @@ layout_mode = 2
 
 [node name="BackButton" type="Button" parent="JournalUI/Book/Page/EntryPage/Header" unique_id=840101745]
 layout_mode = 2
-text = "← Оглавление"
+text = "JOURNAL_BACK_TO_CARDS"
 flat = true
 
 [node name="Title" type="Label" parent="JournalUI/Book/Page/EntryPage/Header" unique_id=1288712609]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 24
-text = "Название"
 horizontal_alignment = 2
-text_overrun_behavior = 3
+autowrap_mode = 3
 
 [node name="Separator" type="HSeparator" parent="JournalUI/Book/Page/EntryPage" unique_id=51824994]
 layout_mode = 2

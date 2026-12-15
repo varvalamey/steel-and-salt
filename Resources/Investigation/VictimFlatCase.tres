@@ -17,18 +17,9 @@ albedo_color = Color(0.24, 0.32, 0.36, 1)
 material = SubResource("Fabric")
 size = Vector3(0.63, 0.18, 0.54)
 
-[sub_resource type="Resource" id="mess_update"]
-script = ExtResource("3_update")
-RequiredClueIds = PackedStringArray("dinner")
-Id = "mess_update"
-Title = "CREEP_MESS_UPDATE_TITLE"
-JournalText = "CREEP_MESS_UPDATE_TEXT"
-SpokenLine = "CREEP_MESS_UPDATE_LINE"
-
 [sub_resource type="Resource" id="mess"]
 script = ExtResource("2_clue")
 Mesh = SubResource("Mesh_Cloth")
-Synergies = Array[ExtResource("3_update")]([SubResource("mess_update")])
 Id = "mess"
 Title = "CREEP_MESS_TITLE"
 JournalText = "CREEP_MESS_TEXT"
@@ -113,6 +104,7 @@ Id = "scratches"
 Title = "CREEP_SCRATCHES_TITLE"
 JournalText = "CREEP_SCRATCHES_TEXT"
 SpokenLine = "CREEP_SCRATCHES_LINE"
+ExaminedHint = "CREEP_SCRATCHES_HINT"
 
 [sub_resource type="Resource" id="phone_update"]
 script = ExtResource("3_update")
@@ -196,7 +188,7 @@ SpokenLine = "CREEP_PERFUME_LINE"
 [sub_resource type="Resource" id="ded_evening"]
 script = ExtResource("5_deduction")
 Question = "CREEP_DED_EVENING_QUESTION"
-RequiredFactIds = PackedStringArray("mess_update")
+RequiredFactIds = PackedStringArray("dinner", "mess")
 Id = "ded_evening"
 Title = "CREEP_DED_EVENING_TITLE"
 JournalText = "CREEP_DED_EVENING_TEXT"
@@ -214,7 +206,7 @@ SpokenLine = "CREEP_DED_HOME_LINE"
 [sub_resource type="Resource" id="ded_urgency"]
 script = ExtResource("5_deduction")
 Question = "CREEP_DED_URGENCY_QUESTION"
-RequiredFactIds = PackedStringArray("mess_update", "door_update")
+RequiredFactIds = PackedStringArray("ded_evening", "door_update")
 Id = "ded_urgency"
 Title = "CREEP_DED_URGENCY_TITLE"
 JournalText = "CREEP_DED_URGENCY_TEXT"
@@ -326,16 +318,30 @@ EchoFacts = Array[ExtResource("4_fact")]([SubResource("edward_death"), SubResour
 script = ExtResource("8_slot")
 Prompt = "CASE_VERDICT_WHO"
 CorrectFactId = "ded_source"
+Options = {
+"rumour": "CREEP_VERDICT_WHO_EDWARD",
+"ded_source": "CREEP_VERDICT_WHO_PERFUME"
+}
 
 [sub_resource type="Resource" id="slot_how"]
 script = ExtResource("8_slot")
 Prompt = "CASE_VERDICT_HOW"
 CorrectFactId = "home_reaction"
+Options = {
+"home_reaction": "CREEP_VERDICT_HOW_REACTION",
+"rumour": "CREEP_VERDICT_HOW_RIVER",
+"phone": "CREEP_VERDICT_HOW_FALL"
+}
 
 [sub_resource type="Resource" id="slot_why"]
 script = ExtResource("8_slot")
 Prompt = "CASE_VERDICT_WHY"
 CorrectFactId = "negligence"
+Options = {
+"rumour": "CREEP_VERDICT_WHY_REVENGE",
+"medicine": "CREEP_VERDICT_WHY_MEDICINE",
+"negligence": "CREEP_VERDICT_WHY_BATCH"
+}
 
 [resource]
 script = ExtResource("1_case")

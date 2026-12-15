@@ -13,6 +13,8 @@ public partial class CaseInterrogation : CanvasLayer
     [Export] private FactPicker Facts { get; set; }
     [Export] private Label Exchange { get; set; }
     [Export] private Label Consequence { get; set; }
+    [Export] private Label SelectionCount { get; set; }
+    [Export] private Label SelectedFacts { get; set; }
     [Export] private Button Submit { get; set; }
     [Export] private Button Continue { get; set; }
 
@@ -29,7 +31,7 @@ public partial class CaseInterrogation : CanvasLayer
 
     public override void _Ready()
     {
-        Facts.SelectionChanged += UpdateSubmit;
+        Facts.SelectionChanged += UpdateSelection;
         Submit.Pressed += PresentFacts;
         Continue.Pressed += Advance;
     }
@@ -73,7 +75,9 @@ public partial class CaseInterrogation : CanvasLayer
         Continue.Disabled = true;
         Continue.Text = "CASE_INTERROGATION_RESUME";
         Submit.Disabled = true;
-        var first = Facts.Populate(_facts, argument.RequiredFactIds);
+        Consequence.Hide();
+        var first = Facts.Populate(_facts, argument.RequiredFactIds.Length);
+        UpdateSelection();
         Scroll.ScrollVertical = 0;
         if (first is not null)
             first.GrabFocus();
@@ -87,10 +91,15 @@ public partial class CaseInterrogation : CanvasLayer
         }
     }
 
-    private void UpdateSubmit()
+    private void UpdateSelection()
     {
+        int count = Facts.Selected.Count;
+        var argument = _lie.Arguments[_argumentIndex];
+        SelectionCount.Text = string.Format(Tr("CASE_EVIDENCE_SELECTED"), count, argument.RequiredFactIds.Length);
+        SelectedFacts.Text = count == 0 ? Tr("CASE_INTERROGATION_SELECT")
+            : string.Join("\n", Facts.Selected.Select(fact => $"✓ {Tr(fact.Title)}"));
         Submit.Disabled = _correct.HasValue || _nextArgument ||
-            Facts.Selected.Count < _lie.Arguments[_argumentIndex].Minimum;
+            count < argument.Minimum;
     }
 
     private void PresentFacts()
@@ -106,8 +115,8 @@ public partial class CaseInterrogation : CanvasLayer
             : (string.IsNullOrWhiteSpace(_lie.Rejection) ? _lie.Claim : _lie.Rejection);
         string statement = string.Join(" ", Facts.Selected.Select(fact =>
             Tr(string.IsNullOrEmpty(fact.SpokenLine) ? fact.Title : fact.SpokenLine).ToString()));
-        string exchange = string.Format(Tr("CASE_INTERROGATION_EXCHANGE"), statement, Tr(response));
-        Exchange.Text = string.IsNullOrEmpty(Exchange.Text) ? exchange : Exchange.Text + "\n\n" + exchange;
+        SelectedFacts.Text = string.Format(Tr("CASE_INTERROGATION_NORA"), statement);
+        Exchange.Text = string.Format(Tr("CASE_INTERROGATION_REPLY"), Tr(response));
 
         if (!_nextArgument)
         {

@@ -1,8 +1,14 @@
 class_name Player
 extends CharacterBody3D
 ## Нора в режиме расследования: ходьба относительно камеры, быстрый шаг, подъём на ступеньки,
-## камера из-за правого плеча (пружинные рычаги не дают ей уйти в стены).
+## камера из-за правого плеча с проверкой стен.
 ## На время дуэли управление отключается через controls_enabled.
+
+const CAMERA_CLEARANCE: float = 0.32
+const CAMERA_RETRACT_RESPONSE: float = 14.0
+const CAMERA_RETURN_RESPONSE: float = 5.5
+const CAMERA_ORBIT_RESPONSE: float = 18.0
+const CAMERA_MAX_RETRACT_SPEED: float = 7.5
 
 @export_group("Movement")
 @export var walk_speed: float = 3.0
@@ -34,16 +40,27 @@ var controls_enabled: bool = true
 @onready var _model: Node3D = $Model
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _pitch_pivot: Node3D = $CameraPivot/PitchPivot
+@onready var _camera_cast: ShapeCast3D = $CameraPivot/PitchPivot/CameraCast
+@onready var _camera_mount: Node3D = $CameraPivot/PitchPivot/CameraMount
+@onready var _camera: Camera3D = $CameraPivot/PitchPivot/CameraMount/Camera3D
+@onready var _camera_axis: Vector3 = _camera_mount.position.normalized()
+@onready var _camera_rest_distance: float = _camera_mount.position.length()
+@onready var _camera_distance: float = _camera_rest_distance
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _animation_player: AnimationPlayer
+var _camera_orbit: Basis
 
 
 func _ready() -> void:
 	_mount_character()
-	for arm: SpringArm3D in [$CameraPivot/PitchPivot/ShoulderArm,
-			$CameraPivot/PitchPivot/ShoulderArm/BackArm]:
-		arm.add_excluded_object(get_rid())
+	_camera_cast.add_exception(self)
+	_camera_orbit = _pitch_pivot.global_basis
+	_camera_mount.top_level = true
+	_camera_mount.global_basis = Basis.IDENTITY
+	_place_camera()
+	_camera.global_basis = _pitch_pivot.global_basis
+	reset_physics_interpolation()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
@@ -58,6 +75,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_camera_pivot.rotate_y(-event.relative.x * mouse_sensitivity)
 		_pitch_pivot.rotation.x = clampf(_pitch_pivot.rotation.x - event.relative.y * mouse_sensitivity,
 				deg_to_rad(-65.0), deg_to_rad(35.0))
+		_camera.global_basis = _pitch_pivot.global_basis
 
 
 func _physics_process(delta: float) -> void:
@@ -87,6 +105,48 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		actual_motion = get_real_velocity()
 	_update_model_animation(Vector2(actual_motion.x, actual_motion.z), fast_walk)
+	_update_camera(delta)
+
+
+func _update_camera(delta: float) -> void:
+	var desired_basis := _pitch_pivot.global_basis
+	var orbit_basis := _camera_orbit.slerp(desired_basis, 1.0 - exp(-CAMERA_ORBIT_RESPONSE * delta))
+	var desired_direction := desired_basis * _camera_axis
+	var orbit_direction := orbit_basis * _camera_axis
+	var desired_clearance := _camera_clearance(desired_direction)
+	var orbit_clearance := desired_clearance if orbit_direction.is_equal_approx(desired_direction) else _camera_clearance(orbit_direction)
+	var target_distance := maxf(0.0, minf(desired_clearance, orbit_clearance) - CAMERA_CLEARANCE)
+	var response := CAMERA_RETRACT_RESPONSE if target_distance < _camera_distance else CAMERA_RETURN_RESPONSE
+	var next_distance := maxf(lerpf(_camera_distance, target_distance, 1.0 - exp(-response * delta)),
+			_camera_distance - CAMERA_MAX_RETRACT_SPEED * delta)
+
+	# У угла сначала сокращаем дистанцию, потом доводим камеру по дуге.
+	if orbit_clearance < next_distance:
+		orbit_basis = _camera_orbit
+		orbit_clearance = _camera_clearance(orbit_basis * _camera_axis)
+
+	_camera_distance = minf(next_distance, orbit_clearance)
+	_camera_orbit = orbit_basis
+	_place_camera()
+
+
+func _camera_clearance(direction: Vector3) -> float:
+	var cast_distance := _camera_rest_distance + CAMERA_CLEARANCE
+	_camera_cast.target_position = _pitch_pivot.global_basis.inverse() * direction * cast_distance
+	_camera_cast.force_shapecast_update()
+	return cast_distance * _camera_cast.get_closest_collision_safe_fraction() if _camera_cast.is_colliding() else cast_distance
+
+
+func _place_camera() -> void:
+	_camera_mount.global_position = _pitch_pivot.global_position + (_camera_orbit * _camera_axis) * _camera_distance
+
+
+## Смена позиции между камерами дуэли и исследования происходит без интерполяции.
+func teleport_to(point: Vector3) -> void:
+	global_position = point
+	velocity = Vector3.ZERO
+	_update_camera(0.0)
+	reset_physics_interpolation()
 
 
 func _mount_character() -> void:
@@ -144,6 +204,7 @@ func face_towards(point: Vector3) -> void:
 	if Vector2(offset.x, offset.z).length_squared() < 0.0001:
 		return
 	_model.global_rotation.y = atan2(-offset.x, -offset.z)
+	_model.reset_physics_interpolation()
 
 
 func set_duel_warning(zone: CombatTypes.Zone) -> void:

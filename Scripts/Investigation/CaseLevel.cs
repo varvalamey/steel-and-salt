@@ -87,6 +87,16 @@ public partial class CaseLevel : Node
             Verdict.SourceSealed -= SealSource;
     }
 
+    public override void _Process(double delta)
+    {
+        if (Interactor?.Actor is not Node3D actor)
+            return;
+
+        var focus = Interactor.CurrentPrompt is { Available: true } ? Interactor.CurrentTarget : null;
+        foreach (var target in _targets.Values)
+            target.UpdateHint(actor.GlobalPosition, target == focus, !_duelInProgress);
+    }
+
     internal bool Inspect(LevelClue clue)
     {
         if (_duelInProgress || !_targets.TryGetValue(clue.Id, out var target) || !target.Enabled || target.Clue != clue ||
@@ -165,7 +175,7 @@ public partial class CaseLevel : Node
     }
 
     private string FactKey(string id) => $"{Table.Id}:clue:{id}";
-    private bool HasRecordedFact(string id) => _journal.Has(FactKey(id));
+    internal bool HasRecordedFact(string id) => _journal.Has(FactKey(id));
     private bool IsKnown(string id) => HasRecordedFact(id) || _updates.ContainsKey(id);
 
     private bool AddFact(CaseFact fact) => _journal.Add(new JournalEntry

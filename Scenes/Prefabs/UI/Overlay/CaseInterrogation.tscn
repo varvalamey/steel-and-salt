@@ -2,97 +2,128 @@
 
 [ext_resource type="Script" path="res://Scripts/Investigation/CaseInterrogation.cs" id="1_interrogation"]
 [ext_resource type="Script" path="res://Scripts/Investigation/FactPicker.cs" id="2_facts"]
+[ext_resource type="Theme" path="res://Scenes/Prefabs/UI/JournalTheme.tres" id="3_journal_theme"]
 
-[node name="CaseInterrogation" type="CanvasLayer" node_paths=PackedStringArray("Claim", "Prompt", "Scroll", "Facts", "Exchange", "Consequence", "Submit", "Continue")]
+[node name="CaseInterrogation" type="CanvasLayer" node_paths=PackedStringArray("Claim", "Prompt", "Scroll", "Facts", "Exchange", "Consequence", "SelectionCount", "SelectedFacts", "Submit", "Continue")]
 process_mode = 3
 layer = 20
 visible = false
 script = ExtResource("1_interrogation")
-Claim = NodePath("Panel/Margin/Layout/Claim")
-Prompt = NodePath("Panel/Margin/Layout/Prompt")
-Scroll = NodePath("Panel/Margin/Layout/Scroll")
-Facts = NodePath("Panel/Margin/Layout/Scroll/Content/Facts")
-Exchange = NodePath("Panel/Margin/Layout/Scroll/Content/Exchange")
-Consequence = NodePath("Panel/Margin/Layout/Scroll/Content/Consequence")
-Submit = NodePath("Panel/Margin/Layout/Actions/Submit")
-Continue = NodePath("Panel/Margin/Layout/Actions/Continue")
+Claim = NodePath("Panel/Layout/Columns/Dialogue/Claim")
+Prompt = NodePath("Panel/Layout/Columns/Dialogue/Prompt")
+Scroll = NodePath("Panel/Layout/Columns/Evidence/Scroll")
+Facts = NodePath("Panel/Layout/Columns/Evidence/Scroll/Facts")
+Exchange = NodePath("Panel/Layout/Columns/Dialogue/Exchange")
+Consequence = NodePath("Panel/Layout/Columns/Dialogue/Consequence")
+SelectionCount = NodePath("Panel/Layout/Columns/Dialogue/SelectionCount")
+SelectedFacts = NodePath("Panel/Layout/Columns/Dialogue/SelectedFacts")
+Submit = NodePath("Panel/Layout/Actions/Submit")
+Continue = NodePath("Panel/Layout/Actions/Continue")
 
 [node name="Backdrop" type="ColorRect" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.06, 0.06, 0.06, 0.8)
+color = Color(0, 0, 0, 0.55)
 
 [node name="Panel" type="PanelContainer" parent="."]
-anchor_left = 0.15
-anchor_top = 0.16
-anchor_right = 0.85
-anchor_bottom = 0.87
+anchor_left = 0.05
+anchor_top = 0.06
+anchor_right = 0.95
+anchor_bottom = 0.94
+theme = ExtResource("3_journal_theme")
 
-[node name="Margin" type="MarginContainer" parent="Panel"]
+[node name="Layout" type="VBoxContainer" parent="Panel"]
 layout_mode = 2
-theme_override_constants/margin_left = 22
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 22
-theme_override_constants/margin_bottom = 18
+theme_override_constants/separation = 10
 
-[node name="Layout" type="VBoxContainer" parent="Panel/Margin"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Title" type="Label" parent="Panel/Margin/Layout"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "CASE_INTERROGATION_TITLE"
-
-[node name="Claim" type="Label" parent="Panel/Margin/Layout"]
+[node name="Title" type="Label" parent="Panel/Layout"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
+text = "CASE_INTERROGATION_TITLE"
+
+[node name="Rule" type="HSeparator" parent="Panel/Layout"]
+layout_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="Panel/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="Dialogue" type="VBoxContainer" parent="Panel/Layout/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.95
+theme_override_constants/separation = 8
+
+[node name="Claim" type="Label" parent="Panel/Layout/Columns/Dialogue"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
 autowrap_mode = 3
 
-[node name="Prompt" type="Label" parent="Panel/Margin/Layout"]
+[node name="Prompt" type="Label" parent="Panel/Layout/Columns/Dialogue"]
 layout_mode = 2
 autowrap_mode = 3
 
-[node name="Separator" type="HSeparator" parent="Panel/Margin/Layout"]
+[node name="Rule" type="HSeparator" parent="Panel/Layout/Columns/Dialogue"]
 layout_mode = 2
 
-[node name="Scroll" type="ScrollContainer" parent="Panel/Margin/Layout"]
+[node name="SelectionCount" type="Label" parent="Panel/Layout/Columns/Dialogue"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="SelectedFacts" type="Label" parent="Panel/Layout/Columns/Dialogue"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Exchange" type="Label" parent="Panel/Layout/Columns/Dialogue"]
+visible = false
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Consequence" type="Label" parent="Panel/Layout/Columns/Dialogue"]
+visible = false
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Separator" type="VSeparator" parent="Panel/Layout/Columns"]
+layout_mode = 2
+
+[node name="Evidence" type="VBoxContainer" parent="Panel/Layout/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.05
+
+[node name="Title" type="Label" parent="Panel/Layout/Columns/Evidence"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "CASE_EVIDENCE_CARDS"
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Layout/Columns/Evidence"]
 layout_mode = 2
 size_flags_vertical = 3
 follow_focus = true
 horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
 
-[node name="Content" type="VBoxContainer" parent="Panel/Margin/Layout/Scroll"]
+[node name="Facts" type="GridContainer" parent="Panel/Layout/Columns/Evidence/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 12
-
-[node name="Exchange" type="Label" parent="Panel/Margin/Layout/Scroll/Content"]
-visible = false
-layout_mode = 2
-autowrap_mode = 3
-
-[node name="Consequence" type="Label" parent="Panel/Margin/Layout/Scroll/Content"]
-visible = false
-layout_mode = 2
-autowrap_mode = 3
-
-[node name="Facts" type="VBoxContainer" parent="Panel/Margin/Layout/Scroll/Content"]
-layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2
 script = ExtResource("2_facts")
 
-[node name="Actions" type="HBoxContainer" parent="Panel/Margin/Layout"]
+[node name="Actions" type="HBoxContainer" parent="Panel/Layout"]
 layout_mode = 2
 alignment = 2
 
-[node name="Submit" type="Button" parent="Panel/Margin/Layout/Actions"]
+[node name="Submit" type="Button" parent="Panel/Layout/Actions"]
 layout_mode = 2
 disabled = true
 text = "CASE_INTERROGATION_SUBMIT"
 
-[node name="Continue" type="Button" parent="Panel/Margin/Layout/Actions"]
+[node name="Continue" type="Button" parent="Panel/Layout/Actions"]
 layout_mode = 2
-size_flags_horizontal = 8
 disabled = true
 text = "CASE_INTERROGATION_RESUME"
