@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" path="res://Scripts/Investigation/CaseDeductions.cs" id="1_deductions"]
 [ext_resource type="Script" path="res://Scripts/Investigation/FactPicker.cs" id="2_facts"]
+[ext_resource type="Theme" path="res://Scenes/Prefabs/UI/JournalTheme.tres" id="3_journal_theme"]
 
-[node name="CaseDeductions" type="CanvasLayer" node_paths=PackedStringArray("Topics", "Facts", "Feedback", "Confirm", "Back")]
+[node name="CaseDeductions" type="CanvasLayer" node_paths=PackedStringArray("Topics", "Facts", "Feedback", "Progress", "Scroll", "DetailTitle", "DetailText", "Confirm", "Back")]
 process_mode = 3
 layer = 20
 visible = false
@@ -11,6 +12,10 @@ script = ExtResource("1_deductions")
 Topics = NodePath("Panel/Margin/Layout/Columns/Topics")
 Facts = NodePath("Panel/Margin/Layout/Columns/Scroll/Facts")
 Feedback = NodePath("Panel/Margin/Layout/Feedback")
+Progress = NodePath("Panel/Margin/Layout/Progress")
+Scroll = NodePath("Panel/Margin/Layout/Columns/Scroll")
+DetailTitle = NodePath("Panel/Margin/Layout/Columns/Detail/Title")
+DetailText = NodePath("Panel/Margin/Layout/Columns/Detail/Text")
 Confirm = NodePath("Panel/Margin/Layout/Actions/Confirm")
 Back = NodePath("Panel/Margin/Layout/Actions/Back")
 
@@ -18,20 +23,17 @@ Back = NodePath("Panel/Margin/Layout/Actions/Back")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.06, 0.06, 0.06, 0.78)
+color = Color(0, 0, 0, 0.55)
 
 [node name="Panel" type="PanelContainer" parent="."]
-anchor_left = 0.12
-anchor_top = 0.1
-anchor_right = 0.88
-anchor_bottom = 0.9
+anchor_left = 0.05
+anchor_top = 0.06
+anchor_right = 0.95
+anchor_bottom = 0.94
+theme = ExtResource("3_journal_theme")
 
 [node name="Margin" type="MarginContainer" parent="Panel"]
 layout_mode = 2
-theme_override_constants/margin_left = 22
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 22
-theme_override_constants/margin_bottom = 18
 
 [node name="Layout" type="VBoxContainer" parent="Panel/Margin"]
 layout_mode = 2
@@ -41,6 +43,9 @@ theme_override_constants/separation = 10
 layout_mode = 2
 theme_override_font_sizes/font_size = 23
 text = "CASE_DEDUCTIONS_TAB"
+
+[node name="Progress" type="Label" parent="Panel/Margin/Layout"]
+layout_mode = 2
 
 [node name="Feedback" type="Label" parent="Panel/Margin/Layout"]
 layout_mode = 2
@@ -54,17 +59,41 @@ theme_override_constants/separation = 16
 [node name="Topics" type="VBoxContainer" parent="Panel/Margin/Layout/Columns"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.85
+theme_override_constants/separation = 8
 
 [node name="Scroll" type="ScrollContainer" parent="Panel/Margin/Layout/Columns"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.1
 follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="Facts" type="VBoxContainer" parent="Panel/Margin/Layout/Columns/Scroll"]
+[node name="Facts" type="GridContainer" parent="Panel/Margin/Layout/Columns/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
 script = ExtResource("2_facts")
+ShowDescriptions = false
+
+[node name="Separator" type="VSeparator" parent="Panel/Margin/Layout/Columns"]
+layout_mode = 2
+
+[node name="Detail" type="VBoxContainer" parent="Panel/Margin/Layout/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.05
+
+[node name="Title" type="Label" parent="Panel/Margin/Layout/Columns/Detail"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="Text" type="RichTextLabel" parent="Panel/Margin/Layout/Columns/Detail"]
+layout_mode = 2
+size_flags_vertical = 3
+selection_enabled = true
 
 [node name="Actions" type="HBoxContainer" parent="Panel/Margin/Layout"]
 layout_mode = 2

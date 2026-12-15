@@ -1,0 +1,170 @@
+[gd_resource type="Theme" format=3]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_page"]
+content_margin_left = 22.0
+content_margin_top = 16.0
+content_margin_right = 22.0
+content_margin_bottom = 16.0
+bg_color = Color(0.93, 0.88, 0.76, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.29, 0.17, 0.1, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_card"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.97, 0.93, 0.84, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.66, 0.57, 0.46, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hover"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.96, 0.87, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.44, 0.43, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_selected"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.16, 0.33, 0.36, 1)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.61, 0.78, 0.74, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62, 0.38, 0.18, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxLine" id="StyleBox_rule"]
+color = Color(0.66, 0.57, 0.46, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hud"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.05, 0.075, 0.11, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.29, 0.43, 0.54, 0.72)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hud_active"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.17, 0.27, 0.35, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6, 0.78, 0.87, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hud_focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.66, 0.83, 0.94, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[resource]
+AcceptDialog/styles/panel = SubResource("StyleBox_page")
+Button/colors/font_color = Color(0.22, 0.14, 0.08, 1)
+Button/colors/font_disabled_color = Color(0.44, 0.38, 0.31, 1)
+Button/colors/font_focus_color = Color(0.22, 0.14, 0.08, 1)
+Button/colors/font_hover_color = Color(0.22, 0.14, 0.08, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.97, 0.88, 1)
+Button/colors/font_pressed_color = Color(1, 0.97, 0.88, 1)
+Button/styles/disabled = SubResource("StyleBox_card")
+Button/styles/focus = SubResource("StyleBox_focus")
+Button/styles/hover = SubResource("StyleBox_hover")
+Button/styles/hover_pressed = SubResource("StyleBox_selected")
+Button/styles/normal = SubResource("StyleBox_card")
+Button/styles/pressed = SubResource("StyleBox_selected")
+HSeparator/constants/separation = 12
+HSeparator/styles/separator = SubResource("StyleBox_rule")
+JournalHudButton/base_type = &"Button"
+JournalHudButton/colors/font_color = Color(0.87, 0.94, 0.98, 1)
+JournalHudButton/colors/font_focus_color = Color(0.87, 0.94, 0.98, 1)
+JournalHudButton/colors/font_hover_color = Color(0.94, 0.99, 1, 1)
+JournalHudButton/styles/focus = SubResource("StyleBox_hud_focus")
+JournalHudButton/styles/hover = SubResource("StyleBox_hud_active")
+JournalHudButton/styles/normal = SubResource("StyleBox_hud")
+JournalHudButton/styles/pressed = SubResource("StyleBox_hud_active")
+JournalHudLabel/base_type = &"Label"
+JournalHudLabel/colors/font_color = Color(0.86, 0.93, 0.98, 1)
+JournalHudLabel/colors/font_outline_color = Color(0.025, 0.045, 0.073, 0.96)
+JournalHudLabel/constants/outline_size = 6
+JournalHudPanel/base_type = &"PanelContainer"
+JournalHudPanel/styles/panel = SubResource("StyleBox_hud")
+Label/colors/font_color = Color(0.22, 0.14, 0.08, 1)
+PanelContainer/styles/panel = SubResource("StyleBox_page")
+RichTextLabel/colors/default_color = Color(0.22, 0.14, 0.08, 1)
+TabContainer/colors/font_disabled_color = Color(0.44, 0.38, 0.31, 1)
+TabContainer/colors/font_hovered_color = Color(0.22, 0.14, 0.08, 1)
+TabContainer/colors/font_selected_color = Color(1, 0.97, 0.88, 1)
+TabContainer/colors/font_unselected_color = Color(0.22, 0.14, 0.08, 1)
+TabContainer/constants/side_margin = 0
+TabContainer/constants/tab_separation = 4
+TabContainer/styles/panel = SubResource("StyleBox_card")
+TabContainer/styles/tab_hovered = SubResource("StyleBox_hover")
+TabContainer/styles/tab_selected = SubResource("StyleBox_selected")
+TabContainer/styles/tab_unselected = SubResource("StyleBox_card")
