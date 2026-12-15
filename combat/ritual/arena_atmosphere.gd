@@ -1,32 +1,26 @@
 extends Node3D
 
 @export var camera_environment: Environment
-@export_range(0.0, 2.0, 0.05) var smoke_density := 1.25
-@export_range(0.0, 1.0, 0.01) var smoke_opacity := 0.55
-@export_range(0.0, 1.0, 0.01) var smoke_speed := 0.15
 @export_range(0, 80) var dust_count := 22
-
-var _mist_materials: Array[ShaderMaterial] = []
 
 
 func _ready() -> void:
-	for card: MeshInstance3D in $Mist.get_children():
-		var material := card.material_override as ShaderMaterial
-		if not _mist_materials.has(material):
-			_mist_materials.append(material)
-			material.set_shader_parameter("opacity", smoke_opacity)
-			material.set_shader_parameter("speed", smoke_speed)
-	_set_density(smoke_density)
+	# Composite fog behind the translucent ghost and combat cues.
+	var priority := -3
+	for layer: MeshInstance3D in [$SkyWhite/Mist_1, $SkyWhite/Mist_2, $SkyWhite/Mist_3]:
+		var material := layer.material_override.duplicate() as ShaderMaterial
+		layer.material_override = material
+		material.render_priority = priority
+		priority += 1
 	$Dust.amount = maxi(dust_count, 1)
 	$Dust.emitting = dust_count > 0
 
 
 func disperse_on_reveal(duration: float) -> void:
-	var start := smoke_density * 1.4
-	_set_density(start)
-	create_tween().tween_method(_set_density, start, smoke_density, duration).set_trans(Tween.TRANS_SINE)
-
-
-func _set_density(value: float) -> void:
-	for material in _mist_materials:
-		material.set_shader_parameter("density", value)
+	# Animate private copies so the next duel starts with the authored densities.
+	var reveal := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	for layer: MeshInstance3D in [$SkyWhite/Mist_1, $SkyWhite/Mist_2, $SkyWhite/Mist_3]:
+		var material := layer.material_override as ShaderMaterial
+		var density: float = material.get_shader_parameter("density")
+		material.set_shader_parameter("density", minf(density * 1.4, 1.0))
+		reveal.tween_property(material, "shader_parameter/density", density, duration)

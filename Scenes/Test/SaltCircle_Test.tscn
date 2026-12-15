@@ -118,7 +118,7 @@ rotation = Vector3(-0.26, 0, 0)
 position = Vector3(0, 3.2, 0)
 mesh = SubResource("BoxMesh_trov1")
 
-[node name="DuelArena" parent="." instance=ExtResource("3_arena")]
+[node name="DuelArena" parent="." node_paths=PackedStringArray("exit_mark") instance=ExtResource("3_arena")]
 show_ghost_before_duel = false
 exit_mark = NodePath("../RetryPosition")
 
