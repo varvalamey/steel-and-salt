@@ -252,6 +252,8 @@ public partial class CaseLevel : Node
             target.SetDiscoveredArea(false);
 
         _arena.Set("show_ghost_before_duel", false);
+        _arena.Connect("transition_started", Callable.From(LockInvestigation));
+        _arena.Connect("transition_failed", Callable.From(UnlockInvestigation));
         _arena.Connect("duel_started", Callable.From(OnDuelStarted));
         _arena.Connect("duel_finished", Callable.From<bool>(OnDuelFinished));
         if (Interrogation is not null && Table.Lies.Count > 0)
@@ -262,10 +264,15 @@ public partial class CaseLevel : Node
 
     private void OnDuelStarted()
     {
+        LockInvestigation();
+        UpdateLieAboveCircle();
+    }
+
+    private void LockInvestigation()
+    {
         _duelInProgress = true;
         Interactor.SetInteractionEnabled(false);
         ClueHud.Hide();
-        UpdateLieAboveCircle();
     }
 
     private void OnInterrogationRequested(int phaseIndex)
@@ -311,6 +318,11 @@ public partial class CaseLevel : Node
             return;
         }
 
+        UnlockInvestigation();
+    }
+
+    private void UnlockInvestigation()
+    {
         _duelInProgress = false;
         Interactor.SetInteractionEnabled(true);
         ClueHud.Show();

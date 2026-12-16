@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://dpvucminlyyem"]
+
+[ext_resource type="Script" path="res://Scenes/Test/duel_test.gd" id="1_test"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/VictimFlatDuelArena.tscn" id="3_arena"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xamx7"]
+size = Vector3(8.4, 0.4, 10.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_quian"]
+albedo_color = Color(0.33333334, 0.34901962, 0.3882353, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_trov1"]
+material = SubResource("StandardMaterial3D_quian")
+size = Vector3(8.4, 0.4, 10.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b6p3t"]
+size = Vector3(8.4, 3, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7y247"]
+albedo_color = Color(0.33333334, 0.34901962, 0.3882353, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eg36t"]
+material = SubResource("StandardMaterial3D_7y247")
+size = Vector3(8.4, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wt3m1"]
+size = Vector3(8.4, 3, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4cxxt"]
+albedo_color = Color(0.33333334, 0.34901962, 0.3882353, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i0k1i"]
+material = SubResource("StandardMaterial3D_4cxxt")
+size = Vector3(8.4, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gx45s"]
+size = Vector3(0.2, 3, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1hxed"]
+albedo_color = Color(0.33333334, 0.34901962, 0.3882353, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dwcno"]
+material = SubResource("StandardMaterial3D_1hxed")
+size = Vector3(0.2, 3, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uwqos"]
+size = Vector3(0.2, 3, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c1yai"]
+albedo_color = Color(0.33333334, 0.34901962, 0.3882353, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i10s0"]
+material = SubResource("StandardMaterial3D_c1yai")
+size = Vector3(0.2, 3, 10)
+
+[node name="SaltCircleTest" type="Node3D" unique_id=1692416002]
+script = ExtResource("1_test")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1025621035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Floor" unique_id=689292818]
+shape = SubResource("BoxShape3D_xamx7")
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor" unique_id=892773527]
+mesh = SubResource("BoxMesh_trov1")
+
+[node name="North" type="StaticBody3D" parent="." unique_id=2145422052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5.1)
+
+[node name="Collision" type="CollisionShape3D" parent="North" unique_id=30300892]
+shape = SubResource("BoxShape3D_b6p3t")
+
+[node name="Mesh" type="MeshInstance3D" parent="North" unique_id=1642391692]
+mesh = SubResource("BoxMesh_eg36t")
+
+[node name="South" type="StaticBody3D" parent="." unique_id=35356520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 5.1)
+
+[node name="Collision" type="CollisionShape3D" parent="South" unique_id=1489756981]
+shape = SubResource("BoxShape3D_wt3m1")
+
+[node name="Mesh" type="MeshInstance3D" parent="South" unique_id=2013465134]
+mesh = SubResource("BoxMesh_i0k1i")
+
+[node name="East" type="StaticBody3D" parent="." unique_id=1167881849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 1.5, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="East" unique_id=774219069]
+shape = SubResource("BoxShape3D_gx45s")
+
+[node name="Mesh" type="MeshInstance3D" parent="East" unique_id=1874696165]
+mesh = SubResource("BoxMesh_dwcno")
+
+[node name="West" type="StaticBody3D" parent="." unique_id=345264226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 1.5, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="West" unique_id=543995129]
+shape = SubResource("BoxShape3D_uwqos")
+
+[node name="Mesh" type="MeshInstance3D" parent="West" unique_id=1257730527]
+mesh = SubResource("BoxMesh_i10s0")
+
+[node name="RoomLight" type="OmniLight3D" parent="." unique_id=701892954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 1)
+light_color = Color(1, 0.8745098, 0.7490196, 1)
+light_energy = 2.5
+omni_range = 12.0
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector3(0, 0.06, 3.25)
+
+[node name="PitchPivot" parent="Player/CameraPivot" index="0"]
+rotation = Vector3(-0.26, 0, 0)
+
+[node name="Ceiling" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.2, 0)
+mesh = SubResource("BoxMesh_trov1")
+
+[node name="DuelArena" parent="." node_paths=PackedStringArray("exit_mark") instance=ExtResource("3_arena")]
+show_ghost_before_duel = false
+exit_mark = NodePath("../RetryPosition")
+
+[node name="RetryPosition" type="Marker3D" parent="."]
+position = Vector3(0, 0.06, 2.45)
+
+[node name="Instructions" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Hint" type="Label" parent="Instructions"]
+offset_left = 18.0
+offset_top = 12.0
+text = "WASD: approach the salt circle   |   R: restart"
+
+[editable path="Player"]
