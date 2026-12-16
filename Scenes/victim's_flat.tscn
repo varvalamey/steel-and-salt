@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://b2allhimq627p" path="res://player/player.tscn" id="1_1nm40"]
 [ext_resource type="PackedScene" path="res://Scenes/Prefabs/VictimFlatDuelArena.tscn" id="2_ful3y"]
 [ext_resource type="PackedScene" uid="uid://d0dac4hqspy26" path="res://Scenes/Prefabs/UI/Menus/MenuPause.tscn" id="3_eylvp"]
+[ext_resource type="PackedScene" uid="uid://ddia3rgq05np5" path="res://assets/furniture/Dresser.glb" id="3_juc7c"]
 [ext_resource type="PackedScene" uid="uid://b7efpiswodin4" path="res://Scenes/Prefabs/UI/Overlay/Journal.tscn" id="4_journal"]
 [ext_resource type="Script" uid="uid://u24bdhjbtwyi" path="res://Scripts/Interaction/Interactor.cs" id="5_interactor"]
 [ext_resource type="Script" uid="uid://bfgqwle5e3cf6" path="res://Scripts/Investigation/CaseLevel.cs" id="6_case"]
@@ -12,6 +13,11 @@
 [ext_resource type="Script" uid="uid://bmqpp2xctucxs" path="res://Scripts/UI/Journal/ClueHud.cs" id="10_clue_hud"]
 [ext_resource type="PackedScene" path="res://Scenes/Prefabs/UI/Overlay/CaseInterrogation.tscn" id="15_interrogation"]
 [ext_resource type="PackedScene" path="res://Scenes/Prefabs/UI/Overlay/CaseDeductions.tscn" id="16_deductions"]
+[ext_resource type="PackedScene" uid="uid://do7yiwpukqto1" path="res://assets/vvv/Creep_Lilium.glb" id="30_0kjhx"]
+[ext_resource type="PackedScene" uid="uid://80ojp5ugf7pg" path="res://assets/vvv/Sofa.glb" id="31_b0sog"]
+[ext_resource type="PackedScene" uid="uid://y63g4pt01cjt" path="res://assets/furniture/baked/Flat_TV_Console.res" id="32_e6xbe"]
+[ext_resource type="PackedScene" uid="uid://6ucnld54cnqg" path="res://assets/vvv/Television.glb" id="33_gsiku"]
+[ext_resource type="PackedScene" uid="uid://r2dociq11rhd" path="res://assets/furniture/baked/Flat_Dining_for_Two.res" id="34_fh40v"]
 [ext_resource type="Script" uid="uid://bc2khcofxxvb8" path="res://performance/apartment_quality.gd" id="ApartmentQuality"]
 [ext_resource type="PackedScene" uid="uid://b43h7rb2e2tt" path="res://assets/furniture/baked/Bed.res" id="Batch_Bed"]
 [ext_resource type="PackedScene" uid="uid://dfkhpcmqx36hm" path="res://assets/furniture/baked/Dresser.res" id="Batch_Dresser"]
@@ -21,20 +27,14 @@
 [ext_resource type="Material" path="res://assets/materials/apartment/Limestone.tres" id="Finish_Limestone"]
 [ext_resource type="Material" path="res://assets/materials/apartment/Limewash.tres" id="Finish_Limewash"]
 [ext_resource type="Material" path="res://assets/materials/apartment/Oak_Herringbone.tres" id="Finish_Oak_Herringbone"]
+[ext_resource type="PackedScene" uid="uid://dl4jdbdrb4sae" path="res://assets/furniture/baked/Flat_Shower.res" id="Flat_Shower"]
 [ext_resource type="PackedScene" uid="uid://do3ag2olhebr2" path="res://assets/furniture/Bath.glb" id="GLB_Bath"]
 [ext_resource type="PackedScene" uid="uid://xkghgvdgpbf6" path="res://assets/furniture/Bedroom.glb" id="GLB_Bedroom"]
 [ext_resource type="PackedScene" uid="uid://c1gh0hs4gh5gi" path="res://assets/furniture/Phone_999.glb" id="GLB_Phone_999"]
 [ext_resource type="PackedScene" uid="uid://b5rrsrc27w4um" path="res://assets/furniture/Threshold.glb" id="GLB_Threshold"]
 [ext_resource type="PackedScene" uid="uid://he1r0ugmifyk" path="res://assets/furniture/Toilet.glb" id="GLB_Toilet"]
 [ext_resource type="PackedScene" uid="uid://du2d7m3ckxx80" path="res://assets/furniture/Washbasin.glb" id="GLB_Washbasin"]
-[ext_resource type="Theme" path="res://Scenes/Prefabs/UI/JournalTheme.tres" id="JournalTheme"]
-[ext_resource type="PackedScene" uid="uid://ddia3rgq05np5" path="res://assets/furniture/Dresser.glb" id="3_juc7c"]
-[ext_resource type="PackedScene" uid="uid://do7yiwpukqto1" path="res://assets/vvv/Creep_Lilium.glb" id="30_0kjhx"]
-[ext_resource type="PackedScene" uid="uid://80ojp5ugf7pg" path="res://assets/vvv/Sofa.glb" id="31_b0sog"]
-[ext_resource type="PackedScene" path="res://assets/furniture/baked/Flat_TV_Console.res" id="32_e6xbe"]
-[ext_resource type="PackedScene" uid="uid://6ucnld54cnqg" path="res://assets/vvv/Television.glb" id="33_gsiku"]
-[ext_resource type="PackedScene" path="res://assets/furniture/baked/Flat_Dining_for_Two.res" id="34_fh40v"]
-[ext_resource type="PackedScene" path="res://assets/furniture/baked/Flat_Shower.res" id="Flat_Shower"]
+[ext_resource type="Theme" uid="uid://do577ab48ypj4" path="res://Scenes/Prefabs/UI/JournalTheme.tres" id="JournalTheme"]
 
 [sub_resource type="StandardMaterial3D" id="Plaster"]
 resource_name = "Plaster"
@@ -2474,7 +2474,7 @@ visible = false
 [node name="PhoneModel" parent="Hall/Evidence/PhoneUnderConsole" unique_id=242677657 instance=ExtResource("GLB_Phone_999")]
 transform = Transform3D(0.98162717, 0, -0.19080898, 0, 1, 0, 0.19080898, 0, 0.98162717, 0, 0, 0)
 
-[node name="Подсветка" parent="Hall/Evidence/PhoneUnderConsole/PhoneModel" index="5" unique_id=719459476]
+[node name="Подсветка" parent="Hall/Evidence/PhoneUnderConsole/PhoneModel" index="5" unique_id=232337087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.00494, 0)
 
 [node name="BloodTrail" type="Node3D" parent="Hall/Evidence" unique_id=601979089 groups=["evidence"]]
@@ -3133,8 +3133,8 @@ Table = ExtResource("7_table")
 Tutorial = ExtResource("8_tutorial")
 ClueMarkers = NodePath("../ClueMarkers")
 ArenaMarker = NodePath("../LivingRoom/Furniture/TableSpot/ArenaMarker")
-ArenaFurniture = NodePath("../LivingRoom/Furniture/TableSpot/CoffeeTable")
 ArenaScene = ExtResource("2_ful3y")
+ArenaFurniture = NodePath("../LivingRoom/Furniture/TableSpot/CoffeeTable")
 Interactor = NodePath("../Player/CameraPivot/PitchPivot/CameraMount/Camera3D/ClueInteractor")
 ClueHud = NodePath("../ClueHud")
 Notebook = NodePath("../Journal/JournalUI")

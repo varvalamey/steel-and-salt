@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://gjcto8oti1h3"
 path.s3tc="res://.godot/imported/Sofa_hide.png-e0cd3f37c4be16d59e5e1d79df1c040d.s3tc.ctex"
+path.etc2="res://.godot/imported/Sofa_hide.png-e0cd3f37c4be16d59e5e1d79df1c040d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/vvv/Sofa_hide.png"
-dest_files=["res://.godot/imported/Sofa_hide.png-e0cd3f37c4be16d59e5e1d79df1c040d.s3tc.ctex"]
+dest_files=["res://.godot/imported/Sofa_hide.png-e0cd3f37c4be16d59e5e1d79df1c040d.s3tc.ctex", "res://.godot/imported/Sofa_hide.png-e0cd3f37c4be16d59e5e1d79df1c040d.etc2.ctex"]
 
 [params]
 
