@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using Godot;
 
 namespace SteelAndSalt.Journal;
@@ -229,8 +228,7 @@ public partial class JournalUI : Control
         if (EntryText is null)
             return;
 
-        var paragraphs = entry.DescriptionAdditions.Select(text => Tr(text).ToString());
-        EntryText.Text = string.Join("\n\n", paragraphs.Prepend(Tr(entry.Description).ToString()));
+        EntryText.Text = Tr(entry.Description);
     }
 
     /// <summary>Листать записи раздела: -1 — назад, +1 — вперёд.</summary>

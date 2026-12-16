@@ -2,6 +2,7 @@ class_name PlayerDuelist
 extends Node
 
 signal attacked(zone: CombatTypes.Zone, result: CombatTypes.AttackResult)
+signal guard_raised(zone: CombatTypes.Zone)
 signal defended(zone: CombatTypes.Zone, result: CombatTypes.DefenseResult)
 signal counter_ready_changed(ready: bool)
 signal countered
@@ -89,6 +90,7 @@ func _on_block_requested(zone: CombatTypes.Zone) -> void:
 	if remaining > 0.0 and remaining <= defense_window:
 		guard_zone = zone
 		_timed_parry = remaining <= parry_window
+		guard_raised.emit(zone)
 
 
 func _on_attack_requested(zone: CombatTypes.Zone) -> void:

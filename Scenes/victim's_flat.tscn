@@ -2893,7 +2893,7 @@ size = 11.85
 script = ExtResource("ApartmentQuality")
 
 [node name="Player" parent="." unique_id=2073426112 instance=ExtResource("1_1nm40")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2399998, -0.835, 10.089999)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.17, -0.14, 8.94)
 mouse_sensitivity = 0.0022
 
 [node name="Model" parent="Player" index="1" unique_id=1792253720]
@@ -2902,8 +2902,11 @@ transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
 [node name="CameraPivot" parent="Player" index="2" unique_id=1202912947]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0)
 
+[node name="PitchPivot" parent="Player/CameraPivot" index="0" unique_id=372911565]
+transform = Transform3D(1, 0, 0, 0, 0.8910065, 0.4539905, 0, -0.4539905, 0.8910065, 0, 0, 0)
+
 [node name="CameraMount" parent="Player/CameraPivot/PitchPivot" parent_id_path=PackedInt32Array(2073426112, 372911565) index="1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, 1.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 0, 1.05)
 
 [node name="Camera3D" parent="Player/CameraPivot/PitchPivot/CameraMount" index="0" unique_id=1061523453]
 current = true
@@ -3045,6 +3048,7 @@ theme = ExtResource("JournalTheme")
 theme_type_variation = &"JournalHudLabel"
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Status" type="VBoxContainer" parent="ClueHud" unique_id=2118509099]
 anchors_preset = -1
@@ -3085,10 +3089,11 @@ one_shot = true
 [node name="Closeup" type="PanelContainer" parent="ClueHud" unique_id=1331436394]
 visible = false
 anchors_preset = -1
-anchor_left = 0.23
+anchor_left = 0.19
 anchor_top = 0.72
-anchor_right = 0.77
+anchor_right = 0.81
 anchor_bottom = 0.94
+grow_vertical = 0
 theme = ExtResource("JournalTheme")
 theme_type_variation = &"JournalHudPanel"
 

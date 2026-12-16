@@ -23,7 +23,7 @@ public partial class CaseDeductions : CanvasLayer
 
     private CaseDeduction _deduction;
     private readonly Dictionary<CaseDeduction, Button> _topicButtons = new();
-    private Func<CaseFact[]> _getFacts;
+    private IReadOnlyList<CaseFact> _facts;
     private Predicate<string> _isKnown;
     private bool _previousPause;
     private Input.MouseModeEnum _previousMouseMode;
@@ -44,9 +44,9 @@ public partial class CaseDeductions : CanvasLayer
         Close();
     }
 
-    public void Present(IEnumerable<CaseDeduction> deductions, Func<CaseFact[]> getFacts, Predicate<string> isKnown)
+    public void Present(IEnumerable<CaseDeduction> deductions, IReadOnlyList<CaseFact> facts, Predicate<string> isKnown)
     {
-        _getFacts = getFacts;
+        _facts = facts;
         _isKnown = isKnown;
         _deduction = null;
         Facts.Populate(Array.Empty<CaseFact>(), 0);
@@ -93,13 +93,12 @@ public partial class CaseDeductions : CanvasLayer
     {
         _deduction = deduction;
         bool known = _isKnown(deduction.Id);
-        var facts = _getFacts();
         int required = deduction.RequiredFactIds.Length;
-        Facts.Populate(known ? Array.Empty<CaseFact>() : facts.Where(fact => fact.Id != deduction.Id), required);
+        Facts.Populate(known ? Array.Empty<CaseFact>() : _facts, required);
         Scroll.ScrollVertical = 0;
         if (known)
         {
-            var sources = facts.Where(fact => deduction.RequiredFactIds.Contains(fact.Id))
+            var sources = _facts.Where(fact => deduction.RequiredFactIds.Contains(fact.Id))
                 .Select(fact => Tr(fact.Title).ToString());
             ShowFact(deduction);
             DetailText.Text += $"\n\n{string.Format(Tr("CASE_DEDUCTION_SOURCES"), string.Join(" · ", sources))}";
@@ -131,6 +130,11 @@ public partial class CaseDeductions : CanvasLayer
         if (!new HashSet<string>(_deduction.RequiredFactIds).SetEquals(Facts.Selected.Select(fact => fact.Id)))
         {
             Feedback.Text = "CASE_DEDUCTION_NO_MATCH";
+            return;
+        }
+        if (!Array.TrueForAll(_deduction.PrerequisiteIds, _isKnown))
+        {
+            Feedback.Text = "CASE_DEDUCTION_MISSING_CONTEXT";
             return;
         }
 

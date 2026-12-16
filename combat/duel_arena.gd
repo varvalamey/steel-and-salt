@@ -48,7 +48,7 @@ func _ready() -> void:
 	ghost.visible = show_ghost_before_duel
 	ghost.defeated.connect(_on_ghost_defeated)
 	ghost.telegraph_changed.connect(_on_telegraph_changed)
-	duelist.countered.connect(_on_countered)
+	duelist.countered.connect(begin_interrogation)
 	if duelist.warmth != null:
 		duelist.warmth.depleted.connect(_on_warmth_depleted)
 	if player_mark != null:
@@ -97,6 +97,9 @@ func start_duel(new_player: Player, play_transition: bool = true) -> void:
 	if player_mark != null:
 		player.teleport_to(player_mark.global_position)
 	player.face_towards(ghost.global_position)
+	player.set_duel_stance(true)
+	duelist.attacked.connect(player.play_duel_attack)
+	duelist.guard_raised.connect(player.play_duel_guard)
 
 	if duel_camera != null:
 		var center := player.global_position.lerp(ghost.global_position, 0.55)
@@ -164,6 +167,9 @@ func end_duel(won: bool) -> void:
 
 	await get_tree().create_timer(end_delay, false).timeout
 	if is_instance_valid(player):
+		duelist.attacked.disconnect(player.play_duel_attack)
+		duelist.guard_raised.disconnect(player.play_duel_guard)
+		player.set_duel_stance(false)
 		if not won and exit_mark != null:
 			player.teleport_to(exit_mark.global_position)
 		player.controls_enabled = true
@@ -248,7 +254,7 @@ func _on_telegraph_changed(zone: CombatTypes.Zone) -> void:
 		player.set_duel_warning(zone)
 
 
-func _on_countered() -> void:
+func begin_interrogation() -> void:
 	if not is_active or _interrogating:
 		return
 	_interrogating = true
