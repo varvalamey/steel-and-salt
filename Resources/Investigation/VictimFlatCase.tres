@@ -99,12 +99,12 @@ SpokenLine = "CREEP_SCRATCHES_UPDATE_LINE"
 [sub_resource type="Resource" id="scratches"]
 script = ExtResource("2_clue")
 Mesh = SubResource("Mesh_Scratches")
+ExaminedHint = "CREEP_SCRATCHES_HINT"
 Synergies = Array[ExtResource("3_update")]([SubResource("scratches_update")])
 Id = "scratches"
 Title = "CREEP_SCRATCHES_TITLE"
 JournalText = "CREEP_SCRATCHES_TEXT"
 SpokenLine = "CREEP_SCRATCHES_LINE"
-ExaminedHint = "CREEP_SCRATCHES_HINT"
 
 [sub_resource type="Resource" id="phone_update"]
 script = ExtResource("3_update")
@@ -318,30 +318,30 @@ EchoFacts = Array[ExtResource("4_fact")]([SubResource("edward_death"), SubResour
 script = ExtResource("8_slot")
 Prompt = "CASE_VERDICT_WHO"
 CorrectFactId = "ded_source"
-Options = {
-"rumour": "CREEP_VERDICT_WHO_EDWARD",
-"ded_source": "CREEP_VERDICT_WHO_PERFUME"
-}
+Options = Dictionary[String, String]({
+"ded_source": "CREEP_VERDICT_WHO_PERFUME",
+"rumour": "CREEP_VERDICT_WHO_EDWARD"
+})
 
 [sub_resource type="Resource" id="slot_how"]
 script = ExtResource("8_slot")
 Prompt = "CASE_VERDICT_HOW"
 CorrectFactId = "home_reaction"
-Options = {
+Options = Dictionary[String, String]({
 "home_reaction": "CREEP_VERDICT_HOW_REACTION",
-"rumour": "CREEP_VERDICT_HOW_RIVER",
-"phone": "CREEP_VERDICT_HOW_FALL"
-}
+"phone": "CREEP_VERDICT_HOW_FALL",
+"rumour": "CREEP_VERDICT_HOW_RIVER"
+})
 
 [sub_resource type="Resource" id="slot_why"]
 script = ExtResource("8_slot")
 Prompt = "CASE_VERDICT_WHY"
 CorrectFactId = "negligence"
-Options = {
-"rumour": "CREEP_VERDICT_WHY_REVENGE",
+Options = Dictionary[String, String]({
 "medicine": "CREEP_VERDICT_WHY_MEDICINE",
-"negligence": "CREEP_VERDICT_WHY_BATCH"
-}
+"negligence": "CREEP_VERDICT_WHY_BATCH",
+"rumour": "CREEP_VERDICT_WHY_REVENGE"
+})
 
 [resource]
 script = ExtResource("1_case")
