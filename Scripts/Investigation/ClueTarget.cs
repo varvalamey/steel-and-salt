@@ -21,6 +21,7 @@ public partial class ClueTarget : Interactable
         _case = level;
         Clue = clue;
         Type = InteractionType.Examine;
+        MaxDistance = 1.05f;
         PromptText = "CLUE_INSPECT";
         CollisionLayer = 2;
         CollisionMask = 0;
@@ -77,14 +78,21 @@ public partial class ClueTarget : Interactable
         SetDeferred("collision_layer", Enabled ? 2 : 0);
     }
 
+    // Начало координат игрока у ног. Измеряем до ближайшей точки по высоте тела.
+    protected override float DistanceToActor(Vector3 position)
+    {
+        position.Y = Mathf.Clamp(GlobalPosition.Y, position.Y, position.Y + 1.75f);
+        return GlobalPosition.DistanceTo(position);
+    }
+
     internal void UpdateHint(Vector3 position, bool focused, bool showHints)
     {
-        float distance = GlobalPosition.DistanceTo(position);
-        _hint.Visible = Enabled && showHints && distance < MaxDistance;
+        float distance = DistanceToActor(position);
+        _hint.Visible = Enabled && showHints && distance <= MaxDistance;
         if (!_hint.Visible)
             return;
 
-        float opacity = focused ? 1f : 0.85f * (1f - Mathf.SmoothStep(MaxDistance - 0.55f, MaxDistance, distance));
+        float opacity = focused ? 1f : 0.85f * (1f - Mathf.SmoothStep(MaxDistance - 0.2f, MaxDistance, distance));
         _hint.Modulate = new Color(0.69f, 0.86f, 0.94f, opacity);
         _hint.Scale = Vector3.One * (focused ? 1.25f : 1f);
     }

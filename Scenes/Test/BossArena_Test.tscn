@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cflxa12d7j8yr"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Test/SaltCircle_Test.tscn" id="1_test"]
+
+[node name="BossArenaTest" instance=ExtResource("1_test")]
+start_in_arena = true
+
+[node name="Hint" parent="Instructions" index="0"]
+text = "R: restart"

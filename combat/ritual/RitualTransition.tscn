@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://combat/ritual/ritual_transition.gd" id="1"]
+[ext_resource type="Shader" path="res://combat/ritual/ritual_screen.gdshader" id="2"]
+[ext_resource type="Shader" path="res://combat/ritual/ritual_spiral.gdshader" id="3"]
+[ext_resource type="Shader" path="res://combat/ritual/ritual_particle.gdshader" id="4"]
+
+[sub_resource type="ShaderMaterial" id="Screen"]
+resource_local_to_scene = true
+shader = ExtResource("2")
+
+[sub_resource type="ShaderMaterial" id="SaltMotion"]
+resource_local_to_scene = true
+shader = ExtResource("3")
+
+[sub_resource type="ShaderMaterial" id="SaltMaterial"]
+shader = ExtResource("4")
+shader_parameter/tint = Color(0.91, 0.9, 0.83, 0.92)
+
+[sub_resource type="QuadMesh" id="SaltQuad"]
+material = SubResource("SaltMaterial")
+size = Vector2(0.031, 0.031)
+
+[sub_resource type="ShaderMaterial" id="SmokeMotion"]
+resource_local_to_scene = true
+shader = ExtResource("3")
+shader_parameter/seed_shift = 238.0
+shader_parameter/particle_size = 1.0
+
+[sub_resource type="ShaderMaterial" id="SmokeMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("4")
+
+[sub_resource type="QuadMesh" id="SmokeQuad"]
+resource_local_to_scene = true
+material = SubResource("SmokeMaterial")
+size = Vector2(0.7, 0.46)
+
+[node name="RitualTransition" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Salt" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 80
+local_coords = true
+fixed_fps = 30
+visibility_aabb = AABB(-2, -0.5, -2, 4, 3, 4)
+process_material = SubResource("SaltMotion")
+draw_pass_1 = SubResource("SaltQuad")
+
+[node name="Smoke" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 18
+local_coords = true
+fixed_fps = 30
+visibility_aabb = AABB(-2, -0.5, -2, 4, 3, 4)
+process_material = SubResource("SmokeMotion")
+draw_pass_1 = SubResource("SmokeQuad")
+
+[node name="Screen" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="Overlay" type="ColorRect" parent="Screen"]
+material = SubResource("Screen")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

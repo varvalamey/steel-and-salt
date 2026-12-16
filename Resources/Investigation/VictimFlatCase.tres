@@ -17,9 +17,18 @@ albedo_color = Color(0.24, 0.32, 0.36, 1)
 material = SubResource("Fabric")
 size = Vector3(0.63, 0.18, 0.54)
 
+[sub_resource type="Resource" id="mess_update"]
+script = ExtResource("3_update")
+RequiredClueIds = PackedStringArray("dinner")
+Id = "mess_update"
+Title = "CREEP_MESS_UPDATE_TITLE"
+JournalText = "CREEP_MESS_UPDATE_TEXT"
+SpokenLine = "CREEP_MESS_UPDATE_LINE"
+
 [sub_resource type="Resource" id="mess"]
 script = ExtResource("2_clue")
 Mesh = SubResource("Mesh_Cloth")
+Synergies = Array[ExtResource("3_update")]([SubResource("mess_update")])
 Id = "mess"
 Title = "CREEP_MESS_TITLE"
 JournalText = "CREEP_MESS_TEXT"
@@ -197,7 +206,8 @@ SpokenLine = "CREEP_DED_EVENING_LINE"
 [sub_resource type="Resource" id="ded_home"]
 script = ExtResource("5_deduction")
 Question = "CREEP_DED_HOME_QUESTION"
-RequiredFactIds = PackedStringArray("medicine_update", "scratches_update")
+RequiredFactIds = PackedStringArray("medicine", "scratches")
+PrerequisiteIds = PackedStringArray("medicine_update", "scratches_update")
 Id = "ded_home"
 Title = "CREEP_DED_HOME_TITLE"
 JournalText = "CREEP_DED_HOME_TEXT"
@@ -206,7 +216,8 @@ SpokenLine = "CREEP_DED_HOME_LINE"
 [sub_resource type="Resource" id="ded_urgency"]
 script = ExtResource("5_deduction")
 Question = "CREEP_DED_URGENCY_QUESTION"
-RequiredFactIds = PackedStringArray("ded_evening", "door_update")
+RequiredFactIds = PackedStringArray("mess", "door")
+PrerequisiteIds = PackedStringArray("ded_evening", "door_update")
 Id = "ded_urgency"
 Title = "CREEP_DED_URGENCY_TITLE"
 JournalText = "CREEP_DED_URGENCY_TEXT"
@@ -215,18 +226,12 @@ SpokenLine = "CREEP_DED_URGENCY_LINE"
 [sub_resource type="Resource" id="ded_source"]
 script = ExtResource("5_deduction")
 Question = "CREEP_DED_SOURCE_QUESTION"
-RequiredFactIds = PackedStringArray("perfume_update")
+RequiredFactIds = PackedStringArray("perfume")
+PrerequisiteIds = PackedStringArray("perfume_update")
 Id = "ded_source"
 Title = "CREEP_DED_SOURCE_TITLE"
 JournalText = "CREEP_DED_SOURCE_TEXT"
 SpokenLine = "CREEP_DED_SOURCE_LINE"
-
-[sub_resource type="Resource" id="cold"]
-script = ExtResource("4_fact")
-Id = "cold"
-Title = "CREEP_COLD_TITLE"
-JournalText = "CREEP_COLD_TEXT"
-SpokenLine = "CREEP_COLD_LINE"
 
 [sub_resource type="Resource" id="arg_who"]
 script = ExtResource("6_argument")
@@ -259,7 +264,7 @@ AcceptedReply = "CREEP_ARGUMENT_HOW_REPLY"
 [sub_resource type="Resource" id="arg_help"]
 script = ExtResource("6_argument")
 Prompt = "CREEP_ARGUMENT_HELP"
-RequiredFactIds = PackedStringArray("medicine_update", "phone_update")
+RequiredFactIds = PackedStringArray("medicine", "phone")
 MinimumMatches = 1
 
 [sub_resource type="Resource" id="home_reaction"]
@@ -288,7 +293,7 @@ AcceptedReply = "CREEP_ARGUMENT_PLANS_REPLY"
 [sub_resource type="Resource" id="arg_why"]
 script = ExtResource("6_argument")
 Prompt = "CREEP_ARGUMENT_WHY"
-RequiredFactIds = PackedStringArray("medicine_update", "door_update")
+RequiredFactIds = PackedStringArray("medicine", "door")
 
 [sub_resource type="Resource" id="edward_death"]
 script = ExtResource("4_fact")
@@ -347,8 +352,7 @@ Options = Dictionary[String, String]({
 script = ExtResource("1_case")
 Id = "victim_flat"
 Clues = Array[ExtResource("2_clue")]([SubResource("mess"), SubResource("dinner"), SubResource("medicine"), SubResource("door"), SubResource("scratches"), SubResource("phone"), SubResource("frost_bed"), SubResource("frost_hall"), SubResource("frost_kitchen"), SubResource("perfume")])
-InitialFacts = Array[ExtResource("4_fact")]([SubResource("cold")])
-EntryLine = "CREEP_ENTRY_LINE"
+EntryLine = "CREEP_COLD_TEXT"
 Deductions = Array[ExtResource("5_deduction")]([SubResource("ded_evening"), SubResource("ded_home"), SubResource("ded_urgency"), SubResource("ded_source")])
 CluesToSummon = 10
 SummonHint = "VICTIM_FLAT_SUMMON_READY"
@@ -362,4 +366,4 @@ RumourText = "CREEP_RUMOUR_TEXT"
 VerdictTitle = "CREEP_VERDICT_TITLE"
 VerdictText = "CREEP_VERDICT_TEXT"
 VerdictSlots = Array[ExtResource("8_slot")]([SubResource("slot_who"), SubResource("slot_how"), SubResource("slot_why")])
-VerdictFactIds = PackedStringArray("dinner", "medicine_update", "door_update", "phone_update", "perfume_update", "ded_evening", "ded_home", "ded_urgency", "ded_source", "home_reaction", "edward_death", "negligence")
+VerdictFactIds = PackedStringArray("dinner", "medicine", "door", "phone", "perfume", "ded_evening", "ded_home", "ded_urgency", "ded_source", "home_reaction", "edward_death", "negligence")

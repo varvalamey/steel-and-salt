@@ -8,6 +8,10 @@ namespace SteelAndSalt.Investigation;
 
 public partial class CaseLevel : Node
 {
+    internal enum Stage { Flat, Deductions, Circle, Duel, Interrogation, Verdict, Ending }
+    internal static (Stage Stage, int Phase) NextStart { get; set; }
+    private (Stage Stage, int Phase) _start;
+
     [Export] private CaseTable Table { get; set; }
     [Export] private TutorialTable Tutorial { get; set; }
     [Export] private Node3D ClueMarkers { get; set; }
@@ -22,7 +26,8 @@ public partial class CaseLevel : Node
     [Export] private CaseVerdict Verdict { get; set; }
 
     private readonly Dictionary<string, ClueTarget> _targets = new();
-    private readonly Dictionary<string, ClueSynergy> _updates = new();
+    private readonly HashSet<string> _updates = new();
+    private readonly List<CaseFact> _observations = new();
     private JournalManager _journal;
     private Node3D _arena;
     private bool _summonScheduled;
@@ -67,7 +72,29 @@ public partial class CaseLevel : Node
                 _journal.Add(lesson);
 
         _journal.Reloaded += RefreshInvestigation;
+        _start = NextStart;
+        NextStart = default;
+        if (_start.Stage != Stage.Flat)
+            PrepareStage();
         RefreshInvestigation();
+    }
+
+    private void PrepareStage()
+    {
+        foreach (var clue in Table.Clues)
+            AddFact(clue);
+        if (_start.Stage == Stage.Deductions)
+        {
+            Callable.From(OpenDeductions).CallDeferred();
+            return;
+        }
+
+        foreach (var deduction in Table.Deductions)
+            AddFact(deduction);
+        int completed = _start.Stage is Stage.Verdict or Stage.Ending ? Table.Lies.Count : _start.Phase;
+        foreach (var lie in Table.Lies.Take(completed))
+            foreach (var echo in lie.EchoFacts)
+                AddFact(echo);
     }
 
     public override void _ExitTree()
@@ -153,19 +180,30 @@ public partial class CaseLevel : Node
                 {
                     if (update is null || resolved.Contains(update) ||
                         !update.RequiredClueIds.All(HasRecordedFact) ||
-                        !update.RequiredUpdateIds.All(_updates.ContainsKey))
+                        !update.RequiredUpdateIds.All(_updates.Contains))
                         continue;
 
                     resolved.Add(update);
                     if (!string.IsNullOrWhiteSpace(update.Id))
-                        _updates.TryAdd(update.Id, update);
+                        _updates.Add(update.Id);
                     added = true;
                 }
         } while (added);
 
+        _observations.Clear();
         foreach (var clue in inspected)
-            _journal.UpdateDescriptionAdditions(FactKey(clue.Id), clue.Synergies
-                .Where(resolved.Contains).Select(update => update.JournalText).ToArray());
+        {
+            var update = clue.Synergies.LastOrDefault(resolved.Contains);
+            var observation = update is null ? clue : new CaseFact
+            {
+                Id = clue.Id,
+                Title = clue.Title,
+                JournalText = update.JournalText,
+                SpokenLine = update.SpokenLine,
+            };
+            _observations.Add(observation);
+            _journal.UpdateDescription(FactKey(clue.Id), observation.JournalText);
+        }
 
         foreach (var target in _targets.Values)
             target.SetDiscoveredArea((_arena is null || !target.HideWithArena) &&
@@ -176,12 +214,12 @@ public partial class CaseLevel : Node
 
     private string FactKey(string id) => $"{Table.Id}:clue:{id}";
     internal bool HasRecordedFact(string id) => _journal.Has(FactKey(id));
-    private bool IsKnown(string id) => HasRecordedFact(id) || _updates.ContainsKey(id);
+    private bool IsKnown(string id) => HasRecordedFact(id) || _updates.Contains(id);
 
     private bool AddFact(CaseFact fact) => _journal.Add(new JournalEntry
     {
         Id = FactKey(fact.Id),
-        Section = JournalSection.Items,
+        Section = fact is LevelClue ? JournalSection.Items : JournalSection.Notes,
         Title = fact.Title,
         Description = fact.JournalText,
     });
@@ -200,14 +238,13 @@ public partial class CaseLevel : Node
     }
 
     private CaseFact[] CollectedFacts() => Table.InitialFacts
-        .Concat(_targets.Values.Select(target => (CaseFact)target.Clue))
-        .Concat(_updates.Values)
+        .Concat(_observations)
         .Concat(Table.Deductions)
         .Concat(Table.Lies.SelectMany(lie => lie.EchoFacts))
         .Where(fact => IsKnown(fact.Id))
         .ToArray();
 
-    private void OpenDeductions() => Deductions.Present(Table.Deductions, CollectedFacts, IsKnown);
+    private void OpenDeductions() => Deductions.Present(Table.Deductions, _observations, IsKnown);
 
     private void RecordDeduction(CaseDeduction deduction)
     {
@@ -252,20 +289,45 @@ public partial class CaseLevel : Node
             target.SetDiscoveredArea(false);
 
         _arena.Set("show_ghost_before_duel", false);
+        _arena.Connect("transition_started", Callable.From(LockInvestigation));
+        _arena.Connect("transition_failed", Callable.From(UnlockInvestigation));
         _arena.Connect("duel_started", Callable.From(OnDuelStarted));
         _arena.Connect("duel_finished", Callable.From<bool>(OnDuelFinished));
         if (Interrogation is not null && Table.Lies.Count > 0)
             _arena.Connect("interrogation_requested", Callable.From<int>(OnInterrogationRequested));
         ArenaMarker.AddChild(_arena);
         ClueHud.ShowSummonHint(Table.SummonHint);
+        if (_start.Stage == Stage.Circle)
+        {
+            // Оставляем круг перед игроком, за пределами области автоматического вызова.
+            Interactor.Actor.Call("teleport_to", ArenaMarker.ToGlobal(new Vector3(0.32f, 0.04f, 1.2f)));
+        }
+        else if (_start.Stage >= Stage.Duel)
+        {
+            var ghost = _arena.Get("ghost").AsGodotObject();
+            ghost.Set("phase_index", _start.Stage >= Stage.Verdict ? Table.Lies.Count - 1 : _start.Phase);
+            _arena.CallDeferred("start_duel", Interactor.Actor, false);
+        }
     }
 
     private void OnDuelStarted()
     {
+        LockInvestigation();
+        UpdateLieAboveCircle();
+        if (_start.Stage == Stage.Interrogation)
+        {
+            _start = default;
+            _arena.Call("begin_interrogation");
+        }
+        else if (_start.Stage >= Stage.Verdict)
+            _arena.Call("end_duel", true);
+    }
+
+    private void LockInvestigation()
+    {
         _duelInProgress = true;
         Interactor.SetInteractionEnabled(false);
         ClueHud.Hide();
-        UpdateLieAboveCircle();
     }
 
     private void OnInterrogationRequested(int phaseIndex)
@@ -308,9 +370,16 @@ public partial class CaseLevel : Node
             if (Table.VerdictFactIds.Length > 0)
                 facts = facts.Where(fact => Table.VerdictFactIds.Contains(fact.Id)).ToArray();
             Verdict.Present(Table, facts, duelist.Get("warmth").AsGodotObject() as Node);
+            if (_start.Stage == Stage.Ending)
+                Verdict.ShowTrueVerdict();
             return;
         }
 
+        UnlockInvestigation();
+    }
+
+    private void UnlockInvestigation()
+    {
         _duelInProgress = false;
         Interactor.SetInteractionEnabled(true);
         ClueHud.Show();

@@ -142,7 +142,7 @@ public partial class CaseVerdict : CanvasLayer
         Refresh();
     }
 
-    private void ShowTrueVerdict()
+    internal void ShowTrueVerdict()
     {
         _complete = true;
         SourceSealed?.Invoke();

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bq4geg7yrhevb" path="res://player/player.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://assets/characters/Personaz_Walk_Godot.glb" id="2_character"]
 [ext_resource type="Script" path="res://combat/duel_telegraph.gd" id="3_telegraph"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/Performance.res" id="4_performance"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.28
@@ -33,10 +34,13 @@ radius = 0.22
 [node name="Player" type="CharacterBody3D" unique_id=2073426112]
 script = ExtResource("1_script")
 character_scene = ExtResource("2_character")
+performance = ExtResource("4_performance")
 animation_player_path = NodePath("AnimationPlayer")
 idle_animation = &"Draw_Sword"
 idle_pose_time = 0.0
-walk_animation = &"Walk_Sword"
+walk_animation = &"performance/Walk_4F"
+fast_walk_animation = &"Walk_Sword"
+fast_walk_playback_rate = 1.5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1749757849]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)

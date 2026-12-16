@@ -26,6 +26,7 @@ const CAMERA_MAX_RETRACT_SPEED: float = 7.5
 @export_group("Character Model")
 ## Модель с корнем Node3D, лицом к -Z. Включает скелет и AnimationPlayer.
 @export var character_scene: PackedScene
+@export var performance: AnimationLibrary
 ## Путь внутри character_scene. Пусто — используется первый AnimationPlayer в модели.
 @export var animation_player_path: NodePath
 @export var idle_animation: StringName = &"idle"
@@ -33,6 +34,7 @@ const CAMERA_MAX_RETRACT_SPEED: float = 7.5
 @export var idle_pose_time: float = -1.0
 @export var walk_animation: StringName = &"walk"
 @export var fast_walk_animation: StringName = &"fast_walk"
+@export var fast_walk_playback_rate: float = 1.0
 
 ## false — игрок не ходит и не крутит камеру (дуэль, катсцены). Гравитация продолжает работать.
 var controls_enabled: bool = true
@@ -49,6 +51,7 @@ var controls_enabled: bool = true
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _animation_player: AnimationPlayer
+var _in_duel := false
 var _camera_orbit: Basis
 
 
@@ -167,11 +170,13 @@ func _mount_character() -> void:
 		var players := instance.find_children("*", "AnimationPlayer", true, false)
 		if not players.is_empty():
 			_animation_player = players[0] as AnimationPlayer
+	if _animation_player != null and performance != null:
+		_animation_player.add_animation_library(&"performance", performance)
 	_update_model_animation(Vector2.ZERO, false)
 
 
 func _update_model_animation(motion: Vector2, fast_walk: bool) -> void:
-	if _animation_player == null:
+	if _animation_player == null or _in_duel:
 		return
 
 	var next_animation := idle_animation
@@ -181,6 +186,7 @@ func _update_model_animation(motion: Vector2, fast_walk: bool) -> void:
 		if fast_walk:
 			if _animation_player.has_animation(fast_walk_animation):
 				next_animation = fast_walk_animation
+				playback_rate = fast_walk_playback_rate
 			elif walk_speed > 0.0:
 				playback_rate = fast_walk_speed / walk_speed
 
@@ -205,6 +211,50 @@ func face_towards(point: Vector3) -> void:
 		return
 	_model.global_rotation.y = atan2(-offset.x, -offset.z)
 	_model.reset_physics_interpolation()
+
+
+func set_duel_stance(enabled: bool) -> void:
+	_in_duel = enabled
+	if _animation_player == null or performance == null:
+		return
+	_animation_player.clear_queue()
+	_animation_player.speed_scale = 1.0
+	if enabled:
+		_animation_player.play(&"performance/Ready", 0.15)
+	else:
+		_update_model_animation(Vector2.ZERO, false)
+
+
+func play_duel_attack(zone: CombatTypes.Zone, result: CombatTypes.AttackResult) -> void:
+	if result == CombatTypes.AttackResult.IGNORED:
+		return
+	match zone:
+		CombatTypes.Zone.HEAD:
+			_play_duel_move(&"performance/High_Lunge", 0.52)
+		CombatTypes.Zone.LEGS:
+			_play_duel_move(&"performance/Low_Sweep", 0.62)
+		_:
+			_play_duel_move(&"performance/Run_Lunge", 0.78)
+
+
+func play_duel_guard(zone: CombatTypes.Zone) -> void:
+	match zone:
+		CombatTypes.Zone.HEAD:
+			_play_duel_move(&"performance/Guard_High", 0.45)
+		CombatTypes.Zone.ARM:
+			_play_duel_move(&"performance/Guard_Right", 0.45)
+		_:
+			_play_duel_move(&"performance/Guard_Body", 0.45)
+
+
+func _play_duel_move(clip: StringName, duration: float) -> void:
+	if not _in_duel or _animation_player == null or not _animation_player.has_animation(clip):
+		return
+	_animation_player.clear_queue()
+	var rate := _animation_player.get_animation(clip).length / duration
+	_animation_player.play(clip, 0.06, rate)
+	_animation_player.seek(0.0)
+	_animation_player.queue(&"performance/Ready")
 
 
 func set_duel_warning(zone: CombatTypes.Zone) -> void:

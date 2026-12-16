@@ -73,12 +73,12 @@ public partial class JournalManager : Node
     public bool Has(JournalEntry entry) => entry is not null && _byKey.ContainsKey(entry.Key);
     public bool Has(string key) => _byKey.ContainsKey(key);
 
-    public void UpdateDescriptionAdditions(string key, string[] additions)
+    public void UpdateDescription(string key, string description)
     {
-        if (!_byKey.TryGetValue(key, out var entry) || entry.DescriptionAdditions.SequenceEqual(additions))
+        if (!_byKey.TryGetValue(key, out var entry) || entry.Description == description)
             return;
 
-        entry.DescriptionAdditions = additions;
+        entry.Description = description;
         _unread.Add(key);
         EmitSignal(SignalName.EntryUpdated, entry);
         EmitSignal(SignalName.UnreadChanged);
@@ -124,7 +124,7 @@ public partial class JournalManager : Node
         foreach (var entry in _entries)
         {
             string path = entry.ResourcePath;
-            if (string.IsNullOrEmpty(path) || path.Contains("::") || entry.DescriptionAdditions.Length > 0)
+            if (string.IsNullOrEmpty(path) || path.Contains("::"))
             {
                 path = InlineEntryPrefix + entry.Key;
                 inlineEntries[path] = new Godot.Collections.Dictionary
@@ -133,7 +133,6 @@ public partial class JournalManager : Node
                     ["section"] = (int)entry.Section,
                     ["title"] = entry.Title,
                     ["description"] = entry.Description,
-                    ["additions"] = entry.DescriptionAdditions,
                     ["sort_order"] = entry.SortOrder,
                     ["icon"] = entry.Icon?.ResourcePath ?? "",
                     ["illustration"] = entry.Illustration?.ResourcePath ?? "",
@@ -194,7 +193,6 @@ public partial class JournalManager : Node
         Section = (JournalSection)record["section"].AsInt32(),
         Title = record["title"].AsString(),
         Description = record["description"].AsString(),
-        DescriptionAdditions = record["additions"].AsStringArray(),
         SortOrder = record["sort_order"].AsInt32(),
         Icon = LoadResource<Texture2D>(record["icon"].AsString()),
         Illustration = LoadResource<Texture2D>(record["illustration"].AsString()),
