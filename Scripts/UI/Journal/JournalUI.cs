@@ -28,7 +28,7 @@ public partial class JournalUI : Control
     [ExportGroup("Contents Page")]
     [Export] private Control ContentsPage { get; set; }
     [Export] private Label ContentsTitle { get; set; }
-    [Export] private Container ContentsList { get; set; }
+    [Export] private GridContainer ContentsCards { get; set; }
     [Export] private Control ContentsEmptyLabel { get; set; }
 
     [ExportGroup("Entry Page")]
@@ -46,7 +46,6 @@ public partial class JournalUI : Control
     [Export] private string NotesTitle { get; set; } = "JOURNAL_BOOKMARK_NOTES";
     [Export] private string ItemsTitle { get; set; } = "JOURNAL_BOOKMARK_ITEMS";
     [Export] private string UnreadMarker { get; set; } = "!";
-    [Export] private Color UnreadColor { get; set; } = new(0.75f, 0.10f, 0.05f);
 
     public bool IsOpen => Visible;
     public JournalSection CurrentSection { get; private set; }
@@ -258,12 +257,12 @@ public partial class JournalUI : Control
 
     private void RebuildContents()
     {
-        if (ContentsList is null || _journal is null)
+        if (ContentsCards is null || _journal is null)
             return;
 
-        foreach (var child in ContentsList.GetChildren())
+        foreach (var child in ContentsCards.GetChildren())
         {
-            ContentsList.RemoveChild(child);
+            ContentsCards.RemoveChild(child);
             child.QueueFree();
         }
 
@@ -271,56 +270,25 @@ public partial class JournalUI : Control
         if (ContentsEmptyLabel is not null)
             ContentsEmptyLabel.Visible = entries.Count == 0;
 
-        Control first = null;
-        for (int i = 0; i < entries.Count; i++)
+        Button first = null;
+        foreach (var entry in entries)
         {
-            var link = CreateContentsLink(entries[i], i + 1, out var button);
-            ContentsList.AddChild(link);
-            first ??= button;
+            var card = JournalCard.Create(Tr(entry.Title), marker: _journal.IsUnread(entry) ? $"{UnreadMarker} " : "");
+            card.Icon = entry.Icon;
+            card.AddThemeConstantOverride("icon_max_width", 32);
+            card.Pressed += () => ShowEntry(entry);
+            ContentsCards.AddChild(card);
+            first ??= card;
         }
 
-        // для геймпада/клавиатуры: фокус на первую ссылку
         if (IsOpen && first is not null)
-            CallDeferred(MethodName.FocusContentsLink, first);
+            CallDeferred(MethodName.FocusContentsCard, first);
     }
 
-    private void FocusContentsLink(Control link)
+    private void FocusContentsCard(Control card)
     {
-        if (IsOpen && IsInstanceValid(link) && link.IsInsideTree() && link.IsVisibleInTree())
-            link.GrabFocus();
-    }
-
-    /// <summary>Строка оглавления: [!] [иконка  N. Название]. Тема — вариация «JournalContentsLink».</summary>
-    private Control CreateContentsLink(JournalEntry entry, int number, out Button button)
-    {
-        var row = new HBoxContainer();
-
-        var marker = new Label
-        {
-            Text = _journal.IsUnread(entry) ? UnreadMarker : "",
-            CustomMinimumSize = new Vector2(16, 0),
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center,
-            MouseFilter = MouseFilterEnum.Ignore,
-        };
-        marker.AddThemeColorOverride("font_color", UnreadColor);
-        row.AddChild(marker);
-
-        button = new Button
-        {
-            Text = $"{number}. {Tr(entry.Title)}",
-            Icon = entry.Icon,
-            Flat = true,
-            Alignment = HorizontalAlignment.Left,
-            TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis,
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            ThemeTypeVariation = "JournalContentsLink",
-        };
-        button.AddThemeConstantOverride("icon_max_width", 32);
-        button.Pressed += () => ShowEntry(entry);
-        row.AddChild(button);
-
-        return row;
+        if (IsOpen && IsInstanceValid(card) && card.IsInsideTree() && card.IsVisibleInTree())
+            card.GrabFocus();
     }
 
     private void RefreshBookmarks()

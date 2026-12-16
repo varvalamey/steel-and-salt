@@ -21,7 +21,7 @@ extends CanvasLayer
 @export var legs_label: Label
 
 @export_group("Colors")
-@export var zone_normal_color: Color = Color(0.85, 0.85, 0.85, 0.45)
+@export var zone_normal_color: Color = Color(0.82, 0.89, 0.95, 0.76)
 ## Зона, которую игрок держит клавишей.
 @export var zone_selected_color: Color = Color(1.0, 1.0, 1.0, 1.0)
 ## Поднятый блок игрока.

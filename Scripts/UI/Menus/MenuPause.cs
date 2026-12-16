@@ -8,18 +8,19 @@ public partial class MenuPause : Control
     private static readonly PackedScene SettingsScene =
         GD.Load<PackedScene>("res://Scenes/Prefabs/UI/Menus/SettingsMenu.tscn");
 
-    private Control _buttons;
+    private Control _page;
     private Button _resume;
     private MenuSettings _settings;
     private Input.MouseModeEnum _previousMouseMode;
 
     public override void _Ready()
     {
-        _buttons = GetNode<Control>("Center/Buttons");
-        _resume = _buttons.GetNode<Button>("Resume");
+        _page = GetNode<Control>("Center/Page");
+        var buttons = _page.GetNode<Control>("Buttons");
+        _resume = buttons.GetNode<Button>("Resume");
         _resume.Pressed += Resume;
-        _buttons.GetNode<Button>("Settings").Pressed += OpenSettings;
-        _buttons.GetNode<Button>("MainMenu").Pressed += ReturnToMainMenu;
+        buttons.GetNode<Button>("Settings").Pressed += OpenSettings;
+        buttons.GetNode<Button>("MainMenu").Pressed += ReturnToMainMenu;
         Hide();
     }
 
@@ -62,7 +63,7 @@ public partial class MenuPause : Control
         _settings = SettingsScene.Instantiate<MenuSettings>();
         AddChild(_settings);
         _settings.VisibilityChanged += OnSettingsVisibilityChanged;
-        _buttons.Hide();
+        _page.Hide();
     }
 
     private void OnSettingsVisibilityChanged()
@@ -73,7 +74,7 @@ public partial class MenuPause : Control
         _settings.VisibilityChanged -= OnSettingsVisibilityChanged;
         _settings.QueueFree();
         _settings = null;
-        _buttons.Show();
+        _page.Show();
         _resume.GrabFocus();
     }
 

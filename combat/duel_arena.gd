@@ -55,15 +55,17 @@ func start_duel(new_player: Player) -> void:
 	is_active = true
 	player = new_player
 	player.controls_enabled = false
-	player.velocity = Vector3.ZERO
 	if player_mark != null:
-		player.global_position = player_mark.global_position
+		player.teleport_to(player_mark.global_position)
+	else:
+		player.velocity = Vector3.ZERO
 	player.face_towards(ghost.global_position)
 
 	if duel_camera != null:
 		_previous_camera = get_viewport().get_camera_3d()
 		var center := player.global_position.lerp(ghost.global_position, 0.55)
 		duel_camera.look_at(center + Vector3.UP * look_height)
+		duel_camera.reset_physics_interpolation()
 		duel_camera.make_current()
 
 	duelist.reset()
@@ -120,8 +122,7 @@ func end_duel(won: bool) -> void:
 	await get_tree().create_timer(end_delay, false).timeout
 	if is_instance_valid(player):
 		if not won and exit_mark != null:
-			player.global_position = exit_mark.global_position
-			player.velocity = Vector3.ZERO
+			player.teleport_to(exit_mark.global_position)
 		player.controls_enabled = true
 		player.set_duel_warning(CombatTypes.Zone.NONE)
 	player = null

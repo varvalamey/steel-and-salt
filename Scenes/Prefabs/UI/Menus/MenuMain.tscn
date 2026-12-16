@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dty4de52jgl56" path="res://Scripts/UI/Menus/MenuMain.cs" id="1_ok167"]
 [ext_resource type="PackedScene" uid="uid://2vpfinqh3mts" path="res://Scenes/Prefabs/UI/Overlay/PopupConfirmation.tscn" id="2_r8nxv"]
 [ext_resource type="PackedScene" path="res://Scenes/victim's_flat.tscn" id="3_game"]
+[ext_resource type="Theme" path="res://Scenes/Prefabs/UI/JournalTheme.tres" id="4_journal_theme"]
 
 [node name="MenuMain" type="Control" unique_id=1955562498 node_paths=PackedStringArray("btnPlay", "btnSettings", "btnCredits", "btnQuit", "popup")]
 layout_mode = 3
@@ -11,6 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("4_journal_theme")
 script = ExtResource("1_ok167")
 btnPlay = NodePath("VBoxContainer/Play")
 btnSettings = NodePath("VBoxContainer/Settings")
@@ -27,6 +29,7 @@ offset_left = 40.0
 offset_top = 280.0
 offset_right = 242.0
 offset_bottom = 422.0
+theme_override_constants/separation = 8
 
 [node name="Play" type="Button" parent="VBoxContainer" unique_id=2118063207]
 layout_mode = 2

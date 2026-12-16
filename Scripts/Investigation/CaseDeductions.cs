@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
+using SteelAndSalt.Journal;
 
 namespace SteelAndSalt.Investigation;
 
@@ -10,6 +11,10 @@ public partial class CaseDeductions : CanvasLayer
     [Export] private VBoxContainer Topics { get; set; }
     [Export] private FactPicker Facts { get; set; }
     [Export] private Label Feedback { get; set; }
+    [Export] private Label Progress { get; set; }
+    [Export] private ScrollContainer Scroll { get; set; }
+    [Export] private Label DetailTitle { get; set; }
+    [Export] private RichTextLabel DetailText { get; set; }
     [Export] private Button Confirm { get; set; }
     [Export] private Button Back { get; set; }
 
@@ -17,6 +22,7 @@ public partial class CaseDeductions : CanvasLayer
     public event Action Closed;
 
     private CaseDeduction _deduction;
+    private readonly Dictionary<CaseDeduction, Button> _topicButtons = new();
     private Func<CaseFact[]> _getFacts;
     private Predicate<string> _isKnown;
     private bool _previousPause;
@@ -25,6 +31,7 @@ public partial class CaseDeductions : CanvasLayer
     public override void _Ready()
     {
         Facts.SelectionChanged += UpdateConfirm;
+        Facts.FactViewed += ShowFact;
         Confirm.Pressed += ConfirmSelection;
         Back.Pressed += Close;
     }
@@ -44,6 +51,7 @@ public partial class CaseDeductions : CanvasLayer
         _deduction = null;
         Facts.Populate(Array.Empty<CaseFact>(), 0);
         Feedback.Text = "CASE_DEDUCTION_SELECT";
+        ShowFact(null);
         Confirm.Disabled = true;
         foreach (var child in Topics.GetChildren())
         {
@@ -52,27 +60,32 @@ public partial class CaseDeductions : CanvasLayer
         }
 
         Button first = null;
+        CaseDeduction firstDeduction = null;
+        _topicButtons.Clear();
         var group = new ButtonGroup();
         foreach (var deduction in deductions)
         {
-            var button = new Button
-            {
-                Text = deduction.Question,
-                TooltipText = deduction.Question,
-                ToggleMode = true,
-                ButtonGroup = group,
-                TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis,
-            };
+            var button = JournalCard.Create(Tr(deduction.Question));
+            button.ToggleMode = true;
+            button.ButtonGroup = group;
             button.Pressed += () => Select(deduction);
             Topics.AddChild(button);
+            _topicButtons.Add(deduction, button);
             first ??= button;
+            firstDeduction ??= deduction;
         }
+        RefreshProgress();
 
         _previousPause = GetTree().Paused;
         _previousMouseMode = Input.MouseMode;
         GetTree().Paused = true;
         Input.MouseMode = Input.MouseModeEnum.Visible;
         Show();
+        if (first is not null)
+        {
+            first.SetPressedNoSignal(true);
+            Select(firstDeduction);
+        }
         (first ?? Back).GrabFocus();
     }
 
@@ -80,10 +93,31 @@ public partial class CaseDeductions : CanvasLayer
     {
         _deduction = deduction;
         bool known = _isKnown(deduction.Id);
-        Facts.Populate(known ? Array.Empty<CaseFact>() : _getFacts(), deduction.RequiredFactIds.Length);
-        Feedback.Text = known ? deduction.JournalText
-            : string.Format(Tr("CASE_DEDUCTION_COUNT"), deduction.RequiredFactIds.Length);
+        var facts = _getFacts();
+        int required = deduction.RequiredFactIds.Length;
+        Facts.Populate(known ? Array.Empty<CaseFact>() : facts.Where(fact => fact.Id != deduction.Id), required);
+        Scroll.ScrollVertical = 0;
+        if (known)
+        {
+            var sources = facts.Where(fact => deduction.RequiredFactIds.Contains(fact.Id))
+                .Select(fact => Tr(fact.Title).ToString());
+            ShowFact(deduction);
+            DetailText.Text += $"\n\n{string.Format(Tr("CASE_DEDUCTION_SOURCES"), string.Join(" · ", sources))}";
+            Feedback.Text = "CASE_DEDUCTION_RECORDED";
+        }
+        else
+        {
+            ShowFact(null);
+            Feedback.Text = string.Format(Tr("CASE_DEDUCTION_COUNT"), required);
+        }
         UpdateConfirm();
+    }
+
+    private void ShowFact(CaseFact fact)
+    {
+        DetailTitle.Text = fact is null ? "CASE_DEDUCTION_OBSERVATION" : Tr(fact.Title);
+        DetailText.Text = fact is null ? Tr("CASE_DEDUCTION_READ") : Tr(fact.JournalText);
+        DetailText.ScrollToLine(0);
     }
 
     private void UpdateConfirm() => Confirm.Disabled = _deduction is null ||
@@ -101,7 +135,16 @@ public partial class CaseDeductions : CanvasLayer
         }
 
         Deduced?.Invoke(_deduction);
+        RefreshProgress();
         Select(_deduction);
+    }
+
+    private void RefreshProgress()
+    {
+        foreach (var (deduction, button) in _topicButtons)
+            button.Text = _isKnown(deduction.Id) ? $"✓ {Tr(deduction.Question)}" : Tr(deduction.Question);
+        Progress.Text = string.Format(Tr("CASE_DEDUCTION_PROGRESS"),
+            _topicButtons.Keys.Count(deduction => _isKnown(deduction.Id)), _topicButtons.Count);
     }
 
     private void Close()

@@ -1,17 +1,11 @@
-[gd_resource type="Resource" script_class="CaseTable" format=3]
+[gd_resource type="Resource" script_class="CaseTable" format=3 uid="uid://b3i3wl32hxbik"]
 
 [ext_resource type="Script" uid="uid://pqmscryq4uiw" path="res://Scripts/Investigation/CaseTable.cs" id="1_case"]
-
 [ext_resource type="Script" uid="uid://bixs2mkf0i80p" path="res://Scripts/Investigation/LevelClue.cs" id="2_clue"]
-
 [ext_resource type="Script" uid="uid://enblhq6b4sfe" path="res://Scripts/Investigation/ClueSynergy.cs" id="3_update"]
-
 [ext_resource type="Script" uid="uid://bkrfkcnb3r8nd" path="res://Scripts/Investigation/CaseFact.cs" id="4_fact"]
-
 [ext_resource type="Script" uid="uid://cn5fb8ek2rsn3" path="res://Scripts/Investigation/CaseDeduction.cs" id="5_deduction"]
-
 [ext_resource type="Script" uid="uid://cgn64y6mf34te" path="res://Scripts/Investigation/CaseLie.cs" id="7_lie"]
-
 [ext_resource type="Script" uid="uid://j2m6ri6oou0y" path="res://Scripts/Investigation/VerdictSlot.cs" id="8_slot"]
 
 [sub_resource type="Resource" id="mess_update"]

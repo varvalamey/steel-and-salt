@@ -2,10 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2qb1ptmamqrv"
+uid="uid://cp7v43yi53p63"
 path.s3tc="res://.godot/imported/Phone_999_Sleep.png-a551c4cc41ae4083a94ea4de3e95dc87.s3tc.ctex"
+path.etc2="res://.godot/imported/Phone_999_Sleep.png-a551c4cc41ae4083a94ea4de3e95dc87.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/furniture/Phone_999_Sleep.png"
-dest_files=["res://.godot/imported/Phone_999_Sleep.png-a551c4cc41ae4083a94ea4de3e95dc87.s3tc.ctex"]
+dest_files=["res://.godot/imported/Phone_999_Sleep.png-a551c4cc41ae4083a94ea4de3e95dc87.s3tc.ctex", "res://.godot/imported/Phone_999_Sleep.png-a551c4cc41ae4083a94ea4de3e95dc87.etc2.ctex"]
 
 [params]
 

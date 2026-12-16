@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
+using SteelAndSalt.Journal;
 
 namespace SteelAndSalt.Investigation;
 
@@ -12,10 +13,8 @@ public partial class CaseVerdict : CanvasLayer
     [Export] private Label Header { get; set; }
     [Export] private Label WarmthLabel { get; set; }
     [Export] private Label Feedback { get; set; }
-    [Export] private Label Statement { get; set; }
     [Export] private VBoxContainer Puzzle { get; set; }
     [Export] private VBoxContainer Slots { get; set; }
-    [Export] private VBoxContainer Facts { get; set; }
     [Export] private Button Confirm { get; set; }
     [Export] private VBoxContainer Result { get; set; }
     [Export] private Label Title { get; set; }
@@ -26,10 +25,9 @@ public partial class CaseVerdict : CanvasLayer
 
     private CaseTable _table;
     private Node _warmth;
-    private Dictionary<string, CaseFact> _facts;
+    private IReadOnlyList<CaseFact> _availableFacts;
     private string[] _assigned;
-    private string _selected;
-    private VerdictDropButton[] _slotButtons;
+    private Button _firstOption;
     private bool _complete;
 
     public override void _Ready()
@@ -42,16 +40,12 @@ public partial class CaseVerdict : CanvasLayer
     {
         _table = table;
         _warmth = warmth;
-        _facts = facts.ToDictionary(fact => fact.Id);
+        _availableFacts = facts;
         _assigned = new string[table.VerdictSlots.Count];
-        _slotButtons = new VerdictDropButton[_assigned.Length];
-        _selected = null;
         _complete = false;
-        Statement.Hide();
         Header.Text = "CASE_VERDICT_TAB";
         Feedback.Text = "CASE_VERDICT_INSTRUCTIONS";
         BuildSlots();
-        BuildFactList(facts);
         Refresh();
 
         Result.Hide();
@@ -61,71 +55,60 @@ public partial class CaseVerdict : CanvasLayer
         Input.MouseMode = Input.MouseModeEnum.Visible;
         if (_assigned.Length == 0)
             ShowTrueVerdict();
-        else if (Facts.GetChildCount() > 0)
-            Facts.GetChild<Button>(0).GrabFocus();
+        else
+            _firstOption?.GrabFocus();
     }
 
     private void BuildSlots()
     {
-        Clear(Slots);
+        foreach (var child in Slots.GetChildren())
+        {
+            Slots.RemoveChild(child);
+            child.QueueFree();
+        }
+        _firstOption = null;
+
         for (int index = 0; index < _assigned.Length; index++)
         {
-            int slot = index;
-            var row = new HBoxContainer();
-            row.AddChild(new Label { Text = _table.VerdictSlots[index].Prompt });
-            var button = new VerdictDropButton
-            {
-                SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
-                TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis,
-                AcceptsFact = _facts.ContainsKey,
-                AssignFact = id => Assign(slot, id),
-            };
-            button.Pressed += () =>
-            {
-                if (_selected is not null)
-                    Assign(slot, _selected);
-            };
-            row.AddChild(button);
-            Slots.AddChild(row);
-            _slotButtons[index] = button;
-        }
-    }
+            int slotIndex = index;
+            var slot = _table.VerdictSlots[index];
+            var question = new VBoxContainer();
+            var title = new Label { Text = slot.Prompt, AutowrapMode = TextServer.AutowrapMode.WordSmart };
+            title.AddThemeFontSizeOverride("font_size", 19);
+            question.AddChild(title);
 
-    private void BuildFactList(IReadOnlyList<CaseFact> facts)
-    {
-        Clear(Facts);
-        var group = new ButtonGroup();
-        foreach (var fact in facts)
-        {
-            var button = new FactDragButton
-            {
-                FactId = fact.Id,
-                Text = fact.Title,
-                TooltipText = fact.Title,
-                ToggleMode = true,
-                ButtonGroup = group,
-                TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis,
-            };
-            button.Pressed += () => _selected = fact.Id;
-            Facts.AddChild(button);
-        }
-    }
+            var cards = new GridContainer { Columns = 3 };
+            cards.AddThemeConstantOverride("h_separation", 8);
+            cards.AddThemeConstantOverride("v_separation", 8);
+            question.AddChild(cards);
+            Slots.AddChild(question);
 
-    private void Assign(int index, string id)
-    {
-        _assigned[index] = id;
-        Refresh();
+            IEnumerable<KeyValuePair<string, string>> options = slot.Options.Count > 0
+                ? slot.Options : _availableFacts.Select(fact => KeyValuePair.Create(fact.Id, fact.Title));
+            var group = new ButtonGroup();
+            foreach (var (id, option) in options)
+            {
+                string text = Tr(option);
+                var card = JournalCard.Create(text);
+                card.ToggleMode = true;
+                card.ButtonGroup = group;
+                card.Toggled += pressed =>
+                {
+                    card.Text = pressed ? $"✓ {text}" : text;
+                    if (pressed)
+                    {
+                        _assigned[slotIndex] = id;
+                        Refresh();
+                    }
+                };
+                cards.AddChild(card);
+                _firstOption ??= card;
+            }
+        }
     }
 
     private void Refresh()
     {
-        for (int i = 0; i < _assigned.Length; i++)
-        {
-            var id = _assigned[i];
-            _slotButtons[i].Text = id is null ? "CASE_VERDICT_EMPTY_SLOT" : _facts[id].Title;
-            _slotButtons[i].TooltipText = _slotButtons[i].Text;
-        }
-
         Confirm.Disabled = _assigned.Any(id => id is null);
         WarmthLabel.Visible = IsInstanceValid(_warmth);
         if (WarmthLabel.Visible)
@@ -138,9 +121,6 @@ public partial class CaseVerdict : CanvasLayer
         if (_complete || Confirm.Disabled)
             return;
 
-        Statement.Text = string.Join(" ", _table.VerdictSlots.Select((slot, index) =>
-            $"{Tr(slot.Prompt)} {Tr(_facts[_assigned[index]].Title)}."));
-        Statement.Show();
         if (_table.VerdictSlots.Select(slot => slot.CorrectFactId).SequenceEqual(_assigned))
         {
             ShowTrueVerdict();
@@ -151,11 +131,9 @@ public partial class CaseVerdict : CanvasLayer
         if (IsInstanceValid(_warmth) && _warmth.Get("current").AsInt32() == 0)
         {
             Array.Clear(_assigned);
-            _selected = null;
-            foreach (Button button in Facts.GetChildren())
-                button.SetPressedNoSignal(false);
+            BuildSlots();
+            _firstOption?.GrabFocus();
             _warmth.Call("reset");
-            Statement.Hide();
             Feedback.Text = "CASE_VERDICT_RESET";
         }
         else
@@ -184,14 +162,5 @@ public partial class CaseVerdict : CanvasLayer
             tree.Paused = false;
         else
             GD.PushError($"Could not open the main menu: {error}");
-    }
-
-    private static void Clear(VBoxContainer container)
-    {
-        foreach (var child in container.GetChildren())
-        {
-            container.RemoveChild(child);
-            child.QueueFree();
-        }
     }
 }

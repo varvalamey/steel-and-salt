@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfsu5cvqhgyx8"
 path.s3tc="res://.godot/imported/Dresser_Walnut.jpg-c46b8a3409b8e53b1d072e8e3030effd.s3tc.ctex"
+path.etc2="res://.godot/imported/Dresser_Walnut.jpg-c46b8a3409b8e53b1d072e8e3030effd.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/furniture/Dresser_Walnut.jpg"
-dest_files=["res://.godot/imported/Dresser_Walnut.jpg-c46b8a3409b8e53b1d072e8e3030effd.s3tc.ctex"]
+dest_files=["res://.godot/imported/Dresser_Walnut.jpg-c46b8a3409b8e53b1d072e8e3030effd.s3tc.ctex", "res://.godot/imported/Dresser_Walnut.jpg-c46b8a3409b8e53b1d072e8e3030effd.etc2.ctex"]
 
 [params]
 

@@ -5,10 +5,10 @@
 [ext_resource type="Script" uid="uid://enblhq6b4sfe" path="res://Scripts/Investigation/ClueSynergy.cs" id="3_update"]
 [ext_resource type="Script" uid="uid://bkrfkcnb3r8nd" path="res://Scripts/Investigation/CaseFact.cs" id="4_fact"]
 [ext_resource type="Script" uid="uid://cn5fb8ek2rsn3" path="res://Scripts/Investigation/CaseDeduction.cs" id="5_deduction"]
-[ext_resource type="Script" path="res://Scripts/Investigation/CaseArgument.cs" id="6_argument"]
+[ext_resource type="Script" uid="uid://cr57lkfvkidvf" path="res://Scripts/Investigation/CaseArgument.cs" id="6_argument"]
 [ext_resource type="Script" uid="uid://cgn64y6mf34te" path="res://Scripts/Investigation/CaseLie.cs" id="7_lie"]
 [ext_resource type="Script" uid="uid://j2m6ri6oou0y" path="res://Scripts/Investigation/VerdictSlot.cs" id="8_slot"]
-[ext_resource type="PackedScene" path="res://Resources/Models/phone/Phone_999.glb" id="9_phone"]
+[ext_resource type="PackedScene" uid="uid://c1gh0hs4gh5gi" path="res://assets/furniture/Phone_999.glb" id="9_phone"]
 
 [sub_resource type="StandardMaterial3D" id="Fabric"]
 albedo_color = Color(0.24, 0.32, 0.36, 1)
@@ -17,18 +17,9 @@ albedo_color = Color(0.24, 0.32, 0.36, 1)
 material = SubResource("Fabric")
 size = Vector3(0.63, 0.18, 0.54)
 
-[sub_resource type="Resource" id="mess_update"]
-script = ExtResource("3_update")
-RequiredClueIds = PackedStringArray("dinner")
-Id = "mess_update"
-Title = "CREEP_MESS_UPDATE_TITLE"
-JournalText = "CREEP_MESS_UPDATE_TEXT"
-SpokenLine = "CREEP_MESS_UPDATE_LINE"
-
 [sub_resource type="Resource" id="mess"]
 script = ExtResource("2_clue")
 Mesh = SubResource("Mesh_Cloth")
-Synergies = Array[ExtResource("3_update")]([SubResource("mess_update")])
 Id = "mess"
 Title = "CREEP_MESS_TITLE"
 JournalText = "CREEP_MESS_TEXT"
@@ -108,6 +99,7 @@ SpokenLine = "CREEP_SCRATCHES_UPDATE_LINE"
 [sub_resource type="Resource" id="scratches"]
 script = ExtResource("2_clue")
 Mesh = SubResource("Mesh_Scratches")
+ExaminedHint = "CREEP_SCRATCHES_HINT"
 Synergies = Array[ExtResource("3_update")]([SubResource("scratches_update")])
 Id = "scratches"
 Title = "CREEP_SCRATCHES_TITLE"
@@ -193,12 +185,53 @@ Title = "CREEP_PERFUME_TITLE"
 JournalText = "CREEP_PERFUME_TEXT"
 SpokenLine = "CREEP_PERFUME_LINE"
 
+[sub_resource type="Resource" id="ded_evening"]
+script = ExtResource("5_deduction")
+Question = "CREEP_DED_EVENING_QUESTION"
+RequiredFactIds = PackedStringArray("dinner", "mess")
+Id = "ded_evening"
+Title = "CREEP_DED_EVENING_TITLE"
+JournalText = "CREEP_DED_EVENING_TEXT"
+SpokenLine = "CREEP_DED_EVENING_LINE"
+
+[sub_resource type="Resource" id="ded_home"]
+script = ExtResource("5_deduction")
+Question = "CREEP_DED_HOME_QUESTION"
+RequiredFactIds = PackedStringArray("medicine_update", "scratches_update")
+Id = "ded_home"
+Title = "CREEP_DED_HOME_TITLE"
+JournalText = "CREEP_DED_HOME_TEXT"
+SpokenLine = "CREEP_DED_HOME_LINE"
+
+[sub_resource type="Resource" id="ded_urgency"]
+script = ExtResource("5_deduction")
+Question = "CREEP_DED_URGENCY_QUESTION"
+RequiredFactIds = PackedStringArray("ded_evening", "door_update")
+Id = "ded_urgency"
+Title = "CREEP_DED_URGENCY_TITLE"
+JournalText = "CREEP_DED_URGENCY_TEXT"
+SpokenLine = "CREEP_DED_URGENCY_LINE"
+
+[sub_resource type="Resource" id="ded_source"]
+script = ExtResource("5_deduction")
+Question = "CREEP_DED_SOURCE_QUESTION"
+RequiredFactIds = PackedStringArray("perfume_update")
+Id = "ded_source"
+Title = "CREEP_DED_SOURCE_TITLE"
+JournalText = "CREEP_DED_SOURCE_TEXT"
+SpokenLine = "CREEP_DED_SOURCE_LINE"
+
 [sub_resource type="Resource" id="cold"]
 script = ExtResource("4_fact")
 Id = "cold"
 Title = "CREEP_COLD_TITLE"
 JournalText = "CREEP_COLD_TEXT"
 SpokenLine = "CREEP_COLD_LINE"
+
+[sub_resource type="Resource" id="arg_who"]
+script = ExtResource("6_argument")
+Prompt = "CREEP_ARGUMENT_WHO"
+RequiredFactIds = PackedStringArray("ded_source")
 
 [sub_resource type="Resource" id="edward_absent"]
 script = ExtResource("4_fact")
@@ -207,12 +240,55 @@ Title = "CREEP_EDWARD_ABSENT_TITLE"
 JournalText = "CREEP_EDWARD_ABSENT_TEXT"
 SpokenLine = "CREEP_EDWARD_ABSENT_LINE"
 
+[sub_resource type="Resource" id="lie_who"]
+script = ExtResource("7_lie")
+Claim = "CREEP_LIE_WHO"
+Arguments = Array[ExtResource("6_argument")]([SubResource("arg_who")])
+Opening = "CREEP_OPENING_WHO"
+Rejection = "CREEP_REJECTION_WHO"
+Reply = "CREEP_REPLY_WHO"
+Echo = "CREEP_ECHO_WHO"
+EchoFacts = Array[ExtResource("4_fact")]([SubResource("edward_absent")])
+
+[sub_resource type="Resource" id="arg_how"]
+script = ExtResource("6_argument")
+Prompt = "CREEP_ARGUMENT_HOW"
+RequiredFactIds = PackedStringArray("ded_home", "ded_source")
+AcceptedReply = "CREEP_ARGUMENT_HOW_REPLY"
+
+[sub_resource type="Resource" id="arg_help"]
+script = ExtResource("6_argument")
+Prompt = "CREEP_ARGUMENT_HELP"
+RequiredFactIds = PackedStringArray("medicine_update", "phone_update")
+MinimumMatches = 1
+
 [sub_resource type="Resource" id="home_reaction"]
 script = ExtResource("4_fact")
 Id = "home_reaction"
 Title = "CREEP_HOME_REACTION_TITLE"
 JournalText = "CREEP_HOME_REACTION_TEXT"
 SpokenLine = "CREEP_HOME_REACTION_LINE"
+
+[sub_resource type="Resource" id="lie_how"]
+script = ExtResource("7_lie")
+Claim = "CREEP_LIE_HOW"
+Arguments = Array[ExtResource("6_argument")]([SubResource("arg_how"), SubResource("arg_help")])
+Opening = "CREEP_OPENING_HOW"
+Rejection = "CREEP_REJECTION_HOW"
+Reply = "CREEP_REPLY_HOW"
+Echo = "CREEP_ECHO_HOW"
+EchoFacts = Array[ExtResource("4_fact")]([SubResource("home_reaction")])
+
+[sub_resource type="Resource" id="arg_plans"]
+script = ExtResource("6_argument")
+Prompt = "CREEP_ARGUMENT_PLANS"
+RequiredFactIds = PackedStringArray("ded_evening", "ded_urgency")
+AcceptedReply = "CREEP_ARGUMENT_PLANS_REPLY"
+
+[sub_resource type="Resource" id="arg_why"]
+script = ExtResource("6_argument")
+Prompt = "CREEP_ARGUMENT_WHY"
+RequiredFactIds = PackedStringArray("medicine_update", "door_update")
 
 [sub_resource type="Resource" id="edward_death"]
 script = ExtResource("4_fact")
@@ -228,90 +304,6 @@ Title = "CREEP_NEGLIGENCE_TITLE"
 JournalText = "CREEP_NEGLIGENCE_TEXT"
 SpokenLine = "CREEP_NEGLIGENCE_LINE"
 
-[sub_resource type="Resource" id="ded_evening"]
-script = ExtResource("5_deduction")
-Id = "ded_evening"
-Title = "CREEP_DED_EVENING_TITLE"
-JournalText = "CREEP_DED_EVENING_TEXT"
-SpokenLine = "CREEP_DED_EVENING_LINE"
-Question = "CREEP_DED_EVENING_QUESTION"
-RequiredFactIds = PackedStringArray("mess_update")
-
-[sub_resource type="Resource" id="ded_home"]
-script = ExtResource("5_deduction")
-Id = "ded_home"
-Title = "CREEP_DED_HOME_TITLE"
-JournalText = "CREEP_DED_HOME_TEXT"
-SpokenLine = "CREEP_DED_HOME_LINE"
-Question = "CREEP_DED_HOME_QUESTION"
-RequiredFactIds = PackedStringArray("medicine_update", "scratches_update")
-
-[sub_resource type="Resource" id="ded_urgency"]
-script = ExtResource("5_deduction")
-Id = "ded_urgency"
-Title = "CREEP_DED_URGENCY_TITLE"
-JournalText = "CREEP_DED_URGENCY_TEXT"
-SpokenLine = "CREEP_DED_URGENCY_LINE"
-Question = "CREEP_DED_URGENCY_QUESTION"
-RequiredFactIds = PackedStringArray("mess_update", "door_update")
-
-[sub_resource type="Resource" id="ded_source"]
-script = ExtResource("5_deduction")
-Id = "ded_source"
-Title = "CREEP_DED_SOURCE_TITLE"
-JournalText = "CREEP_DED_SOURCE_TEXT"
-SpokenLine = "CREEP_DED_SOURCE_LINE"
-Question = "CREEP_DED_SOURCE_QUESTION"
-RequiredFactIds = PackedStringArray("perfume_update")
-
-[sub_resource type="Resource" id="arg_who"]
-script = ExtResource("6_argument")
-Prompt = "CREEP_ARGUMENT_WHO"
-RequiredFactIds = PackedStringArray("ded_source")
-
-[sub_resource type="Resource" id="arg_how"]
-script = ExtResource("6_argument")
-Prompt = "CREEP_ARGUMENT_HOW"
-RequiredFactIds = PackedStringArray("ded_home", "ded_source")
-AcceptedReply = "CREEP_ARGUMENT_HOW_REPLY"
-
-[sub_resource type="Resource" id="arg_help"]
-script = ExtResource("6_argument")
-Prompt = "CREEP_ARGUMENT_HELP"
-RequiredFactIds = PackedStringArray("medicine_update", "phone_update")
-MinimumMatches = 1
-
-[sub_resource type="Resource" id="arg_plans"]
-script = ExtResource("6_argument")
-Prompt = "CREEP_ARGUMENT_PLANS"
-RequiredFactIds = PackedStringArray("ded_evening", "ded_urgency")
-AcceptedReply = "CREEP_ARGUMENT_PLANS_REPLY"
-
-[sub_resource type="Resource" id="arg_why"]
-script = ExtResource("6_argument")
-Prompt = "CREEP_ARGUMENT_WHY"
-RequiredFactIds = PackedStringArray("medicine_update", "door_update")
-
-[sub_resource type="Resource" id="lie_who"]
-script = ExtResource("7_lie")
-Claim = "CREEP_LIE_WHO"
-Arguments = Array[ExtResource("6_argument")]([SubResource("arg_who")])
-Opening = "CREEP_OPENING_WHO"
-Rejection = "CREEP_REJECTION_WHO"
-Reply = "CREEP_REPLY_WHO"
-Echo = "CREEP_ECHO_WHO"
-EchoFacts = Array[ExtResource("4_fact")]([SubResource("edward_absent")])
-
-[sub_resource type="Resource" id="lie_how"]
-script = ExtResource("7_lie")
-Claim = "CREEP_LIE_HOW"
-Arguments = Array[ExtResource("6_argument")]([SubResource("arg_how"), SubResource("arg_help")])
-Opening = "CREEP_OPENING_HOW"
-Rejection = "CREEP_REJECTION_HOW"
-Reply = "CREEP_REPLY_HOW"
-Echo = "CREEP_ECHO_HOW"
-EchoFacts = Array[ExtResource("4_fact")]([SubResource("home_reaction")])
-
 [sub_resource type="Resource" id="lie_why"]
 script = ExtResource("7_lie")
 Claim = "CREEP_LIE_WHY"
@@ -326,16 +318,30 @@ EchoFacts = Array[ExtResource("4_fact")]([SubResource("edward_death"), SubResour
 script = ExtResource("8_slot")
 Prompt = "CASE_VERDICT_WHO"
 CorrectFactId = "ded_source"
+Options = Dictionary[String, String]({
+"ded_source": "CREEP_VERDICT_WHO_PERFUME",
+"rumour": "CREEP_VERDICT_WHO_EDWARD"
+})
 
 [sub_resource type="Resource" id="slot_how"]
 script = ExtResource("8_slot")
 Prompt = "CASE_VERDICT_HOW"
 CorrectFactId = "home_reaction"
+Options = Dictionary[String, String]({
+"home_reaction": "CREEP_VERDICT_HOW_REACTION",
+"phone": "CREEP_VERDICT_HOW_FALL",
+"rumour": "CREEP_VERDICT_HOW_RIVER"
+})
 
 [sub_resource type="Resource" id="slot_why"]
 script = ExtResource("8_slot")
 Prompt = "CASE_VERDICT_WHY"
 CorrectFactId = "negligence"
+Options = Dictionary[String, String]({
+"medicine": "CREEP_VERDICT_WHY_MEDICINE",
+"negligence": "CREEP_VERDICT_WHY_BATCH",
+"rumour": "CREEP_VERDICT_WHY_REVENGE"
+})
 
 [resource]
 script = ExtResource("1_case")
@@ -346,9 +352,9 @@ EntryLine = "CREEP_ENTRY_LINE"
 Deductions = Array[ExtResource("5_deduction")]([SubResource("ded_evening"), SubResource("ded_home"), SubResource("ded_urgency"), SubResource("ded_source")])
 CluesToSummon = 10
 SummonHint = "VICTIM_FLAT_SUMMON_READY"
+Lies = Array[ExtResource("7_lie")]([SubResource("lie_who"), SubResource("lie_how"), SubResource("lie_why")])
 MissingFactsHint = "CREEP_MISSING_DEDUCTIONS"
 SummonRequiredFactIds = PackedStringArray("ded_evening", "ded_home", "ded_urgency", "ded_source")
-Lies = Array[ExtResource("7_lie")]([SubResource("lie_who"), SubResource("lie_how"), SubResource("lie_why")])
 BriefingTitle = "CREEP_BRIEFING_TITLE"
 BriefingText = "CREEP_BRIEFING_TEXT"
 RumourTitle = "CREEP_RUMOUR_TITLE"
