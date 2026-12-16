@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://assets/Astral/shared/Sky.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/Astral/shared/Vapour.png" id="2"]
+
+[resource]
+resource_name = "SkyWhite_Ceiling"
+shader = ExtResource("1")
+shader_parameter/vapour = ExtResource("2")
+shader_parameter/horizon = Color(0.717647, 0.835294, 0.898039, 1)
+shader_parameter/zenith = Color(1.0, 0.992157, 0.988235, 1)
+shader_parameter/shadow_tint = Color(0.717647, 0.8, 0.870588, 1)
+shader_parameter/clouds = 0.49
+shader_parameter/density = 0.62
+shader_parameter/speed = 1.0

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://2vpfinqh3mts" path="res://Scenes/Prefabs/UI/Overlay/PopupConfirmation.tscn" id="2_r8nxv"]
 [ext_resource type="PackedScene" path="res://Scenes/victim's_flat.tscn" id="3_game"]
 [ext_resource type="Theme" path="res://Scenes/Prefabs/UI/JournalTheme.tres" id="4_journal_theme"]
+[ext_resource type="Script" path="res://Scripts/UI/Menus/AlphaMenu.cs" id="5_alpha"]
 
 [node name="MenuMain" type="Control" unique_id=1955562498 node_paths=PackedStringArray("btnPlay", "btnSettings", "btnCredits", "btnQuit", "popup")]
 layout_mode = 3
@@ -34,6 +35,11 @@ theme_override_constants/separation = 8
 [node name="Play" type="Button" parent="VBoxContainer" unique_id=2118063207]
 layout_mode = 2
 text = "MENU_MAIN_PLAY"
+
+[node name="Alpha" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "ALPHA_MENU"
+script = ExtResource("5_alpha")
 
 [node name="Settings" type="Button" parent="VBoxContainer" unique_id=122676521]
 layout_mode = 2

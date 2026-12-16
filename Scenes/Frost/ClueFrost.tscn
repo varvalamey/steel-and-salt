@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/Frost/clue_frost.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/vvv/Rime_03_rime2.png" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="Preview"]
+transparency = 1
+albedo_texture = ExtResource("2")
+cull_mode = 2
+
+[sub_resource type="PlaneMesh" id="Fronds"]
+material = SubResource("Preview")
+size = Vector2(0.5, 0.5)
+
+[node name="ClueFrost" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Filaments" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("Fronds")

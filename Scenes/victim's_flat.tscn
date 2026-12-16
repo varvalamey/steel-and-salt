@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://b2allhimq627p" path="res://player/player.tscn" id="1_1nm40"]
 [ext_resource type="PackedScene" path="res://Scenes/Prefabs/VictimFlatDuelArena.tscn" id="2_ful3y"]
 [ext_resource type="PackedScene" uid="uid://d0dac4hqspy26" path="res://Scenes/Prefabs/UI/Menus/MenuPause.tscn" id="3_eylvp"]
+[ext_resource type="PackedScene" uid="uid://ddia3rgq05np5" path="res://assets/furniture/Dresser.glb" id="3_juc7c"]
 [ext_resource type="PackedScene" uid="uid://b7efpiswodin4" path="res://Scenes/Prefabs/UI/Overlay/Journal.tscn" id="4_journal"]
 [ext_resource type="Script" uid="uid://u24bdhjbtwyi" path="res://Scripts/Interaction/Interactor.cs" id="5_interactor"]
 [ext_resource type="Script" uid="uid://bfgqwle5e3cf6" path="res://Scripts/Investigation/CaseLevel.cs" id="6_case"]
@@ -12,6 +13,11 @@
 [ext_resource type="Script" uid="uid://bmqpp2xctucxs" path="res://Scripts/UI/Journal/ClueHud.cs" id="10_clue_hud"]
 [ext_resource type="PackedScene" path="res://Scenes/Prefabs/UI/Overlay/CaseInterrogation.tscn" id="15_interrogation"]
 [ext_resource type="PackedScene" path="res://Scenes/Prefabs/UI/Overlay/CaseDeductions.tscn" id="16_deductions"]
+[ext_resource type="PackedScene" uid="uid://do7yiwpukqto1" path="res://assets/vvv/Creep_Lilium.glb" id="30_0kjhx"]
+[ext_resource type="PackedScene" uid="uid://80ojp5ugf7pg" path="res://assets/vvv/Sofa.glb" id="31_b0sog"]
+[ext_resource type="PackedScene" uid="uid://y63g4pt01cjt" path="res://assets/furniture/baked/Flat_TV_Console.res" id="32_e6xbe"]
+[ext_resource type="PackedScene" uid="uid://6ucnld54cnqg" path="res://assets/vvv/Television.glb" id="33_gsiku"]
+[ext_resource type="PackedScene" uid="uid://r2dociq11rhd" path="res://assets/furniture/baked/Flat_Dining_for_Two.res" id="34_fh40v"]
 [ext_resource type="Script" uid="uid://bc2khcofxxvb8" path="res://performance/apartment_quality.gd" id="ApartmentQuality"]
 [ext_resource type="PackedScene" uid="uid://b43h7rb2e2tt" path="res://assets/furniture/baked/Bed.res" id="Batch_Bed"]
 [ext_resource type="PackedScene" uid="uid://dfkhpcmqx36hm" path="res://assets/furniture/baked/Dresser.res" id="Batch_Dresser"]
@@ -21,13 +27,14 @@
 [ext_resource type="Material" path="res://assets/materials/apartment/Limestone.tres" id="Finish_Limestone"]
 [ext_resource type="Material" path="res://assets/materials/apartment/Limewash.tres" id="Finish_Limewash"]
 [ext_resource type="Material" path="res://assets/materials/apartment/Oak_Herringbone.tres" id="Finish_Oak_Herringbone"]
+[ext_resource type="PackedScene" uid="uid://dl4jdbdrb4sae" path="res://assets/furniture/baked/Flat_Shower.res" id="Flat_Shower"]
 [ext_resource type="PackedScene" uid="uid://do3ag2olhebr2" path="res://assets/furniture/Bath.glb" id="GLB_Bath"]
 [ext_resource type="PackedScene" uid="uid://xkghgvdgpbf6" path="res://assets/furniture/Bedroom.glb" id="GLB_Bedroom"]
 [ext_resource type="PackedScene" uid="uid://c1gh0hs4gh5gi" path="res://assets/furniture/Phone_999.glb" id="GLB_Phone_999"]
 [ext_resource type="PackedScene" uid="uid://b5rrsrc27w4um" path="res://assets/furniture/Threshold.glb" id="GLB_Threshold"]
 [ext_resource type="PackedScene" uid="uid://he1r0ugmifyk" path="res://assets/furniture/Toilet.glb" id="GLB_Toilet"]
 [ext_resource type="PackedScene" uid="uid://du2d7m3ckxx80" path="res://assets/furniture/Washbasin.glb" id="GLB_Washbasin"]
-[ext_resource type="Theme" path="res://Scenes/Prefabs/UI/JournalTheme.tres" id="JournalTheme"]
+[ext_resource type="Theme" uid="uid://do577ab48ypj4" path="res://Scenes/Prefabs/UI/JournalTheme.tres" id="JournalTheme"]
 
 [sub_resource type="StandardMaterial3D" id="Plaster"]
 resource_name = "Plaster"
@@ -230,7 +237,7 @@ size = Vector3(1.37, 0.125, 0.024)
 
 [sub_resource type="BoxMesh" id="Mesh_49"]
 material = SubResource("Cream")
-size = Vector3(1.37, 0.13, 0.045)
+size = Vector3(2.6078808, 0.13, 0.045)
 
 [sub_resource type="BoxMesh" id="Mesh_50"]
 material = SubResource("Plaster")
@@ -259,7 +266,7 @@ size = Vector3(1.76, 2.85, 0.32)
 
 [sub_resource type="BoxMesh" id="Mesh_57"]
 material = SubResource("Cream")
-size = Vector3(1.76, 0.125, 0.024)
+size = Vector3(2.412715, 0.125, 0.024)
 
 [sub_resource type="BoxMesh" id="Mesh_58"]
 material = SubResource("Cream")
@@ -596,65 +603,8 @@ size = Vector3(3.96, 0.19, 1.76)
 [sub_resource type="BoxShape3D" id="Shape_213"]
 size = Vector3(3.96, 0.19, 1.76)
 
-[sub_resource type="StandardMaterial3D" id="Blue"]
-resource_name = "Blue"
-albedo_color = Color(0.31, 0.39, 0.44, 1)
-roughness = 0.82
-
-[sub_resource type="BoxMesh" id="Mesh_215"]
-material = SubResource("Blue")
-size = Vector3(1.98, 0.35, 0.83)
-
 [sub_resource type="BoxShape3D" id="Shape_216"]
-size = Vector3(1.98, 0.35, 0.83)
-
-[sub_resource type="BoxMesh" id="Mesh_217"]
-material = SubResource("Blue")
-size = Vector3(1.98, 0.43, 0.17)
-
-[sub_resource type="BoxShape3D" id="Shape_218"]
-size = Vector3(1.98, 0.43, 0.17)
-
-[sub_resource type="BoxMesh" id="Mesh_219"]
-material = SubResource("Blue")
-size = Vector3(0.14, 0.32, 0.71)
-
-[sub_resource type="BoxShape3D" id="Shape_220"]
-size = Vector3(0.14, 0.32, 0.71)
-
-[sub_resource type="StandardMaterial3D" id="Sage"]
-resource_name = "Sage"
-albedo_color = Color(0.33, 0.41, 0.34, 1)
-roughness = 0.82
-
-[sub_resource type="BoxMesh" id="Mesh_221"]
-material = SubResource("Sage")
-size = Vector3(0.55, 0.12, 0.58)
-
-[sub_resource type="BoxMesh" id="Mesh_222"]
-material = SubResource("Blue")
-size = Vector3(0.72, 0.35, 0.72)
-
-[sub_resource type="BoxShape3D" id="Shape_223"]
-size = Vector3(0.72, 0.35, 0.72)
-
-[sub_resource type="BoxMesh" id="Mesh_224"]
-material = SubResource("Blue")
-size = Vector3(0.72, 0.43, 0.17)
-
-[sub_resource type="BoxShape3D" id="Shape_225"]
-size = Vector3(0.72, 0.43, 0.17)
-
-[sub_resource type="BoxMesh" id="Mesh_226"]
-material = SubResource("Blue")
-size = Vector3(0.14, 0.32, 0.6)
-
-[sub_resource type="BoxShape3D" id="Shape_227"]
-size = Vector3(0.14, 0.32, 0.6)
-
-[sub_resource type="BoxMesh" id="Mesh_228"]
-material = SubResource("Sage")
-size = Vector3(0.39, 0.12, 0.47)
+size = Vector3(2.0813086, 0.87421876, 0.83)
 
 [sub_resource type="StandardMaterial3D" id="Rust"]
 resource_name = "Rust"
@@ -777,29 +727,8 @@ height = 0.006
 radial_segments = 16
 rings = 1
 
-[sub_resource type="BoxMesh" id="Mesh_235"]
-material = SubResource("Timber")
-size = Vector3(0.43, 0.49, 1.33)
-
 [sub_resource type="BoxShape3D" id="Shape_236"]
 size = Vector3(0.43, 0.49, 1.33)
-
-[sub_resource type="BoxMesh" id="Mesh_237"]
-material = SubResource("Oak")
-size = Vector3(0.465, 0.036, 1.36)
-
-[sub_resource type="StandardMaterial3D" id="Black"]
-resource_name = "Black"
-albedo_color = Color(0.07, 0.084, 0.08, 1)
-roughness = 0.82
-
-[sub_resource type="BoxMesh" id="Mesh_238"]
-material = SubResource("Black")
-size = Vector3(0.1, 0.46, 0.83)
-
-[sub_resource type="BoxMesh" id="Mesh_239"]
-material = SubResource("Blue")
-size = Vector3(0.018, 0.39, 0.75)
 
 [sub_resource type="CylinderMesh" id="Mesh_342"]
 material = SubResource("Cream")
@@ -848,41 +777,6 @@ roughness = 0.26
 material = SubResource("Brass")
 size = Vector3(0.045, 0.043, 0.043)
 
-[sub_resource type="BoxMesh" id="Mesh_295"]
-material = SubResource("Oak")
-size = Vector3(0.73, 0.075, 0.79)
-
-[sub_resource type="BoxShape3D" id="Shape_296"]
-size = Vector3(0.73, 0.075, 0.79)
-
-[sub_resource type="BoxMesh" id="Mesh_297"]
-material = SubResource("Timber")
-size = Vector3(0.3, 0.71, 0.3)
-
-[sub_resource type="BoxShape3D" id="Shape_298"]
-size = Vector3(0.3, 0.71, 0.3)
-
-[sub_resource type="BoxMesh" id="Mesh_299"]
-material = SubResource("Oak")
-size = Vector3(0.4, 0.09, 0.38)
-
-[sub_resource type="BoxShape3D" id="Shape_300"]
-size = Vector3(0.4, 0.09, 0.38)
-
-[sub_resource type="BoxMesh" id="Mesh_301"]
-material = SubResource("Timber")
-size = Vector3(0.4, 0.4, 0.044)
-
-[sub_resource type="BoxShape3D" id="Shape_302"]
-size = Vector3(0.4, 0.4, 0.044)
-
-[sub_resource type="BoxMesh" id="Mesh_303"]
-material = SubResource("Timber")
-size = Vector3(0.27, 0.42, 0.27)
-
-[sub_resource type="BoxShape3D" id="Shape_304"]
-size = Vector3(0.27, 0.42, 0.27)
-
 [sub_resource type="BoxShape3D" id="FitShape_LowerCabinets"]
 size = Vector3(2.7, 0.828, 0.594)
 
@@ -902,48 +796,8 @@ size = Vector3(0.4005, 0.1044, 0.9585)
 material = ExtResource("Finish_Limestone")
 size = Vector3(2.75, 0.012, 2.72)
 
-[sub_resource type="StandardMaterial3D" id="Porcelain"]
-resource_name = "Porcelain"
-albedo_color = Color(0.87, 0.89, 0.84, 1)
-roughness = 0.26
-
-[sub_resource type="BoxMesh" id="Mesh_305"]
-material = SubResource("Porcelain")
-size = Vector3(0.5699414, 0.4, 1.67)
-
 [sub_resource type="BoxShape3D" id="Shape_306"]
-size = Vector3(0.76, 0.4, 1.67)
-
-[sub_resource type="StandardMaterial3D" id="BathTile"]
-resource_name = "BathTile"
-albedo_color = Color(0.39, 0.51, 0.5, 1)
-roughness = 0.82
-
-[sub_resource type="BoxMesh" id="Mesh_307"]
-material = SubResource("BathTile")
-size = Vector3(0.46664062, 0.016, 1.48)
-
-[sub_resource type="BoxMesh" id="Mesh_308"]
-material = SubResource("Porcelain")
-size = Vector3(0.09, 0.14, 1.68)
-
-[sub_resource type="BoxShape3D" id="Shape_309"]
-size = Vector3(0.09, 0.14, 1.68)
-
-[sub_resource type="BoxMesh" id="Mesh_310"]
-material = SubResource("Porcelain")
-size = Vector3(0.51509523, 0.14, 0.096)
-
-[sub_resource type="BoxShape3D" id="Shape_311"]
-size = Vector3(0.40199706, 0.14, 0.096)
-
-[sub_resource type="CylinderMesh" id="Mesh_312"]
-material = SubResource("Brass")
-top_radius = 0.0415
-bottom_radius = 0.035
-height = 0.11
-radial_segments = 16
-rings = 1
+size = Vector3(0.81238526, 1.8339112, 0.6455127)
 
 [sub_resource type="BoxShape3D" id="FitShape_ToiletBowl"]
 size = Vector3(0.365, 0.42, 0.547)
@@ -1424,7 +1278,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.455, 0.0625, 6.389)
 mesh = SubResource("Mesh_48")
 
 [node name="FrontDoorFramePierCorniceB" type="MeshInstance3D" parent="Architecture/Exterior/South" unique_id=2057914104]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.455, 2.785, 6.389)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8346239, 2.785, 6.389)
 mesh = SubResource("Mesh_49")
 
 [node name="FrontDoorFramePierSkirtingA" type="MeshInstance3D" parent="Architecture/Exterior/South" unique_id=1023365805]
@@ -1480,7 +1334,7 @@ mesh = SubResource("Mesh_55")
 shape = SubResource("Shape_56")
 
 [node name="BathroomSashPierSkirtingB" type="MeshInstance3D" parent="Architecture/Exterior/South" unique_id=1951706153]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.23, 0.0625, 6.389)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5563574, 0.0625, 6.389)
 mesh = SubResource("Mesh_57")
 
 [node name="BathroomSashPierCorniceB" type="MeshInstance3D" parent="Architecture/Exterior/South" unique_id=1433758230]
@@ -2084,6 +1938,9 @@ mesh = SubResource("Mesh_137")
 [node name="Collision" type="CollisionShape3D" parent="Architecture/Slab" unique_id=1515535797]
 shape = SubResource("Shape_138")
 
+[node name="Dresser" parent="Architecture/Slab" unique_id=1143416478 instance=ExtResource("3_juc7c")]
+transform = Transform3D(-1.1210771, 0, -0.00077456515, 0, 1, 0, 0.00086826604, 0, -1.0000935, 2.749323, 0.089999765, -0.44327903)
+
 [node name="Ceilings" type="Node3D" parent="Architecture" unique_id=76002134]
 
 [node name="PlasterCeiling" type="StaticBody3D" parent="Architecture/Ceilings" unique_id=1118990147]
@@ -2133,104 +1990,23 @@ transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 0.
 [node name="Base" type="StaticBody3D" parent="LivingRoom/Furniture/Sofa" unique_id=559925643]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="LivingRoom/Furniture/Sofa/Base" unique_id=690949930]
-mesh = SubResource("Mesh_215")
-
 [node name="Collision" type="CollisionShape3D" parent="LivingRoom/Furniture/Sofa/Base" unique_id=289516596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54209864, 0.26210934, 2.2351742e-06)
 shape = SubResource("Shape_216")
-
-[node name="Back" type="StaticBody3D" parent="LivingRoom/Furniture/Sofa" unique_id=1021089303]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, -0.33)
-
-[node name="Mesh" type="MeshInstance3D" parent="LivingRoom/Furniture/Sofa/Back" unique_id=1798768762]
-mesh = SubResource("Mesh_217")
-
-[node name="Collision" type="CollisionShape3D" parent="LivingRoom/Furniture/Sofa/Back" unique_id=977552420]
-shape = SubResource("Shape_218")
-
-[node name="LeftArm" type="StaticBody3D" parent="LivingRoom/Furniture/Sofa" unique_id=1507668460]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 0.49, 0.02)
-
-[node name="Mesh" type="MeshInstance3D" parent="LivingRoom/Furniture/Sofa/LeftArm" unique_id=858011348]
-mesh = SubResource("Mesh_219")
-
-[node name="Collision" type="CollisionShape3D" parent="LivingRoom/Furniture/Sofa/LeftArm" unique_id=2115239770]
-shape = SubResource("Shape_220")
-
-[node name="RightArm" type="StaticBody3D" parent="LivingRoom/Furniture/Sofa" unique_id=991149883]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.49, 0.02)
-
-[node name="Mesh" type="MeshInstance3D" parent="LivingRoom/Furniture/Sofa/RightArm" unique_id=1077864053]
-mesh = SubResource("Mesh_219")
-
-[node name="Collision" type="CollisionShape3D" parent="LivingRoom/Furniture/Sofa/RightArm" unique_id=522843363]
-shape = SubResource("Shape_220")
-
-[node name="Cushion0" type="MeshInstance3D" parent="LivingRoom/Furniture/Sofa" unique_id=300665280]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 0.44, 0.03)
-mesh = SubResource("Mesh_221")
-
-[node name="Cushion1" type="MeshInstance3D" parent="LivingRoom/Furniture/Sofa" unique_id=1300248689]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0.03)
-mesh = SubResource("Mesh_221")
-
-[node name="Cushion2" type="MeshInstance3D" parent="LivingRoom/Furniture/Sofa" unique_id=1844322177]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56, 0.44, 0.03)
-mesh = SubResource("Mesh_221")
 
 [node name="Armchair" type="Node3D" parent="LivingRoom/Furniture" unique_id=1222496124]
 transform = Transform3D(0.8191493, 0, 0.5735803, 0, 1, 0, -0.5735803, 0, 0.8191493, 0.56, 0, 0.55)
 
-[node name="Base" type="StaticBody3D" parent="LivingRoom/Furniture/Armchair" unique_id=1215627419]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
-
-[node name="Mesh" type="MeshInstance3D" parent="LivingRoom/Furniture/Armchair/Base" unique_id=1042298863]
-mesh = SubResource("Mesh_222")
-
-[node name="Collision" type="CollisionShape3D" parent="LivingRoom/Furniture/Armchair/Base" unique_id=1171981078]
-shape = SubResource("Shape_223")
-
-[node name="Back" type="StaticBody3D" parent="LivingRoom/Furniture/Armchair" unique_id=715313681]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, -0.275)
-
-[node name="Mesh" type="MeshInstance3D" parent="LivingRoom/Furniture/Armchair/Back" unique_id=26699523]
-mesh = SubResource("Mesh_224")
-
-[node name="Collision" type="CollisionShape3D" parent="LivingRoom/Furniture/Armchair/Back" unique_id=1043973796]
-shape = SubResource("Shape_225")
-
-[node name="LeftArm" type="StaticBody3D" parent="LivingRoom/Furniture/Armchair" unique_id=907474627]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29, 0.49, 0.02)
-
-[node name="Mesh" type="MeshInstance3D" parent="LivingRoom/Furniture/Armchair/LeftArm" unique_id=429985472]
-mesh = SubResource("Mesh_226")
-
-[node name="Collision" type="CollisionShape3D" parent="LivingRoom/Furniture/Armchair/LeftArm" unique_id=993927495]
-shape = SubResource("Shape_227")
-
-[node name="RightArm" type="StaticBody3D" parent="LivingRoom/Furniture/Armchair" unique_id=1803473349]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29, 0.49, 0.02)
-
-[node name="Mesh" type="MeshInstance3D" parent="LivingRoom/Furniture/Armchair/RightArm" unique_id=1588033021]
-mesh = SubResource("Mesh_226")
-
-[node name="Collision" type="CollisionShape3D" parent="LivingRoom/Furniture/Armchair/RightArm" unique_id=1711538387]
-shape = SubResource("Shape_227")
-
-[node name="Cushion0" type="MeshInstance3D" parent="LivingRoom/Furniture/Armchair" unique_id=1561486415]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0.03)
-mesh = SubResource("Mesh_228")
-
 [node name="WovenRug" type="MeshInstance3D" parent="LivingRoom/Furniture" unique_id=1714364592]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.77, 0.015, 1.98)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.77, 0.015, 1.5473984)
 mesh = SubResource("Mesh_229")
 
 [node name="WovenRugInset" type="MeshInstance3D" parent="LivingRoom/Furniture" unique_id=187458117]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.77, 0.022, 1.98)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.77, 0.022, 1.5473984)
 mesh = SubResource("Mesh_230")
 
 [node name="WovenRugField" type="MeshInstance3D" parent="LivingRoom/Furniture" unique_id=1043096383]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.77, 0.026, 1.98)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.77, 0.026, 1.5473984)
 mesh = SubResource("Mesh_231")
 
 [node name="TableSpot" type="Node3D" parent="LivingRoom/Furniture" unique_id=564634173]
@@ -2319,23 +2095,8 @@ mesh = SubResource("Mesh_247")
 [node name="Case" type="StaticBody3D" parent="LivingRoom/Furniture/TVStand" unique_id=688228463]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.27, 0.245, 1.55)
 
-[node name="Mesh" type="MeshInstance3D" parent="LivingRoom/Furniture/TVStand/Case" unique_id=1368662754]
-mesh = SubResource("Mesh_235")
-
 [node name="Collision" type="CollisionShape3D" parent="LivingRoom/Furniture/TVStand/Case" unique_id=1792129560]
 shape = SubResource("Shape_236")
-
-[node name="Top" type="MeshInstance3D" parent="LivingRoom/Furniture/TVStand" unique_id=1372147811]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.27, 0.508, 1.55)
-mesh = SubResource("Mesh_237")
-
-[node name="Television" type="MeshInstance3D" parent="LivingRoom/Furniture" unique_id=545317758]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0.76, 1.55)
-mesh = SubResource("Mesh_238")
-
-[node name="Screen" type="MeshInstance3D" parent="LivingRoom/Furniture" unique_id=340368367]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.242, 0.76, 1.55)
-mesh = SubResource("Mesh_239")
 
 [node name="PendantLight" type="SpotLight3D" parent="LivingRoom" unique_id=1673610022]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.8, 2.52, 1.8)
@@ -2372,9 +2133,6 @@ metadata/floor_area_m2 = 10.6619
 
 [node name="BedsideCabinet" type="Node3D" parent="Bedroom/Furniture" unique_id=1348491839]
 
-[node name="Case" type="StaticBody3D" parent="Bedroom/Furniture/BedsideCabinet" unique_id=414035274]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.01, 0.26, 0.32)
-
 [node name="MedicineTable" type="Node3D" parent="Bedroom/Furniture" unique_id=563450979]
 
 [node name="Case" type="StaticBody3D" parent="Bedroom/Furniture/MedicineTable" unique_id=420818980]
@@ -2403,9 +2161,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
 transform = Transform3D(0.008386232, 0, -0.99996483, 0, 1, 0, 0.99996483, 0, 0.008386232, 0.36017656, 0, -0.5259012)
 shape = SubResource("FitShape_BedFrame")
 
-[node name="BedHeadboard" type="StaticBody3D" parent="Bedroom/Furniture/Bed" unique_id=1122834577]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -1.02)
-
 [node name="BedsideRug" parent="Bedroom/Furniture" unique_id=977319101 instance=ExtResource("GLB_Bedroom")]
 transform = Transform3D(-0.09591904, 0, -1.2669928, 0, 0.9999999, 0, 1.280706, 0, -0.09489198, 6.2335157, 0.006, 1.5310578)
 
@@ -2421,15 +2176,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0.007)
 [node name="Collision" type="CollisionShape3D" parent="Bedroom/Furniture/DressingTable/VanityTop" unique_id=1750027110]
 transform = Transform3D(0.002992105, 0, -0.9999955, 0, 1, 0, 0.9999955, 0, 0.002992105, 2.7925472, -0.14908326, 1.9383749)
 shape = SubResource("FitShape_VanityTop")
-
-[node name="VanityLegsLeft" type="StaticBody3D" parent="Bedroom/Furniture/DressingTable" unique_id=634851134]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.292, 0)
-
-[node name="VanityLegsRight" type="StaticBody3D" parent="Bedroom/Furniture/DressingTable" unique_id=1401886790]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, 0.292, 0)
-
-[node name="MirrorCollider" type="StaticBody3D" parent="Bedroom/Furniture/DressingTable" unique_id=1550880238]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.255, -0.17)
 
 [node name="Evidence" type="Node3D" parent="Bedroom" unique_id=1624131163]
 
@@ -2503,20 +2249,8 @@ metadata/floor_area_m2 = 6.985
 [node name="DiningTableTop" type="StaticBody3D" parent="Kitchen/Furniture" unique_id=1717670035]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.96, 0.75, 5.63)
 
-[node name="Mesh" type="MeshInstance3D" parent="Kitchen/Furniture/DiningTableTop" unique_id=2061644019]
-mesh = SubResource("Mesh_295")
-
-[node name="Collision" type="CollisionShape3D" parent="Kitchen/Furniture/DiningTableTop" unique_id=236248055]
-shape = SubResource("Shape_296")
-
 [node name="DiningTablePedestal" type="StaticBody3D" parent="Kitchen/Furniture" unique_id=581024227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.96, 0.36, 5.63)
-
-[node name="Mesh" type="MeshInstance3D" parent="Kitchen/Furniture/DiningTablePedestal" unique_id=81290929]
-mesh = SubResource("Mesh_297")
-
-[node name="Collision" type="CollisionShape3D" parent="Kitchen/Furniture/DiningTablePedestal" unique_id=1363212322]
-shape = SubResource("Shape_298")
 
 [node name="EastChair" type="Node3D" parent="Kitchen/Furniture" unique_id=1754861807]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.96, 0, 5.055)
@@ -2524,35 +2258,11 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.96
 [node name="Seat" type="StaticBody3D" parent="Kitchen/Furniture/EastChair" unique_id=1362775263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="Kitchen/Furniture/EastChair/Seat" unique_id=51965734]
-transform = Transform3D(0.9990892, 0, 0.042668063, 0, 1, 0, -0.042668063, 0, 0.9990892, -0.0021377802, 0, -0.117519855)
-mesh = SubResource("Mesh_299")
-
-[node name="Collision" type="CollisionShape3D" parent="Kitchen/Furniture/EastChair/Seat" unique_id=562371265]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.09797287)
-shape = SubResource("Shape_300")
-
 [node name="Back" type="StaticBody3D" parent="Kitchen/Furniture/EastChair" unique_id=970549677]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0.17)
 
-[node name="Mesh" type="MeshInstance3D" parent="Kitchen/Furniture/EastChair/Back" unique_id=587671214]
-transform = Transform3D(-0.99995077, 0, -0.009911812, 0, 1, 0, 0.009911812, 0, -0.99995077, -0.00084352493, 0, -0.12116432)
-mesh = SubResource("Mesh_301")
-
-[node name="Collision" type="CollisionShape3D" parent="Kitchen/Furniture/EastChair/Back" unique_id=841137047]
-transform = Transform3D(0.9990892, 0, 0.042668063, 0, 1, 0, -0.042668063, 0, 0.9990892, 0.0051164627, 0, -0.12771034)
-shape = SubResource("Shape_302")
-
 [node name="Base" type="StaticBody3D" parent="Kitchen/Furniture/EastChair" unique_id=1533914554]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
-
-[node name="Mesh" type="MeshInstance3D" parent="Kitchen/Furniture/EastChair/Base" unique_id=570012798]
-transform = Transform3D(0.9990892, 0, 0.042668063, 0, 1, 0, -0.042668063, 0, 0.9990892, -0.0021377802, -1.4901161e-08, -0.115020275)
-mesh = SubResource("Mesh_303")
-
-[node name="Collision" type="CollisionShape3D" parent="Kitchen/Furniture/EastChair/Base" unique_id=1576124018]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.10803032)
-shape = SubResource("Shape_304")
 
 [node name="SouthChair" type="Node3D" parent="Kitchen/Furniture" unique_id=1736033483]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.96, 0, 6.17)
@@ -2560,29 +2270,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.96, 0, 6.17)
 [node name="Seat" type="StaticBody3D" parent="Kitchen/Furniture/SouthChair" unique_id=550489396]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="Kitchen/Furniture/SouthChair/Seat" unique_id=552142989]
-mesh = SubResource("Mesh_299")
-
-[node name="Collision" type="CollisionShape3D" parent="Kitchen/Furniture/SouthChair/Seat" unique_id=1158563909]
-shape = SubResource("Shape_300")
-
 [node name="Back" type="StaticBody3D" parent="Kitchen/Furniture/SouthChair" unique_id=2020631899]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0.17)
 
-[node name="Mesh" type="MeshInstance3D" parent="Kitchen/Furniture/SouthChair/Back" unique_id=1419473225]
-mesh = SubResource("Mesh_301")
-
-[node name="Collision" type="CollisionShape3D" parent="Kitchen/Furniture/SouthChair/Back" unique_id=129846919]
-shape = SubResource("Shape_302")
-
 [node name="Base" type="StaticBody3D" parent="Kitchen/Furniture/SouthChair" unique_id=1570194803]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
-
-[node name="Mesh" type="MeshInstance3D" parent="Kitchen/Furniture/SouthChair/Base" unique_id=391810512]
-mesh = SubResource("Mesh_303")
-
-[node name="Collision" type="CollisionShape3D" parent="Kitchen/Furniture/SouthChair/Base" unique_id=1947948326]
-shape = SubResource("Shape_304")
 
 [node name="KitchenRun" type="Node3D" parent="Kitchen/Furniture" unique_id=1245196719]
 transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 0.339, 0.012, 4.62)
@@ -2665,63 +2357,12 @@ metadata/floor_area_m2 = 4.524
 [node name="Plinth" type="StaticBody3D" parent="Bathroom/Furniture/Bathtub" unique_id=1261822132]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.095, 0.2, 4.99)
 
-[node name="Mesh" type="MeshInstance3D" parent="Bathroom/Furniture/Bathtub/Plinth" unique_id=890989005]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.095029354, 0, 0)
-mesh = SubResource("Mesh_305")
-
 [node name="Collision" type="CollisionShape3D" parent="Bathroom/Furniture/Bathtub/Plinth" unique_id=1562437661]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18062496, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.097999096, 0.71695554, -0.51224375)
 shape = SubResource("Shape_306")
 
-[node name="Basin" type="MeshInstance3D" parent="Bathroom/Furniture/Bathtub" unique_id=315127806]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1466794, 0.407, 4.99)
-mesh = SubResource("Mesh_307")
-
-[node name="Side6_755" type="StaticBody3D" parent="Bathroom/Furniture/Bathtub" unique_id=1251143627]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.755, 0.473, 4.99)
-
-[node name="Mesh" type="MeshInstance3D" parent="Bathroom/Furniture/Bathtub/Side6_755" unique_id=445963260]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1733551, 0, 0)
-mesh = SubResource("Mesh_308")
-
-[node name="Collision" type="CollisionShape3D" parent="Bathroom/Furniture/Bathtub/Side6_755" unique_id=683573167]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17586374, 0, 0)
-shape = SubResource("Shape_309")
-
-[node name="Side7_435" type="StaticBody3D" parent="Bathroom/Furniture/Bathtub" unique_id=1665241642]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.435, 0.473, 4.99)
-
-[node name="Mesh" type="MeshInstance3D" parent="Bathroom/Furniture/Bathtub/Side7_435" unique_id=1881400193]
-mesh = SubResource("Mesh_308")
-
-[node name="Collision" type="CollisionShape3D" parent="Bathroom/Furniture/Bathtub/Side7_435" unique_id=888335298]
-shape = SubResource("Shape_309")
-
-[node name="Head" type="StaticBody3D" parent="Bathroom/Furniture/Bathtub" unique_id=616109210]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.095, 0.473, 4.19)
-
-[node name="Mesh" type="MeshInstance3D" parent="Bathroom/Furniture/Bathtub/Head" unique_id=2040678257]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.062886715, 0, 0)
-mesh = SubResource("Mesh_310")
-
-[node name="Collision" type="CollisionShape3D" parent="Bathroom/Furniture/Bathtub/Head" unique_id=585393007]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.041157246, 0, 0)
-shape = SubResource("Shape_311")
-
-[node name="Foot" type="StaticBody3D" parent="Bathroom/Furniture/Bathtub" unique_id=664042566]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.095, 0.473, 5.79)
-
-[node name="Mesh" type="MeshInstance3D" parent="Bathroom/Furniture/Bathtub/Foot" unique_id=138979208]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05399418, 0, 0)
-mesh = SubResource("Mesh_310")
-
-[node name="Collision" type="CollisionShape3D" parent="Bathroom/Furniture/Bathtub/Foot" unique_id=1355989537]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052844048, 0, 0)
-shape = SubResource("Shape_311")
-
-[node name="Tap" type="MeshInstance3D" parent="Bathroom/Furniture/Bathtub" unique_id=1371327851]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.095, 0.59, 4.2)
-mesh = SubResource("Mesh_312")
+[node name="Shower" parent="Bathroom/Furniture" unique_id=261344579 instance=ExtResource("Flat_Shower")]
+transform = Transform3D(0.90994, 0, 0, 0, 1.000001, 0, 0, 0, 0.655789, 7.006088, 0.012, 4.445912)
 
 [node name="WC" type="Node3D" parent="Bathroom/Furniture" unique_id=997630972]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.875, 0, 6.061)
@@ -2745,17 +2386,17 @@ shape = SubResource("FitShape_Cistern")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.65, 0, 6.134)
 
 [node name="WashbasinModel" parent="Bathroom/Furniture/Washbasin" unique_id=1955697057 instance=ExtResource("GLB_Washbasin")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08773422, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32972717, 0, 0)
 
 [node name="CabinetCollider" type="StaticBody3D" parent="Bathroom/Furniture/Washbasin" unique_id=1133679273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
 
 [node name="Collision" type="CollisionShape3D" parent="Bathroom/Furniture/Washbasin/CabinetCollider" unique_id=929041409]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08773422, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3313136, 0, 0)
 shape = SubResource("FitShape_CabinetCollider")
 
 [node name="BathMat" parent="Bathroom/Furniture" unique_id=531622724 instance=ExtResource("GLB_Bath")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.26, 0.012, 5.5)
+transform = Transform3D(2.227335, 0, 0, 0, 1, 0, 0, 0, 1.6225504, 6.5148826, 0.012, 5.411681)
 
 [node name="PendantLight" type="OmniLight3D" parent="Bathroom" unique_id=1986322363]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.45, 2.55, 5.2)
@@ -2833,7 +2474,7 @@ visible = false
 [node name="PhoneModel" parent="Hall/Evidence/PhoneUnderConsole" unique_id=242677657 instance=ExtResource("GLB_Phone_999")]
 transform = Transform3D(0.98162717, 0, -0.19080898, 0, 1, 0, 0.19080898, 0, 0.98162717, 0, 0, 0)
 
-[node name="Подсветка" parent="Hall/Evidence/PhoneUnderConsole/PhoneModel" index="5" unique_id=719459476]
+[node name="Подсветка" parent="Hall/Evidence/PhoneUnderConsole/PhoneModel" index="5" unique_id=232337087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.00494, 0)
 
 [node name="BloodTrail" type="Node3D" parent="Hall/Evidence" unique_id=601979089 groups=["evidence"]]
@@ -3252,7 +2893,7 @@ size = 11.85
 script = ExtResource("ApartmentQuality")
 
 [node name="Player" parent="." unique_id=2073426112 instance=ExtResource("1_1nm40")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2399998, -0.835, 10.089999)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.17, -0.14, 8.94)
 mouse_sensitivity = 0.0022
 
 [node name="Model" parent="Player" index="1" unique_id=1792253720]
@@ -3261,8 +2902,11 @@ transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
 [node name="CameraPivot" parent="Player" index="2" unique_id=1202912947]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0)
 
+[node name="PitchPivot" parent="Player/CameraPivot" index="0" unique_id=372911565]
+transform = Transform3D(1, 0, 0, 0, 0.8910065, 0.4539905, 0, -0.4539905, 0.8910065, 0, 0, 0)
+
 [node name="CameraMount" parent="Player/CameraPivot/PitchPivot" parent_id_path=PackedInt32Array(2073426112, 372911565) index="1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, 1.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 0, 1.05)
 
 [node name="Camera3D" parent="Player/CameraPivot/PitchPivot/CameraMount" index="0" unique_id=1061523453]
 current = true
@@ -3404,6 +3048,7 @@ theme = ExtResource("JournalTheme")
 theme_type_variation = &"JournalHudLabel"
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Status" type="VBoxContainer" parent="ClueHud" unique_id=2118509099]
 anchors_preset = -1
@@ -3444,10 +3089,11 @@ one_shot = true
 [node name="Closeup" type="PanelContainer" parent="ClueHud" unique_id=1331436394]
 visible = false
 anchors_preset = -1
-anchor_left = 0.23
+anchor_left = 0.19
 anchor_top = 0.72
-anchor_right = 0.77
+anchor_right = 0.81
 anchor_bottom = 0.94
+grow_vertical = 0
 theme = ExtResource("JournalTheme")
 theme_type_variation = &"JournalHudPanel"
 
@@ -3486,19 +3132,35 @@ theme_type_variation = &"JournalHudButton"
 
 [node name="CaseDeductions" parent="." unique_id=513594760 instance=ExtResource("16_deductions")]
 
-[node name="Investigation" type="Node" parent="." unique_id=2124180737 node_paths=PackedStringArray("ClueMarkers", "ArenaMarker", "Interactor", "ClueHud", "Notebook", "Deductions", "Interrogation", "Verdict")]
+[node name="Investigation" type="Node" parent="." unique_id=2124180737 node_paths=PackedStringArray("ClueMarkers", "ArenaMarker", "ArenaFurniture", "Interactor", "ClueHud", "Notebook", "Deductions", "Interrogation", "Verdict")]
 script = ExtResource("6_case")
 Table = ExtResource("7_table")
 Tutorial = ExtResource("8_tutorial")
 ClueMarkers = NodePath("../ClueMarkers")
 ArenaMarker = NodePath("../LivingRoom/Furniture/TableSpot/ArenaMarker")
 ArenaScene = ExtResource("2_ful3y")
+ArenaFurniture = NodePath("../LivingRoom/Furniture/TableSpot/CoffeeTable")
 Interactor = NodePath("../Player/CameraPivot/PitchPivot/CameraMount/Camera3D/ClueInteractor")
 ClueHud = NodePath("../ClueHud")
 Notebook = NodePath("../Journal/JournalUI")
 Deductions = NodePath("../CaseDeductions")
 Interrogation = NodePath("../CaseInterrogation")
 Verdict = NodePath("../CaseVerdict")
+
+[node name="Creep_Lilium" parent="." unique_id=139982563 instance=ExtResource("30_0kjhx")]
+transform = Transform3D(-0.50872225, 0, -0.8609307, 0, 1, 0, 0.8609307, 0, -0.50872225, 4.2422733, 0.809549, 1.3061581)
+
+[node name="Sofa" parent="." unique_id=186103915 instance=ExtResource("31_b0sog")]
+transform = Transform3D(-0.006428134, 0, 1.0011196, 0, 1, 0, -1.2141073, 0, -0.0053004636, 0.47588253, 0, 1.5533953)
+
+[node name="TV_Console" parent="." unique_id=635213612 instance=ExtResource("32_e6xbe")]
+transform = Transform3D(0.011593287, 0, -1.1338505, 0, 1, 0, 1.0756114, 0, 0.012221008, 3.2936509, 0, 1.4039277)
+
+[node name="Television" parent="." unique_id=1329025102 instance=ExtResource("33_gsiku")]
+transform = Transform3D(0.015065469, 0, -0.9998865, 0, 1, 0, 0.9998865, 0, 0.015065469, 3.2470014, 0.46140856, 1.3950294)
+
+[node name="Dining_for_Two" parent="." unique_id=1993032415 instance=ExtResource("34_fh40v")]
+transform = Transform3D(0.0013368881, 0, 0.9999991, 0, 1, 0, -0.9999991, 0, 0.0013368881, 1.9683564, 0, 5.7552357)
 
 [editable path="Hall/Evidence/PhoneUnderConsole/PhoneModel"]
 [editable path="Player"]

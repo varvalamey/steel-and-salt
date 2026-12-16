@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://d0dac4hqspy26"]
 
 [ext_resource type="Script" uid="uid://5m1hbi8xi0rs" path="res://Scripts/UI/Menus/MenuPause.cs" id="1_pause"]
-[ext_resource type="Theme" path="res://Scenes/Prefabs/UI/JournalTheme.tres" id="2_journal_theme"]
+[ext_resource type="Theme" uid="uid://do577ab48ypj4" path="res://Scenes/Prefabs/UI/JournalTheme.tres" id="2_journal_theme"]
+[ext_resource type="Script" uid="uid://beb1n8fylv2w0" path="res://Scripts/UI/Menus/AlphaMenu.cs" id="3_alpha"]
 
 [node name="MenuPause" type="Control" unique_id=1398047756]
 process_mode = 3
@@ -31,7 +32,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Page" type="PanelContainer" parent="Center"]
+[node name="Page" type="PanelContainer" parent="Center" unique_id=258827944]
 layout_mode = 2
 
 [node name="Buttons" type="VBoxContainer" parent="Center/Page" unique_id=664061827]
@@ -49,6 +50,12 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "MENU_PAUSE_RESUME"
+
+[node name="Alpha" type="Button" parent="Center/Page/Buttons" unique_id=1008050507]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "ALPHA_MENU"
+script = ExtResource("3_alpha")
 
 [node name="Settings" type="Button" parent="Center/Page/Buttons" unique_id=260974824]
 custom_minimum_size = Vector2(0, 40)

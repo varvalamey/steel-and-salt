@@ -55,13 +55,15 @@ public partial class Interactable : Area3D, IInteractable
             return false;
         }
 
-        if (interactor is Node3D body && body.GlobalPosition.DistanceTo(GlobalPosition) > MaxDistance)
+        if (interactor is Node3D body && DistanceToActor(body.GlobalPosition) > MaxDistance)
         {
             reason = Tr("Слишком далеко");
             return false;
         }
         return true;
     }
+
+    protected virtual float DistanceToActor(Vector3 position) => GlobalPosition.DistanceTo(position);
 
     public InteractionResult Interact(in InteractionContext context)
     {
