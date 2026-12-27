@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://cgn64y6mf34te" path="res://Scripts/Investigation/CaseLie.cs" id="7_lie"]
 [ext_resource type="Script" uid="uid://j2m6ri6oou0y" path="res://Scripts/Investigation/VerdictSlot.cs" id="8_slot"]
 [ext_resource type="PackedScene" uid="uid://c1gh0hs4gh5gi" path="res://assets/furniture/Phone_999.glb" id="9_phone"]
+[ext_resource type="PackedScene" path="res://Scenes/Frost/ClueFrost.tscn" id="10_frost"]
 
 [sub_resource type="StandardMaterial3D" id="Fabric"]
 albedo_color = Color(0.24, 0.32, 0.36, 1)
@@ -133,21 +134,10 @@ Title = "CREEP_PHONE_TITLE"
 JournalText = "CREEP_PHONE_TEXT"
 SpokenLine = "CREEP_PHONE_LINE"
 
-[sub_resource type="StandardMaterial3D" id="Ice"]
-albedo_color = Color(0.46, 0.7, 0.76, 1)
-emission_enabled = true
-emission = Color(0.19, 0.4, 0.45, 1)
-emission_energy_multiplier = 0.4
-
-[sub_resource type="CylinderMesh" id="Mesh_Frost"]
-material = SubResource("Ice")
-top_radius = 0.26
-bottom_radius = 0.34
-height = 0.025
-
 [sub_resource type="Resource" id="frost_bed"]
 script = ExtResource("2_clue")
-Mesh = SubResource("Mesh_Frost")
+VisualScene = ExtResource("10_frost")
+HitboxSize = Vector3(0.68, 0.4, 0.68)
 Id = "frost_bed"
 Title = "CREEP_FROST_BED_TITLE"
 JournalText = "CREEP_FROST_BED_TEXT"
@@ -155,7 +145,8 @@ SpokenLine = "CREEP_FROST_BED_LINE"
 
 [sub_resource type="Resource" id="frost_hall"]
 script = ExtResource("2_clue")
-Mesh = SubResource("Mesh_Frost")
+VisualScene = ExtResource("10_frost")
+HitboxSize = Vector3(0.68, 0.4, 0.68)
 Id = "frost_hall"
 Title = "CREEP_FROST_HALL_TITLE"
 JournalText = "CREEP_FROST_HALL_TEXT"
@@ -163,7 +154,7 @@ SpokenLine = "CREEP_FROST_HALL_LINE"
 
 [sub_resource type="Resource" id="frost_kitchen"]
 script = ExtResource("2_clue")
-Mesh = SubResource("Mesh_Frost")
+VisualScene = ExtResource("10_frost")
 Id = "frost_kitchen"
 Title = "CREEP_FROST_KITCHEN_TITLE"
 JournalText = "CREEP_FROST_KITCHEN_TEXT"
