@@ -11,10 +11,10 @@ config_version=5
 [application]
 
 config/name="Steel & Salt"
-config/alpha_stage_select=true
 run/main_scene="res://Scenes/Prefabs/UI/Menus/MenuMain.tscn"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://assets/ui/icon.svg"
+config/alpha_stage_select=true
 
 [autoload]
 
