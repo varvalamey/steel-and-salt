@@ -44,6 +44,12 @@ func _ready() -> void:
 	input.attack_requested.connect(_on_attack_requested)
 	input.block_requested.connect(_on_block_requested)
 	input.counter_requested.connect(_on_counter_requested)
+	input.aim_changed.connect(_on_aim_changed)
+
+
+func _on_aim_changed(zone: CombatTypes.Zone) -> void:
+	if is_instance_valid(player):
+		player.set_duel_aim(zone)
 
 
 func reset() -> void:

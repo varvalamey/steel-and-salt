@@ -4,6 +4,7 @@ extends Node
 signal attack_requested(zone: CombatTypes.Zone)
 signal block_requested(zone: CombatTypes.Zone)
 signal counter_requested
+signal aim_changed(zone: CombatTypes.Zone)
 
 const ZONE_ACTIONS: Dictionary[CombatTypes.Zone, StringName] = {
 	CombatTypes.Zone.HEAD: &"duel_zone_head",
@@ -16,9 +17,10 @@ var active: bool = false:
 	set(value):
 		active = value
 		_held_zones.clear()
-		current_zone = CombatTypes.Zone.BODY if value else CombatTypes.Zone.NONE
+		_set_aim(CombatTypes.Zone.NONE)
 
 var current_zone: CombatTypes.Zone = CombatTypes.Zone.NONE
+var _aim_zone: CombatTypes.Zone = CombatTypes.Zone.NONE
 var _held_zones: Array[CombatTypes.Zone] = []
 
 
@@ -52,4 +54,12 @@ func _update_zone() -> void:
 		else:
 			_held_zones.erase(zone)
 
-	current_zone = CombatTypes.Zone.BODY if _held_zones.is_empty() else _held_zones.back()
+	_set_aim(CombatTypes.Zone.NONE if _held_zones.is_empty() else _held_zones.back())
+
+
+func _set_aim(zone: CombatTypes.Zone) -> void:
+	# Без удержания кнопки удар по-прежнему идёт в корпус, но меч остаётся в стойке.
+	current_zone = CombatTypes.Zone.BODY if active and zone == CombatTypes.Zone.NONE else zone
+	if _aim_zone != zone:
+		_aim_zone = zone
+		aim_changed.emit(zone)

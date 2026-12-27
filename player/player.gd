@@ -5,6 +5,12 @@ extends CharacterBody3D
 ## На время дуэли управление отключается через controls_enabled.
 
 const DUEL_READY := &"performance/Ready"
+const DUEL_AIM: Dictionary[CombatTypes.Zone, StringName] = {
+	CombatTypes.Zone.HEAD: &"stances/AimHead",
+	CombatTypes.Zone.ARM: &"stances/AimArm",
+	CombatTypes.Zone.BODY: &"stances/AimBody",
+	CombatTypes.Zone.LEGS: &"stances/AimLegs",
+}
 const CAMERA_CLEARANCE: float = 0.32
 const CAMERA_RETRACT_RESPONSE: float = 14.0
 const CAMERA_RETURN_RESPONSE: float = 5.5
@@ -28,6 +34,7 @@ const CAMERA_MAX_RETRACT_SPEED: float = 7.5
 ## Модель с корнем Node3D, лицом к -Z. Включает скелет и AnimationPlayer.
 @export var character_scene: PackedScene
 @export var performance: AnimationLibrary
+@export var stances: AnimationLibrary
 ## Путь внутри character_scene. Пусто — используется первый AnimationPlayer в модели.
 @export var animation_player_path: NodePath
 @export var idle_animation: StringName = &"idle"
@@ -54,6 +61,7 @@ var controls_enabled: bool = true
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _animation_player: AnimationPlayer
 var _in_duel := false
+var _duel_stance := DUEL_READY
 var _camera_orbit: Basis
 
 
@@ -174,6 +182,9 @@ func _mount_character() -> void:
 			_animation_player = players[0] as AnimationPlayer
 	if _animation_player != null and performance != null:
 		_animation_player.add_animation_library(&"performance", performance)
+	if _animation_player != null and stances != null:
+		_animation_player.add_animation_library(&"stances", stances)
+		_animation_player.playback_default_blend_time = 0.14
 	_update_model_animation(Vector2.ZERO, false)
 
 
@@ -217,6 +228,7 @@ func face_towards(point: Vector3) -> void:
 
 func set_duel_stance(enabled: bool) -> void:
 	_in_duel = enabled
+	_duel_stance = DUEL_READY
 	if _animation_player == null or performance == null:
 		return
 	_animation_player.clear_queue()
@@ -225,6 +237,22 @@ func set_duel_stance(enabled: bool) -> void:
 		_animation_player.play(DUEL_READY, 0.15)
 	else:
 		_update_model_animation(Vector2.ZERO, false)
+
+
+func set_duel_aim(zone: CombatTypes.Zone) -> void:
+	if not _in_duel or _animation_player == null or stances == null:
+		return
+	var next: StringName = DUEL_AIM.get(zone, DUEL_READY)
+	if next == _duel_stance or not _animation_player.has_animation(next):
+		return
+
+	# Во время удара или блока меняем только стойку, в которую вернёмся.
+	if _animation_player.current_animation == _duel_stance:
+		_animation_player.play(next)
+	else:
+		_animation_player.clear_queue()
+		_animation_player.queue(next)
+	_duel_stance = next
 
 
 func try_duel_attack(zone: CombatTypes.Zone) -> bool:
@@ -251,7 +279,7 @@ func try_duel_guard(zone: CombatTypes.Zone, time_to_strike: float) -> bool:
 
 func _try_duel_move(clip: StringName, time_to_strike: float = 0.0) -> bool:
 	# Очередь AnimationPlayer возвращает Нору в стойку после завершения приёма.
-	if not _in_duel or _animation_player == null or _animation_player.current_animation != DUEL_READY:
+	if not _in_duel or _animation_player == null or _animation_player.current_animation != _duel_stance:
 		return false
 	if not _animation_player.has_animation(clip):
 		return false
@@ -259,8 +287,15 @@ func _try_duel_move(clip: StringName, time_to_strike: float = 0.0) -> bool:
 	if speed <= 0.0 or time_to_strike > _animation_player.get_animation(clip).length / speed:
 		return false
 	_animation_player.play(clip, 0.06, duel_move_speed)
-	_animation_player.queue(DUEL_READY)
+	_animation_player.queue(_duel_stance)
 	return true
+
+
+func duel_move_progress() -> float:
+	if not _in_duel or _animation_player == null or not _animation_player.is_playing() \
+			or _animation_player.current_animation == _duel_stance:
+		return 1.0
+	return _animation_player.current_animation_position / _animation_player.current_animation_length
 
 
 func set_duel_warning(zone: CombatTypes.Zone) -> void:

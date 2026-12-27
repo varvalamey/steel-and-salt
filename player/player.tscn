@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://assets/characters/Personaz_Walk_Godot.glb" id="2_character"]
 [ext_resource type="Script" path="res://combat/duel_telegraph.gd" id="3_telegraph"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/Performance.res" id="4_performance"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/NoraStances.tres" id="5_stances"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.28
@@ -35,9 +36,9 @@ radius = 0.22
 script = ExtResource("1_script")
 character_scene = ExtResource("2_character")
 performance = ExtResource("4_performance")
+stances = ExtResource("5_stances")
 animation_player_path = NodePath("AnimationPlayer")
-idle_animation = &"Draw_Sword"
-idle_pose_time = 0.0
+idle_animation = &"stances/Idle"
 walk_animation = &"performance/Walk_4F"
 fast_walk_animation = &"Walk_Sword"
 fast_walk_playback_rate = 1.5
