@@ -98,8 +98,7 @@ func start_duel(new_player: Player, play_transition: bool = true) -> void:
 		player.teleport_to(player_mark.global_position)
 	player.face_towards(ghost.global_position)
 	player.set_duel_stance(true)
-	duelist.attacked.connect(player.play_duel_attack)
-	duelist.guard_raised.connect(player.play_duel_guard)
+	duelist.player = player
 
 	if duel_camera != null:
 		var center := player.global_position.lerp(ghost.global_position, 0.55)
@@ -167,13 +166,12 @@ func end_duel(won: bool) -> void:
 
 	await get_tree().create_timer(end_delay, false).timeout
 	if is_instance_valid(player):
-		duelist.attacked.disconnect(player.play_duel_attack)
-		duelist.guard_raised.disconnect(player.play_duel_guard)
 		player.set_duel_stance(false)
 		if not won and exit_mark != null:
 			player.teleport_to(exit_mark.global_position)
 		player.controls_enabled = true
 		player.set_duel_warning(CombatTypes.Zone.NONE)
+	duelist.player = null
 	player = null
 	if not won and is_instance_valid(_previous_camera):
 		_previous_camera.make_current()

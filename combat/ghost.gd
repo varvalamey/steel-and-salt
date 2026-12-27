@@ -3,6 +3,13 @@ extends Node3D
 
 enum State { INACTIVE, IDLE, WINDUP, RECOVER, STAGGERED, DEFEATED }
 
+const STRIKES: Dictionary[CombatTypes.Zone, StringName] = {
+	CombatTypes.Zone.HEAD: &"combat/StrikeHead",
+	CombatTypes.Zone.ARM: &"combat/StrikeArm",
+	CombatTypes.Zone.BODY: &"combat/StrikeBody",
+	CombatTypes.Zone.LEGS: &"combat/StrikeLegs",
+}
+
 signal telegraph_changed(zone: CombatTypes.Zone)
 signal phase_changed(index: int, total: int)
 signal defeated
@@ -11,14 +18,12 @@ signal defeated
 @export var phases: Array[GhostPhase] = []
 
 @export_group("Visuals")
-@export var body_mesh: MeshInstance3D
+@export var combat_animations: AnimationLibrary
 @export var head_marker: MeshInstance3D
 @export var arm_marker: MeshInstance3D
 @export var body_marker: MeshInstance3D
 @export var legs_marker: MeshInstance3D
-@export var rapier: MeshInstance3D
-@export var body_color: Color = Color(0.7, 0.85, 1.0, 0.45)
-@export var marker_idle_color: Color = Color(0.8, 0.9, 1.0, 0.12)
+@export var body_color: Color = Color(0.72, 0.88, 1.0, 0.82)
 @export var guard_color: Color = Color(0.35, 0.6, 1.0, 0.9)
 @export var stagger_color: Color = Color(1.0, 0.95, 0.6, 0.7)
 
@@ -36,7 +41,8 @@ var _strikes_remaining: int = 0
 var _last_strike: CombatTypes.Zone = CombatTypes.Zone.NONE
 var _markers: Dictionary[CombatTypes.Zone, MeshInstance3D] = {}
 var _body_material: StandardMaterial3D
-var _blade_tween: Tween
+@onready var _animation: AnimationPlayer = $Visual/AnimationPlayer
+@onready var _skeleton: Skeleton3D = $Visual/Vesper/Skeleton3D
 
 
 func _ready() -> void:
@@ -50,11 +56,32 @@ func _ready() -> void:
 	}
 	for marker: MeshInstance3D in _markers.values():
 		if marker != null:
-			marker.material_override = _make_material(marker_idle_color)
-	if body_mesh != null:
-		_body_material = _make_material(body_color)
-		body_mesh.material_override = _body_material
+			marker.material_override = _make_material(guard_color)
+	_animation.add_animation_library(&"combat", combat_animations)
+	_animation.play(&"Idle")
+	_setup_materials()
 	_refresh_visuals()
+
+
+func _setup_materials() -> void:
+	# У костюма и волос общий материал. Сохраняем отдельную текстуру лица.
+	var costume: MeshInstance3D = _skeleton.get_node("Costume")
+	var hair: MeshInstance3D = _skeleton.get_node("FaceHair")
+	_body_material = costume.get_active_material(0).duplicate()
+	_body_material.vertex_color_use_as_albedo = true
+	_body_material.rim_enabled = true
+	_body_material.rim = 0.45
+	for mesh: MeshInstance3D in [costume, hair]:
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mesh.set_surface_override_material(0, _body_material)
+
+	var face: StandardMaterial3D = hair.get_active_material(1).duplicate()
+	face.cull_mode = BaseMaterial3D.CULL_BACK
+	face.albedo_color = Color(0.74, 0.9, 1.0, 1.0)
+	face.emission_enabled = true
+	face.emission_texture = face.albedo_texture
+	face.emission = Color(0.52, 0.66, 0.85)
+	hair.set_surface_override_material(1, face)
 
 
 func _process(delta: float) -> void:
@@ -130,7 +157,6 @@ func _clear_exchange() -> void:
 	_last_strike = CombatTypes.Zone.NONE
 	_set_strike_zone(CombatTypes.Zone.NONE)
 	_set_guard(CombatTypes.Zone.NONE)
-	_move_blade(Vector3.ZERO, 0.0)
 
 
 func _next_strike() -> void:
@@ -155,7 +181,10 @@ func _begin_windup(zone: CombatTypes.Zone) -> void:
 	_state_time_left = phase.windup_time
 	_set_state(State.WINDUP)
 	_set_strike_zone(zone)
-	_move_blade(Vector3(_strike_pitch(zone), 0.68, 0.34), _state_time_left)
+	var clip := STRIKES[zone]
+	var duration := phase.windup_time + phase.recover_time
+	_animation.play(clip, 0.08, _animation.get_animation(clip).length / duration)
+	_animation.seek(0.0)
 
 
 func _strike() -> void:
@@ -171,29 +200,6 @@ func _strike() -> void:
 	_set_strike_zone(CombatTypes.Zone.NONE)
 	_state_time_left = phase.recover_time
 	_set_state(State.RECOVER)
-	_move_blade(Vector3(_strike_pitch(zone), -0.8, -0.18), 0.06)
-	if _blade_tween != null:
-		_blade_tween.tween_property(rapier, "rotation", Vector3.ZERO, maxf(phase.recover_time - 0.06, 0.05))
-
-
-func _strike_pitch(zone: CombatTypes.Zone) -> float:
-	match zone:
-		CombatTypes.Zone.HEAD: return 0.42
-		CombatTypes.Zone.LEGS: return -0.46
-		_: return 0.0
-
-
-func _move_blade(pose: Vector3, duration: float) -> void:
-	if rapier == null:
-		return
-	if _blade_tween != null:
-		_blade_tween.kill()
-		_blade_tween = null
-	if duration <= 0.0:
-		rapier.rotation = pose
-	else:
-		_blade_tween = create_tween()
-		_blade_tween.tween_property(rapier, "rotation", pose, duration)
 
 
 func _set_strike_zone(zone: CombatTypes.Zone) -> void:
@@ -204,6 +210,13 @@ func _set_strike_zone(zone: CombatTypes.Zone) -> void:
 
 func _set_state(new_state: State) -> void:
 	state = new_state
+	match state:
+		State.IDLE, State.INACTIVE:
+			_animation.play(&"Idle", 0.15)
+		State.STAGGERED:
+			_animation.play(&"combat/Stagger", 0.09)
+		State.DEFEATED:
+			_animation.play(&"combat/Defeat", 0.1)
 	_refresh_visuals()
 
 
@@ -224,7 +237,7 @@ func _refresh_visuals() -> void:
 	for zone: CombatTypes.Zone in _markers:
 		var marker := _markers[zone]
 		if marker != null:
-			(marker.material_override as StandardMaterial3D).albedo_color = guard_color if zone == guard_zone else marker_idle_color
+			marker.visible = zone == guard_zone
 	if _body_material != null:
 		_body_material.albedo_color = stagger_color if state in [State.STAGGERED, State.DEFEATED] else body_color
 

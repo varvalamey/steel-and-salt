@@ -2269,6 +2269,7 @@ spot_angle = 30.0
 transform = Transform3D(0.83, 0, 0, 0, 0.566, 0, 0, 0, 1, 5.79, 1.16, 0.125)
 
 [node name="Curtains | paired panels" parent="Bedroom/Curtains" index="5" unique_id=1878258041]
+transform = Transform3D(1, 0, 0, 0, 1.28, 0, 0, 0, 1, 0, -0.6039628, 0)
 blend_shapes/Gathered = 0.92
 
 [node name="Kitchen" type="Node3D" parent="." unique_id=1689598491]

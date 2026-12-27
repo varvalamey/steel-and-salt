@@ -39,12 +39,16 @@ transform = Transform3D(0.58, 0, 0, 0, 1, 0, 0, 0, 0.58, 0, 0.039, 0)
 
 [node name="Ghost" parent="." index="6"]
 position = Vector3(0.51, 0, -0.09)
-body_color = Color(0.15, 0.28, 0.47, 0.72)
-marker_idle_color = Color(0.52, 0.8, 1, 0.38)
 guard_color = Color(0.04, 0.38, 0.91, 1)
 stagger_color = Color(0.86, 0.51, 0.16, 0.85)
 
-[node name="Rapier" parent="Ghost/Visual" index="1"]
+[node name="Blade" parent="Ghost/Hand/Rapier" index="0"]
+material_override = SubResource("AstralBlade")
+
+[node name="Hilt" parent="Ghost/Hand/Rapier" index="1"]
+material_override = SubResource("AstralBlade")
+
+[node name="Guard" parent="Ghost/Hand/Rapier" index="2"]
 material_override = SubResource("AstralBlade")
 
 [node name="DuelCamera" parent="." index="7"]

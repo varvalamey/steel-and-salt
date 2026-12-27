@@ -4,6 +4,7 @@ extends CharacterBody3D
 ## камера из-за правого плеча с проверкой стен.
 ## На время дуэли управление отключается через controls_enabled.
 
+const DUEL_READY := &"performance/Ready"
 const CAMERA_CLEARANCE: float = 0.32
 const CAMERA_RETRACT_RESPONSE: float = 14.0
 const CAMERA_RETURN_RESPONSE: float = 5.5
@@ -35,6 +36,7 @@ const CAMERA_MAX_RETRACT_SPEED: float = 7.5
 @export var walk_animation: StringName = &"walk"
 @export var fast_walk_animation: StringName = &"fast_walk"
 @export var fast_walk_playback_rate: float = 1.0
+@export_range(0.1, 4.0, 0.05) var duel_move_speed: float = 2.0
 
 ## false — игрок не ходит и не крутит камеру (дуэль, катсцены). Гравитация продолжает работать.
 var controls_enabled: bool = true
@@ -220,41 +222,45 @@ func set_duel_stance(enabled: bool) -> void:
 	_animation_player.clear_queue()
 	_animation_player.speed_scale = 1.0
 	if enabled:
-		_animation_player.play(&"performance/Ready", 0.15)
+		_animation_player.play(DUEL_READY, 0.15)
 	else:
 		_update_model_animation(Vector2.ZERO, false)
 
 
-func play_duel_attack(zone: CombatTypes.Zone, result: CombatTypes.AttackResult) -> void:
-	if result == CombatTypes.AttackResult.IGNORED:
-		return
+func try_duel_attack(zone: CombatTypes.Zone) -> bool:
 	match zone:
 		CombatTypes.Zone.HEAD:
-			_play_duel_move(&"performance/High_Lunge", 0.52)
+			return _try_duel_move(&"performance/High_Lunge")
 		CombatTypes.Zone.LEGS:
-			_play_duel_move(&"performance/Low_Sweep", 0.62)
+			return _try_duel_move(&"performance/Low_Sweep")
 		_:
-			_play_duel_move(&"performance/Run_Lunge", 0.78)
+			return _try_duel_move(&"performance/Run_Lunge")
 
 
-func play_duel_guard(zone: CombatTypes.Zone) -> void:
+func try_duel_guard(zone: CombatTypes.Zone, time_to_strike: float) -> bool:
+	if time_to_strike <= 0.0:
+		return false
 	match zone:
 		CombatTypes.Zone.HEAD:
-			_play_duel_move(&"performance/Guard_High", 0.45)
+			return _try_duel_move(&"performance/Guard_High", time_to_strike)
 		CombatTypes.Zone.ARM:
-			_play_duel_move(&"performance/Guard_Right", 0.45)
+			return _try_duel_move(&"performance/Guard_Right", time_to_strike)
 		_:
-			_play_duel_move(&"performance/Guard_Body", 0.45)
+			return _try_duel_move(&"performance/Guard_Body", time_to_strike)
 
 
-func _play_duel_move(clip: StringName, duration: float) -> void:
-	if not _in_duel or _animation_player == null or not _animation_player.has_animation(clip):
-		return
-	_animation_player.clear_queue()
-	var rate := _animation_player.get_animation(clip).length / duration
-	_animation_player.play(clip, 0.06, rate)
-	_animation_player.seek(0.0)
-	_animation_player.queue(&"performance/Ready")
+func _try_duel_move(clip: StringName, time_to_strike: float = 0.0) -> bool:
+	# Очередь AnimationPlayer возвращает Нору в стойку после завершения приёма.
+	if not _in_duel or _animation_player == null or _animation_player.current_animation != DUEL_READY:
+		return false
+	if not _animation_player.has_animation(clip):
+		return false
+	var speed := duel_move_speed * _animation_player.speed_scale
+	if speed <= 0.0 or time_to_strike > _animation_player.get_animation(clip).length / speed:
+		return false
+	_animation_player.play(clip, 0.06, duel_move_speed)
+	_animation_player.queue(DUEL_READY)
+	return true
 
 
 func set_duel_warning(zone: CombatTypes.Zone) -> void:
