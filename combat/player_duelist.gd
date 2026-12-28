@@ -27,6 +27,7 @@ var active: bool = false:
 		if input != null:
 			input.active = value
 		if not value:
+			_pending_attack = CombatTypes.AttackResult.IGNORED
 			prepare_defense()
 			_set_counter_ready(false)
 
@@ -34,6 +35,7 @@ var counter_ready: bool = false
 var guard_zone: CombatTypes.Zone = CombatTypes.Zone.NONE
 var _timed_parry: bool = false
 var player: Player
+var _pending_attack := CombatTypes.AttackResult.IGNORED
 
 
 func _ready() -> void:
@@ -50,6 +52,14 @@ func _ready() -> void:
 func _on_aim_changed(zone: CombatTypes.Zone) -> void:
 	if is_instance_valid(player):
 		player.set_duel_aim(zone)
+
+
+func _process(_delta: float) -> void:
+	# Результат известен в начале выпада, контакт с Веспер — на 36% анимации.
+	if _pending_attack != CombatTypes.AttackResult.IGNORED and is_instance_valid(player) \
+			and player.duel_move_progress() >= 0.36:
+		Sfx.PlayImpact(_pending_attack == CombatTypes.AttackResult.DEFLECTED, false)
+		_pending_attack = CombatTypes.AttackResult.IGNORED
 
 
 func reset() -> void:
@@ -77,6 +87,7 @@ func receive_strike(zone: CombatTypes.Zone) -> CombatTypes.DefenseResult:
 		warmth.take_hit()
 
 	prepare_defense()
+	Sfx.PlayImpact(result != CombatTypes.DefenseResult.HIT, result == CombatTypes.DefenseResult.PARRIED)
 	defended.emit(zone, result)
 	return result
 
@@ -97,6 +108,8 @@ func _on_attack_requested(zone: CombatTypes.Zone) -> void:
 		return
 
 	var result := opponent.receive_attack(zone)
+	_pending_attack = result
+	Sfx.PlaySwing()
 	if result == CombatTypes.AttackResult.HIT:
 		concentration.add(attack_hit_gain)
 	attacked.emit(zone, result)

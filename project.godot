@@ -20,6 +20,7 @@ config/alpha_stage_select=true
 
 Journal="*res://Scripts/UI/Journal/JournalManager.cs"
 LocalizationManager="*res://Scripts/UI/Menus/LocalizationManager.cs"
+Sfx="*res://Scripts/Audio/GameAudio.cs"
 
 [display]
 

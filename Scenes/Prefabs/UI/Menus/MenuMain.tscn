@@ -5,8 +5,9 @@
 [ext_resource type="PackedScene" path="res://Scenes/victim's_flat.tscn" id="3_game"]
 [ext_resource type="Theme" path="res://Scenes/Prefabs/UI/JournalTheme.tres" id="4_journal_theme"]
 [ext_resource type="Script" path="res://Scripts/UI/Menus/AlphaMenu.cs" id="5_alpha"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/UI/Menus/SettingsMenu.tscn" id="6_settings"]
 
-[node name="MenuMain" type="Control" unique_id=1955562498 node_paths=PackedStringArray("btnPlay", "btnSettings", "btnCredits", "btnQuit", "popup")]
+[node name="MenuMain" type="Control" unique_id=1955562498 node_paths=PackedStringArray("btnPlay", "btnSettings", "btnCredits", "btnQuit", "OverlayContainer", "popup")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,6 +20,8 @@ btnPlay = NodePath("VBoxContainer/Play")
 btnSettings = NodePath("VBoxContainer/Settings")
 btnCredits = NodePath("VBoxContainer/Credits")
 btnQuit = NodePath("VBoxContainer/Quit")
+OverlayContainer = NodePath(".")
+scnSettings = ExtResource("6_settings")
 popup = NodePath("PopupConfirmation")
 scnGameLevel = ExtResource("3_game")
 

@@ -63,6 +63,8 @@ var _animation_player: AnimationPlayer
 var _in_duel := false
 var _duel_stance := DUEL_READY
 var _camera_orbit: Basis
+var _last_step_half := -1
+var _step_cooldown := 0.0
 
 
 func _ready() -> void:
@@ -117,8 +119,28 @@ func _physics_process(delta: float) -> void:
 	if not _try_step_up(horizontal * delta):
 		move_and_slide()
 		actual_motion = get_real_velocity()
-	_update_model_animation(Vector2(actual_motion.x, actual_motion.z), fast_walk)
+	var motion := Vector2(actual_motion.x, actual_motion.z)
+	_update_model_animation(motion, fast_walk)
+	_update_footsteps(delta, motion, fast_walk)
 	_update_camera(delta)
+
+
+func _update_footsteps(delta: float, motion: Vector2, fast_walk: bool) -> void:
+	_step_cooldown = maxf(0.0, _step_cooldown - delta)
+	if _in_duel or not controls_enabled or not is_on_floor() or motion.length_squared() <= 0.04 \
+			or _animation_player == null or not _animation_player.is_playing() \
+			or _animation_player.current_animation not in [walk_animation, fast_walk_animation]:
+		_last_step_half = -1
+		return
+
+	# В Walk_4F и Walk_Sword стопы касаются пола в начале и середине цикла.
+	var half := int(_animation_player.current_animation_position >= _animation_player.current_animation_length * 0.5)
+	if half != _last_step_half:
+		_last_step_half = half
+		# Смена темпа перезапускает анимацию с первой стопы.
+		if _step_cooldown <= 0.0:
+			Sfx.PlayStep(fast_walk)
+			_step_cooldown = 0.22
 
 
 func _update_camera(delta: float) -> void:

@@ -27,9 +27,7 @@ public partial class MenuSettings : Control
     [Export] private OptionButton _languageOption;
 
     // Значения по умолчанию
-    private float _defaultMaster = 0.8f;
-    private float _defaultSFX = 0.8f;
-    private float _defaultMusic = 0.8f;
+    private const float DefaultVolume = 80f;
     private float _defaultGamma = 1.0f;
 
     public override void _Ready()
@@ -184,16 +182,12 @@ public partial class MenuSettings : Control
         var config = new ConfigFile();
         var err = config.Load(SettingsPath);
 
-        if (err != Error.Ok)
-        {
-            GD.Print("Файл настроек не найден, используем значения по умолчанию");
-            return;
-        }
-
         // Звук
-        _sliderMaster.Value = (double)config.GetValue("audio", "master", _defaultMaster);
-        _sliderSFX.Value = (double)config.GetValue("audio", "sfx", _defaultSFX);
-        _sliderMusic.Value = (double)config.GetValue("audio", "music", _defaultMusic);
+        _sliderMaster.Value = ReadVolume(config, "master");
+        _sliderSFX.Value = ReadVolume(config, "sfx");
+        _sliderMusic.Value = ReadVolume(config, "music");
+        if (err != Error.Ok)
+            return;
 
         // Гамма
         _sliderGamma.Value = (double)config.GetValue("display", "gamma", _defaultGamma);
@@ -225,10 +219,7 @@ public partial class MenuSettings : Control
 
     private void ApplySettings()
     {
-        // Громкость (переводим 0..1 в децибелы)
-        AudioServer.SetBusVolumeDb(BusMaster, LinearToDb((float)_sliderMaster.Value));
-        AudioServer.SetBusVolumeDb(BusSFX, LinearToDb((float)_sliderSFX.Value));
-        AudioServer.SetBusVolumeDb(BusMusic, LinearToDb((float)_sliderMusic.Value));
+        ApplyVolume(_sliderMaster.Value, _sliderSFX.Value, _sliderMusic.Value);
 
         // Гамма — через оверлей (универсальный способ для 2D/3D)
         // Значение 1.0 = без изменений, 0.5 = темнее, 1.5 = светлее
@@ -238,9 +229,21 @@ public partial class MenuSettings : Control
             _gammaRect.Color = new Color(0, 0, 0, overlayAlpha);
     }
 
-    private float LinearToDb(float linear)
+    internal static void ApplySavedVolume()
     {
-        if (linear <= 0.0001f) return -80.0f;
-        return 20.0f * Mathf.Log(linear) / Mathf.Log(10.0f);
+        var config = new ConfigFile();
+        config.Load(SettingsPath);
+        ApplyVolume(ReadVolume(config, "master"), ReadVolume(config, "sfx"), ReadVolume(config, "music"));
+    }
+
+    private static double ReadVolume(ConfigFile config, string key) =>
+        Mathf.Clamp(config.GetValue("audio", key, DefaultVolume).AsDouble(), 0, 100);
+
+    private static void ApplyVolume(double master, double sfx, double music)
+    {
+        // В сцене и в settings.cfg громкость хранится в процентах.
+        AudioServer.SetBusVolumeLinear(BusMaster, (float)master / 100f);
+        AudioServer.SetBusVolumeLinear(BusSFX, (float)sfx / 100f);
+        AudioServer.SetBusVolumeLinear(BusMusic, (float)music / 100f);
     }
 }

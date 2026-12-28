@@ -47,6 +47,8 @@ public partial class MenuMain : Control
         {
             Control overlayInstance = scn.Instantiate<Control>();
             OverlayContainer.AddChild(overlayInstance);
+            if (overlayInstance is MenuSettings)
+                overlayInstance.Hidden += overlayInstance.QueueFree;
         }
         else GD.PrintErr("Overlay is not assigned in inspector");
     }
